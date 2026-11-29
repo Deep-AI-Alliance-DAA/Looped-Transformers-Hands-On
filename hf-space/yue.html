@@ -200,18 +200,14 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 <p><code>inkling_vllm.py</code> 會每個轉數開一個 server，問同 Mac
 嗰邊一樣嘅題目，跟住熄返嗰個 server。</p>
 <p>結果（同一份 checkpoint，淨係改轉數）：</p>
+<p><strong>每秒出幾多 token</strong>（越高越快）</p>
 <table>
 <thead>
 <tr class="header">
-<th>中間 12 層行幾多轉</th>
-<th style="text-align: center;">RTX 5090 每秒 token</th>
-<th style="text-align: center;">L20 每秒 token</th>
-<th style="text-align: center;">GB10 每秒 token</th>
-<th style="text-align: center;">RTX 5090 跟箭嘴題答啱 %</th>
-<th style="text-align: center;">L20 跟箭嘴題答啱 %</th>
-<th style="text-align: center;">GB10 跟箭嘴題答啱 %</th>
-<th style="text-align: center;">每 1,000 個 token 嘅 KV
-cache（5090、L20）</th>
+<th>轉數</th>
+<th style="text-align: center;">RTX 5090</th>
+<th style="text-align: center;">L20</th>
+<th style="text-align: center;">GB10</th>
 </tr>
 </thead>
 <tbody>
@@ -220,49 +216,104 @@ cache（5090、L20）</th>
 <td style="text-align: center;">349</td>
 <td style="text-align: center;">200</td>
 <td style="text-align: center;">68</td>
-<td style="text-align: center;">17%</td>
-<td style="text-align: center;">16%</td>
-<td style="text-align: center;">20%</td>
-<td style="text-align: center;">0.46 GiB</td>
 </tr>
 <tr class="even">
 <td>2 轉</td>
 <td style="text-align: center;">240</td>
 <td style="text-align: center;">140</td>
 <td style="text-align: center;">49</td>
-<td style="text-align: center;">17%</td>
-<td style="text-align: center;">16%</td>
-<td style="text-align: center;">19%</td>
-<td style="text-align: center;">0.69 GiB</td>
 </tr>
 <tr class="odd">
-<td>3 轉（Inkling 2 Mini 嘅設定）</td>
+<td>3 轉（Inkling 2 Mini）</td>
 <td style="text-align: center;">183</td>
 <td style="text-align: center;">107</td>
 <td style="text-align: center;">38</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">0.92 GiB</td>
 </tr>
 <tr class="even">
 <td>4 轉</td>
 <td style="text-align: center;">147</td>
 <td style="text-align: center;">87</td>
 <td style="text-align: center;">31</td>
-<td style="text-align: center;">21%</td>
-<td style="text-align: center;">20%</td>
-<td style="text-align: center;">22%</td>
-<td style="text-align: center;">1.16 GiB</td>
 </tr>
 <tr class="odd">
 <td>5 轉</td>
 <td style="text-align: center;">124</td>
 <td style="text-align: center;">73</td>
 <td style="text-align: center;">27</td>
+</tr>
+</tbody>
+</table>
+<p><strong>跟箭嘴題答啱 %</strong>（亂估大約 8%）</p>
+<table>
+<thead>
+<tr class="header">
+<th>轉數</th>
+<th style="text-align: center;">RTX 5090</th>
+<th style="text-align: center;">L20</th>
+<th style="text-align: center;">GB10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 轉</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">20%</td>
+</tr>
+<tr class="even">
+<td>2 轉</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">19%</td>
+</tr>
+<tr class="odd">
+<td>3 轉（Inkling 2 Mini）</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+</tr>
+<tr class="even">
+<td>4 轉</td>
+<td style="text-align: center;">21%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">22%</td>
+</tr>
+<tr class="odd">
+<td>5 轉</td>
 <td style="text-align: center;">22%</td>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">23%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>每 1,000 個 token 嘅 KV cache</strong>（5090 同 L20
+一樣）</p>
+<table>
+<thead>
+<tr class="header">
+<th>轉數</th>
+<th style="text-align: center;">KV cache</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 轉</td>
+<td style="text-align: center;">0.46 GiB</td>
+</tr>
+<tr class="even">
+<td>2 轉</td>
+<td style="text-align: center;">0.69 GiB</td>
+</tr>
+<tr class="odd">
+<td>3 轉（Inkling 2 Mini）</td>
+<td style="text-align: center;">0.92 GiB</td>
+</tr>
+<tr class="even">
+<td>4 轉</td>
+<td style="text-align: center;">1.16 GiB</td>
+</tr>
+<tr class="odd">
+<td>5 轉</td>
 <td style="text-align: center;">1.39 GiB</td>
 </tr>
 </tbody>
@@ -533,18 +584,16 @@ vLLM，Mac 就用 MLX，唔好撈亂。</p>
 <p>上面 Nvidia 同 Mac 分開講，呢度將四部機放埋同一個表。全部用同一份
 research checkpoint，淨係改轉數；三部 Nvidia 機用 vLLM，Mac 用純
 MLX。</p>
+<p><strong>每秒出幾多 token</strong>（越高越快）</p>
 <table>
 <thead>
 <tr class="header">
-<th>中間 12 層行幾多轉</th>
-<th style="text-align: center;">RTX 5090 每秒 token</th>
-<th style="text-align: center;">L20 每秒 token</th>
-<th style="text-align: center;">GB10 每秒 token</th>
-<th style="text-align: center;">M5 Ultra（MLX）每秒 token</th>
-<th style="text-align: center;">RTX 5090 答啱 %</th>
-<th style="text-align: center;">L20 答啱 %</th>
-<th style="text-align: center;">GB10 答啱 %</th>
-<th style="text-align: center;">M5 Ultra 答啱 %</th>
+<th>轉數</th>
+<th style="text-align: center;">RTX 5090</th>
+<th style="text-align: center;">L20</th>
+<th style="text-align: center;">GB10</th>
+<th style="text-align: center;">M5 Ultra（純 MLX）</th>
+<th style="text-align: center;">M5 Ultra（oMLX）</th>
 </tr>
 </thead>
 <tbody>
@@ -554,10 +603,7 @@ MLX。</p>
 <td style="text-align: center;">200</td>
 <td style="text-align: center;">68</td>
 <td style="text-align: center;">117</td>
-<td style="text-align: center;">17%</td>
-<td style="text-align: center;">16%</td>
-<td style="text-align: center;">20%</td>
-<td style="text-align: center;">16%</td>
+<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
 <td>2 轉</td>
@@ -565,21 +611,15 @@ MLX。</p>
 <td style="text-align: center;">140</td>
 <td style="text-align: center;">49</td>
 <td style="text-align: center;">67</td>
-<td style="text-align: center;">17%</td>
-<td style="text-align: center;">16%</td>
-<td style="text-align: center;">19%</td>
-<td style="text-align: center;">20%</td>
+<td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
-<td>3 轉（Inkling 2 Mini 嘅設定）</td>
+<td>3 轉（Inkling 2 Mini）</td>
 <td style="text-align: center;">183</td>
 <td style="text-align: center;">107</td>
 <td style="text-align: center;">38</td>
 <td style="text-align: center;">46</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">28%</td>
+<td style="text-align: center;">124</td>
 </tr>
 <tr class="even">
 <td>4 轉</td>
@@ -587,10 +627,7 @@ MLX。</p>
 <td style="text-align: center;">87</td>
 <td style="text-align: center;">31</td>
 <td style="text-align: center;">36</td>
-<td style="text-align: center;">21%</td>
-<td style="text-align: center;">20%</td>
-<td style="text-align: center;">22%</td>
-<td style="text-align: center;">27%</td>
+<td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
 <td>5 轉</td>
@@ -598,14 +635,67 @@ MLX。</p>
 <td style="text-align: center;">73</td>
 <td style="text-align: center;">27</td>
 <td style="text-align: center;">29</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>跟箭嘴題答啱 %</strong>（亂估大約 8%）</p>
+<table>
+<thead>
+<tr class="header">
+<th>轉數</th>
+<th style="text-align: center;">RTX 5090</th>
+<th style="text-align: center;">L20</th>
+<th style="text-align: center;">GB10</th>
+<th style="text-align: center;">M5 Ultra（純 MLX）</th>
+<th style="text-align: center;">M5 Ultra（oMLX）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 轉</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td>2 轉</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">19%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td>3 轉（Inkling 2 Mini）</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">28%</td>
+<td style="text-align: center;">24%</td>
+</tr>
+<tr class="even">
+<td>4 轉</td>
+<td style="text-align: center;">21%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">22%</td>
+<td style="text-align: center;">27%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td>5 轉</td>
 <td style="text-align: center;">22%</td>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">23%</td>
 <td style="text-align: center;">28%</td>
+<td style="text-align: center;">—</td>
 </tr>
 </tbody>
 </table>
-<p><video src="mp4/zh/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 喺四部機行 1 至 5 轉"></video></p>
+<p>oMLX 嗰欄得 3 轉有數，因為嗰份 checkpoint 固定行 3 轉。
+<video src="mp4/zh/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 喺四部機行 1 至 5 轉"></video></p>
 <ul>
 <li><strong>「答啱」即係跟箭嘴題嘅答啱率。</strong> 題目畀一串「Amy 指住
 Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會去到邊個。Model

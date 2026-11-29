@@ -131,14 +131,35 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 
 Results (same checkpoint, only the pass count changes):
 
-| Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | RTX 5090 pointer task correct % | L20 pointer task correct % | GB10 pointer task correct % | KV cache per 1,000 tokens (5090, L20) |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | 349 | 200 | 68 | 17% | 16% | 20% | 0.46 GiB |
-| 2 | 240 | 140 | 49 | 17% | 16% | 19% | 0.69 GiB |
-| 3 (the Inkling 2 Mini setting) | 183 | 107 | 38 | 24% | 24% | 24% | 0.92 GiB |
-| 4 | 147 | 87 | 31 | 21% | 20% | 22% | 1.16 GiB |
-| 5 | 124 | 73 | 27 | 22% | 20% | 23% | 1.39 GiB |
+**Tokens per second** (higher is faster)
 
+| Passes | RTX 5090 | L20 | GB10 |
+| --- | :---: | :---: | :---: |
+| 1 | 349 | 200 | 68 |
+| 2 | 240 | 140 | 49 |
+| 3 (Inkling 2 Mini) | 183 | 107 | 38 |
+| 4 | 147 | 87 | 31 |
+| 5 | 124 | 73 | 27 |
+
+**Pointer task, correct %** (random guessing is about 8%)
+
+| Passes | RTX 5090 | L20 | GB10 |
+| --- | :---: | :---: | :---: |
+| 1 | 17% | 16% | 20% |
+| 2 | 17% | 16% | 19% |
+| 3 (Inkling 2 Mini) | 24% | 24% | 24% |
+| 4 | 21% | 20% | 22% |
+| 5 | 22% | 20% | 23% |
+
+**KV cache per 1,000 tokens** (same on the 5090 and the L20)
+
+| Passes | KV cache |
+| --- | :---: |
+| 1 | 0.46 GiB |
+| 2 | 0.69 GiB |
+| 3 (Inkling 2 Mini) | 0.92 GiB |
+| 4 | 1.16 GiB |
+| 5 | 1.39 GiB |
 ![Inkling on the RTX 5090, L20 and GB10 through vLLM: speed and accuracy by pass count](mp4/en/13-inkling-passes-nvidia-vllm.mp4)
 
 - **Every extra pass costs speed, by about the amount you would predict.** The model has 24 layers and the middle 12 repeat, so 1 pass runs 24 layers and 3 passes run 48. Twice the layers, and the 5090 goes from 349 to 183 tokens per second, almost exactly half. The L20 does the same (200 to 107). The GB10 drops a little less (68 to 38).
@@ -256,14 +277,27 @@ MLX is for Apple Silicon. I tried it on Linux: the CPU build was too slow to fin
 
 The Nvidia and Mac sections above are separate, so here are all four machines in one table. Every run uses the same research checkpoint and changes only the pass count. The three Nvidia machines run vLLM and the Mac runs plain MLX.
 
-| Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | M5 Ultra (MLX) tokens/s | RTX 5090 correct % | L20 correct % | GB10 correct % | M5 Ultra correct % |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | 349 | 200 | 68 | 117 | 17% | 16% | 20% | 16% |
-| 2 | 240 | 140 | 49 | 67 | 17% | 16% | 19% | 20% |
-| 3 (the Inkling 2 Mini setting) | 183 | 107 | 38 | 46 | 24% | 24% | 24% | 28% |
-| 4 | 147 | 87 | 31 | 36 | 21% | 20% | 22% | 27% |
-| 5 | 124 | 73 | 27 | 29 | 22% | 20% | 23% | 28% |
+**Tokens per second** (higher is faster)
 
+| Passes | RTX 5090 | L20 | GB10 | M5 Ultra (plain MLX) | M5 Ultra (oMLX) |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| 1 | 349 | 200 | 68 | 117 | — |
+| 2 | 240 | 140 | 49 | 67 | — |
+| 3 (Inkling 2 Mini) | 183 | 107 | 38 | 46 | 124 |
+| 4 | 147 | 87 | 31 | 36 | — |
+| 5 | 124 | 73 | 27 | 29 | — |
+
+**Pointer task, correct %** (random guessing is about 8%)
+
+| Passes | RTX 5090 | L20 | GB10 | M5 Ultra (plain MLX) | M5 Ultra (oMLX) |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| 1 | 17% | 16% | 20% | 16% | — |
+| 2 | 17% | 16% | 19% | 20% | — |
+| 3 (Inkling 2 Mini) | 24% | 24% | 24% | 28% | 24% |
+| 4 | 21% | 20% | 22% | 27% | — |
+| 5 | 22% | 20% | 23% | 28% | — |
+
+The oMLX column has a number only at 3 passes because that checkpoint is fixed at 3.
 ![Inkling at 1 to 5 passes on four machines](mp4/en/14-inkling-passes-four-machines.mp4)
 
 - **"Correct" is the score on the pointer task.** The prompt lists a chain such as "Amy points to Ben. Ben points to Carl." and asks who you reach after following the arrows a given number of steps from one person. The model gets no scratch paper and I read only its first answer, so it can only work the chain out by looping internally. The number is the share of 280 questions it got right; random guessing scores about 8%.

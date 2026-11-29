@@ -218,18 +218,14 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 <p><code>inkling_vllm.py</code> starts one server per pass count, asks
 the same questions as the Mac scripts, then stops that server.</p>
 <p>Results (same checkpoint, only the pass count changes):</p>
+<p><strong>Tokens per second</strong> (higher is faster)</p>
 <table>
 <thead>
 <tr class="header">
-<th>Passes through the 12 core layers</th>
-<th style="text-align: center;">RTX 5090 tokens/s</th>
-<th style="text-align: center;">L20 tokens/s</th>
-<th style="text-align: center;">GB10 tokens/s</th>
-<th style="text-align: center;">RTX 5090 pointer task correct %</th>
-<th style="text-align: center;">L20 pointer task correct %</th>
-<th style="text-align: center;">GB10 pointer task correct %</th>
-<th style="text-align: center;">KV cache per 1,000 tokens (5090,
-L20)</th>
+<th>Passes</th>
+<th style="text-align: center;">RTX 5090</th>
+<th style="text-align: center;">L20</th>
+<th style="text-align: center;">GB10</th>
 </tr>
 </thead>
 <tbody>
@@ -238,49 +234,105 @@ L20)</th>
 <td style="text-align: center;">349</td>
 <td style="text-align: center;">200</td>
 <td style="text-align: center;">68</td>
-<td style="text-align: center;">17%</td>
-<td style="text-align: center;">16%</td>
-<td style="text-align: center;">20%</td>
-<td style="text-align: center;">0.46 GiB</td>
 </tr>
 <tr class="even">
 <td>2</td>
 <td style="text-align: center;">240</td>
 <td style="text-align: center;">140</td>
 <td style="text-align: center;">49</td>
-<td style="text-align: center;">17%</td>
-<td style="text-align: center;">16%</td>
-<td style="text-align: center;">19%</td>
-<td style="text-align: center;">0.69 GiB</td>
 </tr>
 <tr class="odd">
-<td>3 (the Inkling 2 Mini setting)</td>
+<td>3 (Inkling 2 Mini)</td>
 <td style="text-align: center;">183</td>
 <td style="text-align: center;">107</td>
 <td style="text-align: center;">38</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">0.92 GiB</td>
 </tr>
 <tr class="even">
 <td>4</td>
 <td style="text-align: center;">147</td>
 <td style="text-align: center;">87</td>
 <td style="text-align: center;">31</td>
-<td style="text-align: center;">21%</td>
-<td style="text-align: center;">20%</td>
-<td style="text-align: center;">22%</td>
-<td style="text-align: center;">1.16 GiB</td>
 </tr>
 <tr class="odd">
 <td>5</td>
 <td style="text-align: center;">124</td>
 <td style="text-align: center;">73</td>
 <td style="text-align: center;">27</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pointer task, correct %</strong> (random guessing is about
+8%)</p>
+<table>
+<thead>
+<tr class="header">
+<th>Passes</th>
+<th style="text-align: center;">RTX 5090</th>
+<th style="text-align: center;">L20</th>
+<th style="text-align: center;">GB10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">20%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">19%</td>
+</tr>
+<tr class="odd">
+<td>3 (Inkling 2 Mini)</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: center;">21%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">22%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
 <td style="text-align: center;">22%</td>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">23%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>KV cache per 1,000 tokens</strong> (same on the 5090 and the
+L20)</p>
+<table>
+<thead>
+<tr class="header">
+<th>Passes</th>
+<th style="text-align: center;">KV cache</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: center;">0.46 GiB</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: center;">0.69 GiB</td>
+</tr>
+<tr class="odd">
+<td>3 (Inkling 2 Mini)</td>
+<td style="text-align: center;">0.92 GiB</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: center;">1.16 GiB</td>
+</tr>
+<tr class="odd">
+<td>5</td>
 <td style="text-align: center;">1.39 GiB</td>
 </tr>
 </tbody>
@@ -579,18 +631,16 @@ side</h2>
 machines in one table. Every run uses the same research checkpoint and
 changes only the pass count. The three Nvidia machines run vLLM and the
 Mac runs plain MLX.</p>
+<p><strong>Tokens per second</strong> (higher is faster)</p>
 <table>
 <thead>
 <tr class="header">
-<th>Passes through the 12 core layers</th>
-<th style="text-align: center;">RTX 5090 tokens/s</th>
-<th style="text-align: center;">L20 tokens/s</th>
-<th style="text-align: center;">GB10 tokens/s</th>
-<th style="text-align: center;">M5 Ultra (MLX) tokens/s</th>
-<th style="text-align: center;">RTX 5090 correct %</th>
-<th style="text-align: center;">L20 correct %</th>
-<th style="text-align: center;">GB10 correct %</th>
-<th style="text-align: center;">M5 Ultra correct %</th>
+<th>Passes</th>
+<th style="text-align: center;">RTX 5090</th>
+<th style="text-align: center;">L20</th>
+<th style="text-align: center;">GB10</th>
+<th style="text-align: center;">M5 Ultra (plain MLX)</th>
+<th style="text-align: center;">M5 Ultra (oMLX)</th>
 </tr>
 </thead>
 <tbody>
@@ -600,10 +650,7 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">200</td>
 <td style="text-align: center;">68</td>
 <td style="text-align: center;">117</td>
-<td style="text-align: center;">17%</td>
-<td style="text-align: center;">16%</td>
-<td style="text-align: center;">20%</td>
-<td style="text-align: center;">16%</td>
+<td style="text-align: center;">—</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -611,21 +658,15 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">140</td>
 <td style="text-align: center;">49</td>
 <td style="text-align: center;">67</td>
-<td style="text-align: center;">17%</td>
-<td style="text-align: center;">16%</td>
-<td style="text-align: center;">19%</td>
-<td style="text-align: center;">20%</td>
+<td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
-<td>3 (the Inkling 2 Mini setting)</td>
+<td>3 (Inkling 2 Mini)</td>
 <td style="text-align: center;">183</td>
 <td style="text-align: center;">107</td>
 <td style="text-align: center;">38</td>
 <td style="text-align: center;">46</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">24%</td>
-<td style="text-align: center;">28%</td>
+<td style="text-align: center;">124</td>
 </tr>
 <tr class="even">
 <td>4</td>
@@ -633,10 +674,7 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">87</td>
 <td style="text-align: center;">31</td>
 <td style="text-align: center;">36</td>
-<td style="text-align: center;">21%</td>
-<td style="text-align: center;">20%</td>
-<td style="text-align: center;">22%</td>
-<td style="text-align: center;">27%</td>
+<td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
 <td>5</td>
@@ -644,14 +682,69 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">73</td>
 <td style="text-align: center;">27</td>
 <td style="text-align: center;">29</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pointer task, correct %</strong> (random guessing is about
+8%)</p>
+<table>
+<thead>
+<tr class="header">
+<th>Passes</th>
+<th style="text-align: center;">RTX 5090</th>
+<th style="text-align: center;">L20</th>
+<th style="text-align: center;">GB10</th>
+<th style="text-align: center;">M5 Ultra (plain MLX)</th>
+<th style="text-align: center;">M5 Ultra (oMLX)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">19%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td>3 (Inkling 2 Mini)</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">28%</td>
+<td style="text-align: center;">24%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: center;">21%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">22%</td>
+<td style="text-align: center;">27%</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td>5</td>
 <td style="text-align: center;">22%</td>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">23%</td>
 <td style="text-align: center;">28%</td>
+<td style="text-align: center;">—</td>
 </tr>
 </tbody>
 </table>
-<p><video src="mp4/en/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling at 1 to 5 passes on four machines"></video></p>
+<p>The oMLX column has a number only at 3 passes because that checkpoint
+is fixed at 3.
+<video src="mp4/en/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling at 1 to 5 passes on four machines"></video></p>
 <ul>
 <li><strong>"Correct" is the score on the pointer task.</strong> The
 prompt lists a chain such as "Amy points to Ben. Ben points to Carl."
