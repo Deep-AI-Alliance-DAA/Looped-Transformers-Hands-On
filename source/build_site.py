@@ -19,7 +19,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zh_cn
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = "https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/"
+# Pinned to the current commit so a browser, GitHub's CDN or Medium never serves a stale chart or table image.
+# Build once, commit (so the images exist at that commit), build again, commit the pages.
+REF = os.environ.get("ASSET_REF") or subprocess.run(["git", "rev-parse", "HEAD"], cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                    capture_output=True, text=True).stdout.strip() or "main"
+RAW = f"https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/{REF}/"
 REPO = "https://github.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On"
 LANGS = {
     "en": dict(src="looped-transformers-en.md", readme="README.md", medium="en.html", page="index.html", html_lang="en", label="English"),

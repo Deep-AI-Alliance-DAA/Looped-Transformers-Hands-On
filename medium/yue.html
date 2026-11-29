@@ -24,7 +24,7 @@ MLX。下面由零講起，連 code 同點樣跑都有。</p>
 </blockquote>
 <p>就係咁簡單。同一組 weights，用多幾次。</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/01-standard-vs-looped.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/zh/01-standard-vs-looped.gif"
 alt="普通 transformer 同 looped transformer" /></p>
 <h3 id="用考試嚟諗">用考試嚟諗</h3>
 <p>想像你喺度做一條數。</p>
@@ -37,12 +37,12 @@ alt="普通 transformer 同 looped transformer" /></p>
 <p>兩樣唔係二揀一。Agent 每一步都係靠個 model 諗，個 model
 自己諗得深啲，出面就可以兜少幾轉。</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/img/zh/01-where-the-loop-lives.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/img/zh/01-where-the-loop-lives.png"
 alt="個 loop 喺邊度兜：Agent 喺外面，looped transformer 喺入面" /></p>
 <h3 id="點解重要">點解重要</h3>
 <p>一個 model 有兩樣嘢，以前係綁死一齊嘅：</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-01.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-01.png"
 alt="即係乜 / 靠乜嚟" /></p>
 <p>普通 transformer 加一層，兩樣一齊加。想推多幾步，部機就要多啲
 RAM。</p>
@@ -50,7 +50,7 @@ RAM。</p>
 唔變，用時間換步數。所以佢最啱 RAM 緊張嘅地方，例如
 laptop、單張顯示卡、手機。</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/img/zh/02-layers-vs-passes.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/img/zh/02-layers-vs-passes.png"
 alt="加層定兜圈：RAM、推理步數同時間嘅示意比較" /></p>
 <p>代價都要講：行 3 轉就慢 3 轉。同埋佢<strong>唔會令個 model
 知多咗嘢</strong>，因為 parameters 冇多到。David Louapre
@@ -68,7 +68,7 @@ alt="加層定兜圈：RAM、推理步數同時間嘅示意比較" /></p>
 <li><strong>Coda</strong>（收尾）：行一次，將結果變返做答案。</li>
 </ol>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/img/zh/03-prelude-core-coda.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/img/zh/03-prelude-core-coda.png"
 alt="Prelude、Core、Coda 三嚿嘢" /></p>
 <p>成個重點其實得一個 <code>for</code> loop：</p>
 <pre>x0 = prelude(x)
@@ -83,7 +83,7 @@ answer = coda(x)</pre>
 <p>題目好簡單：32 個 node，每個指住下一個，連成幾條 chain。每個 node
 都要答「我條 chain 最尾係邊個」。</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/02-pointer-jumping.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/zh/02-pointer-jumping.gif"
 alt="跟箭嘴點解可以每轉 double" /></p>
 <p>（示意圖。）老實做法係一層跟一支箭嘴。但 attention 有一招叫
 <strong>pointer jumping</strong>：每個 node
@@ -99,13 +99,13 @@ double。</p>
 </ul>
 <p>四部機嘅結果（90% 準確度可以去到幾多步）：</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-02.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-02.png"
 alt="中間行幾多轉 / RTX 5090（PyTorch） / L20（PyTorch） / GB10（PyTorch） / M5 Ultra（MLX）" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/09-my-own-run-rtx5090.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/zh/09-my-own-run-rtx5090.gif"
 alt="RTX 5090 嘅結果" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/10-my-own-run-m5ultra-mlx.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/zh/10-my-own-run-m5ultra-mlx.gif"
 alt="M5 Ultra 用 MLX 嘅結果" /></p>
 <p>睇到三樣嘢：</p>
 <ul>
@@ -151,19 +151,19 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 <p>結果（同一份 checkpoint，淨係改轉數）：</p>
 <p><strong>每秒出幾多 token</strong>（越高越快）</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-03.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-03.png"
 alt="轉數 / RTX 5090 / L20 / GB10" /></p>
 <p><strong>答啱率</strong>（亂估大約 8%）</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-04.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-04.png"
 alt="轉數 / RTX 5090 / L20 / GB10" /></p>
 <p><strong>每 1,000 個 token 嘅 KV cache</strong>（5090 同 L20
 一樣）</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-05.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-05.png"
 alt="轉數 / KV cache" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/13-inkling-passes-nvidia-vllm.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/zh/13-inkling-passes-nvidia-vllm.gif"
 alt="Inkling 喺 RTX 5090、L20 同 GB10 經 vLLM 行 1 至 5 轉" /></p>
 <ul>
 <li><strong>行多一轉就慢一截，慢幾多同估嘅差唔多。</strong> 個 model 有
@@ -221,10 +221,10 @@ model、同一條題目，逐行對得返。寫法上最大分別係 MLX 係 laz
 <p><strong>玩真嘢 Inkling</strong>。Mac 上面有兩條路，我兩條都喺部 M5
 Ultra 實跑咗：</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-06.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-06.png"
 alt="路線一：oMLX / 路線二：純 MLX" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/img/zh/04-mac-two-routes.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/img/zh/04-mac-two-routes.png"
 alt="喺 Mac 玩 Inkling 嘅兩條路" /></p>
 <h4 id="路線一omlx-084最易最快">路線一：oMLX 0.8.4（最易、最快）</h4>
 <p><a href="https://github.com/jundot/omlx">oMLX</a> 係一個 Mac
@@ -251,10 +251,10 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 層入面第 6 至 18 層行 3 轉。</p>
 <p>結果（全部都係 3 轉，M5 Ultra）：</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-07.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-07.png"
 alt="設定 / 每秒出幾多 token / 記憶體 / 答啱率" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/12-inkling-omlx-speed-m5ultra.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/zh/12-inkling-omlx-speed-m5ultra.gif"
 alt="同樣行 3 轉，oMLX 0.8.4 快幾多" /></p>
 <ul>
 <li><strong>快咗兩倍幾。</strong> 同樣行 3 轉，由每秒 46 個 token 變 106
@@ -281,7 +281,7 @@ thinking。所以「唔畀寫草稿」嘅測試我改用
 5，unload 再 load，做完還原（<code>code/omlx_passes.sh</code>）：</li>
 </ul>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-08.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-08.png"
 alt="轉數 / 每秒出幾多 token / 記憶體 / 答啱率" /></p>
 <p>速度照樣跟轉數跌，但答啱率一離開 3 轉就跌到亂估（約
 8%）或者更差。原因係呢份 checkpoint 訓練嗰陣固定行 3 轉（config 寫住
@@ -309,10 +309,10 @@ cfg[&quot;loop_config&quot;][&quot;num_passes&quot;] = 2            # 1 至 5
 model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</pre>
 <p>結果（同一份 checkpoint，淨係改轉數）：</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-09.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-09.png"
 alt="中間 12 層行幾多轉 / 每秒出幾多 token / 記憶體 / 答啱率" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/11-inkling-passes-m5ultra-mlx.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/zh/11-inkling-passes-m5ultra-mlx.gif"
 alt="Inkling varloop 喺 M5 Ultra 行 1 至 5 轉" /></p>
 <ul>
 <li><strong>記憶體一粒都冇加（我啲 prompt
@@ -339,16 +339,16 @@ checkpoint（<code>Inkling-2-Mini-oQ4e-mtp</code>），訓練嗰陣固定 3
 轉。</p>
 <p><strong>每秒出幾多 token</strong>（越高越快）</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-10.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-10.png"
 alt="轉數 / RTX 5090 / L20 / GB10 / M5 Ultra（純 MLX） / M5 Ultra（oMLX）" /></p>
 <p><strong>答啱率</strong>（亂估大約 8%）</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-11.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-11.png"
 alt="轉數 / RTX 5090 / L20 / GB10 / M5 Ultra（純 MLX） / M5 Ultra（oMLX）" /></p>
 <p>oMLX 嗰欄係改 config 逐個轉數行出嚟。佢快過純 MLX，但嗰份 checkpoint
 訓練嗰陣固定 3 轉，所以得 3 轉答得啱，其餘轉數跌到亂估水平。</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/14-inkling-passes-four-machines.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/zh/14-inkling-passes-four-machines.gif"
 alt="Inkling 喺四部機行 1 至 5 轉" /></p>
 <ul>
 <li><strong>「答啱」即係跟箭嘴題嘅答啱率。</strong> 題目畀一串「Amy 指住
@@ -361,7 +361,7 @@ Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會�
 2 Mini 嘅設定），由快到慢排：</li>
 </ul>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-12.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-12.png"
 alt="3 轉排名 / 機器 / 引擎 / 每秒 token / 答啱率" /></p>
 <p>用純 MLX，Mac 只係快過 GB10；轉用 oMLX 就快過 L20，僅次於
 5090。圖入面斜紋嗰組柱就係 oMLX。排名表用嘅 124 係之前單獨跑 3
@@ -377,7 +377,7 @@ vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，訓
 引擎同佢啲設定。所以睇呢類數字，要問埋「引擎調校咗未」。</p>
 <p>我實際量到嘅調校：</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-13.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/yue-13.png"
 alt="調校 / 機器 / 結果" /></p>
 <p>仲有幾樣我<strong>冇試</strong>，但好可能有幫助：</p>
 <ul>
@@ -397,7 +397,7 @@ model 仲新，各個引擎嘅支援啱啱先出（vLLM 要 nightly 版，oMLX 0
 loop kernel），所以呢啲數字之後好可能再升。</p>
 <h3 id="點樣扮人腦">點樣扮人腦</h3>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/08-brain-vs-loop.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/zh/08-brain-vs-loop.gif"
 alt="人腦同 looped transformer" /></p>
 <p>呢段係類比，唔係話兩樣嘢一樣。</p>
 <ul>

@@ -27,7 +27,7 @@ adds none; it runs its middle layers <strong>several times</strong>.</p>
 </blockquote>
 <p>That is all. Same weights, used more than once.</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/01-standard-vs-looped.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/en/01-standard-vs-looped.gif"
 alt="Standard transformer vs looped transformer" /></p>
 <h3 id="think-of-an-exam">Think of an exam</h3>
 <p>You are solving a maths problem.</p>
@@ -43,12 +43,12 @@ extra is written.</li>
 thinking. If the model thinks deeper on its own, the agent needs fewer
 trips round the outside loop.</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/img/en/01-where-the-loop-lives.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/img/en/01-where-the-loop-lives.png"
 alt="Where the loop happens: outside the model for an agent, inside it for a looped transformer" /></p>
 <h3 id="why-it-matters">Why it matters</h3>
 <p>A model has two things that used to be welded together:</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-01.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-01.png"
 alt="What it is / What pays for it" /></p>
 <p>Add a layer to a normal transformer and you get more of both. If you
 only wanted more reasoning steps, you still pay in RAM.</p>
@@ -56,7 +56,7 @@ only wanted more reasoning steps, you still pay in RAM.</p>
 and you buy steps with time. That suits places where RAM is tight, such
 as a laptop, a single graphics card or a phone.</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/img/en/02-layers-vs-passes.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/img/en/02-layers-vs-passes.png"
 alt="More layers or more passes: a schematic comparison of RAM, reasoning steps and time" /></p>
 <p>The costs are real. Three passes take three times as long. And
 looping <strong>does not make the model know more</strong>, because no
@@ -78,7 +78,7 @@ something the model can work with.</li>
 answer.</li>
 </ol>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/img/en/03-prelude-core-coda.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/img/en/03-prelude-core-coda.png"
 alt="Prelude, Core and Coda" /></p>
 <p>The whole point fits in one <code>for</code> loop:</p>
 <pre>x0 = prelude(x)
@@ -95,7 +95,7 @@ the arrows</h3>
 forming a few chains. Every node must answer "which node is at the end
 of my chain?"</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/02-pointer-jumping.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/en/02-pointer-jumping.gif"
 alt="Why the reach can double every layer" /></p>
 <p>(Illustration, not data.) The naive method follows one arrow per
 layer. Attention has a better trick called <strong>pointer
@@ -114,13 +114,13 @@ seen</li>
 <p>Results on four machines (longest chain answered with at least 90%
 accuracy):</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-02.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-02.png"
 alt="Core passes / RTX 5090 (PyTorch) / L20 (PyTorch) / GB10 (PyTorch) / M5 Ultra (MLX)" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/09-my-own-run-rtx5090.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/en/09-my-own-run-rtx5090.gif"
 alt="Result on the RTX 5090" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/10-my-own-run-m5ultra-mlx.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/en/10-my-own-run-m5ultra-mlx.gif"
 alt="Result on the M5 Ultra with MLX" /></p>
 <p>Three things to notice:</p>
 <ul>
@@ -169,19 +169,19 @@ the same questions as the Mac scripts, then stops that server.</p>
 <p>Results (same checkpoint, only the pass count changes):</p>
 <p><strong>Tokens per second</strong> (higher is faster)</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-03.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-03.png"
 alt="Passes / RTX 5090 / L20 / GB10" /></p>
 <p><strong>Accuracy</strong> (random guessing is about 8%)</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-04.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-04.png"
 alt="Passes / RTX 5090 / L20 / GB10" /></p>
 <p><strong>KV cache per 1,000 tokens</strong> (same on the 5090 and the
 L20)</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-05.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-05.png"
 alt="Passes / KV cache" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/13-inkling-passes-nvidia-vllm.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/en/13-inkling-passes-nvidia-vllm.gif"
 alt="Inkling on the RTX 5090, L20 and GB10 through vLLM: speed and accuracy by pass count" /></p>
 <ul>
 <li><strong>Every extra pass costs speed, by about the amount you would
@@ -251,10 +251,10 @@ is that MLX is lazy: nothing is computed until you call
 <p><strong>The real thing, Inkling.</strong> There are two routes on a
 Mac, and I ran both on the M5 Ultra:</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-06.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-06.png"
 alt="Route 1: oMLX / Route 2: plain MLX" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/img/en/04-mac-two-routes.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/img/en/04-mac-two-routes.png"
 alt="Two routes for running Inkling on a Mac" /></p>
 <h4 id="route-1-omlx-084-easiest-and-fastest">Route 1: oMLX 0.8.4
 (easiest and fastest)</h4>
@@ -284,10 +284,10 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # my t
 3 times.</p>
 <p>Results (all at 3 passes, M5 Ultra):</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-07.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-07.png"
 alt="Setting / Tokens per second / Memory / Accuracy" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/12-inkling-omlx-speed-m5ultra.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/en/12-inkling-omlx-speed-m5ultra.gif"
 alt="Same 3 passes, how much faster is oMLX 0.8.4" /></p>
 <ul>
 <li><strong>More than twice as fast.</strong> At the same 3 passes, 46
@@ -321,7 +321,7 @@ unloaded and reloaded the model each time, then restored it
 (<code>code/omlx_passes.sh</code>):</li>
 </ul>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-08.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-08.png"
 alt="Passes / Tokens per second / Memory / Accuracy" /></p>
 <p>Speed still falls with every pass, but accuracy drops to random
 guessing (about 8%) or worse as soon as you leave 3. This checkpoint was
@@ -355,10 +355,10 @@ cfg[&quot;loop_config&quot;][&quot;num_passes&quot;] = 2            # 1 to 5
 model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</pre>
 <p>Results (same checkpoint, only the pass count changes):</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-09.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-09.png"
 alt="Passes through the 12 core layers / Tokens per second / Memory / Accuracy" /></p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/11-inkling-passes-m5ultra-mlx.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/en/11-inkling-passes-m5ultra-mlx.gif"
 alt="Inkling on the M5 Ultra: speed, memory and accuracy by pass count" /></p>
 <ul>
 <li><strong>Memory did not move (my prompts were short); speed fell with
@@ -389,18 +389,18 @@ checkpoint (<code>Inkling-2-Mini-oQ4e-mtp</code>) trained at a fixed 3
 passes.</p>
 <p><strong>Tokens per second</strong> (higher is faster)</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-10.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-10.png"
 alt="Passes / RTX 5090 / L20 / GB10 / M5 Ultra (plain MLX) / M5 Ultra (oMLX)" /></p>
 <p><strong>Accuracy</strong> (random guessing is about 8%)</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-11.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-11.png"
 alt="Passes / RTX 5090 / L20 / GB10 / M5 Ultra (plain MLX) / M5 Ultra (oMLX)" /></p>
 <p>The oMLX column comes from editing the config for each pass count. It
 is faster than plain MLX, but that checkpoint was trained at a fixed 3
 passes, so only 3 answers correctly and the other pass counts fall to
 random guessing.</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/14-inkling-passes-four-machines.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/en/14-inkling-passes-four-machines.gif"
 alt="Inkling at 1 to 5 passes on four machines" /></p>
 <ul>
 <li><strong>"Correct" is the score on the pointer task.</strong> The
@@ -418,7 +418,7 @@ engine.</strong> At 3 passes (the Inkling 2 Mini setting), fastest
 first:</li>
 </ul>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-12.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-12.png"
 alt="Rank at 3 passes / Machine / Engine / Tokens/s / Accuracy" /></p>
 <p>With plain MLX the Mac only beats the GB10. With oMLX it beats the
 L20 and is second to the 5090. The hatched bars in the chart are oMLX.
@@ -440,7 +440,7 @@ its settings did. So when you read numbers like these, also ask whether
 the engine was tuned.</p>
 <p>Tuning I actually measured:</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-13.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/medium/tables/en-13.png"
 alt="Tuning / Machine / Result" /></p>
 <p>Things I did <strong>not</strong> test that would probably help:</p>
 <ul>
@@ -464,7 +464,7 @@ oMLX got loop kernels in 0.8.4), so these numbers will probably
 rise.</p>
 <h3 id="how-it-resembles-a-brain">How it resembles a brain</h3>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/08-brain-vs-loop.gif"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/27580b2539ceb75280b8ad9ca4414bd2a1478d18/gif/en/08-brain-vs-loop.gif"
 alt="Visual cortex vs looped transformer" /></p>
 <p>This section is an analogy. It does not claim the two are the
 same.</p>
