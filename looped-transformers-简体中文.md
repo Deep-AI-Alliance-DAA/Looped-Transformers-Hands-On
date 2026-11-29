@@ -1,6 +1,6 @@
 # 大家都在做 Agent，我去玩 Looped Transformers
 
-大家都在做 Agent。这次我没有跟，改去玩另一样东西：**looped transformer**。我在自己的 RTX 5090 用 PyTorch 训练了一个小的，在 M5 Ultra 用 MLX 又训练了一个，每次不用半分钟。之后再在三部机器上把真实的 looped model Inkling 由 1 轮跑到 5 轮：RTX 5090 和 L20 经 vLLM，Mac 经 oMLX 0.8.4 和纯 MLX。这篇文章由零讲起，附上 code 和运行方法。
+大家都在做 Agent。这次我没有跟，改去玩另一样东西：**looped transformer**。我在自己的 RTX 5090 用 PyTorch 训练了一个小的，在 M5 Ultra 用 MLX 又训练了一个，每次不用半分钟。之后再在四部机器上把真实的 looped model Inkling 由 1 轮跑到 5 轮：RTX 5090、L20 和一部 GB10 经 vLLM，Mac 经 oMLX 0.8.4 和纯 MLX。这篇文章由零讲起，附上 code 和运行方法。
 
 ## 一句话讲完
 
@@ -74,15 +74,15 @@ answer = coda(x)
 - 训练时 chain **最长 8 步**，每个 training step 随机跑 1 至 4 轮
 - 测试时去到 **16 步**，也就是它从未见过的长度
 
-三部机器的结果（准确度达 90% 的最长 chain）：
+四部机器的结果（准确度达 90% 的最长 chain）：
 
-| 中间跑多少轮 | RTX 5090（PyTorch） | L20（PyTorch） | M5 Ultra（MLX） |
-| --- | --- | --- | --- |
-| 1 轮 | 8 步 | 8 步 | 8 步 |
-| 2 轮 | 15 步 | 15 步 | 9 步 |
-| 3 轮 | 16 步 | 16 步 | 16 步 |
-| 4 轮 | 16 步 | 16 步 | 16 步 |
-| 训练时间（4000 steps） | 16 秒 | 18 秒 | 30 秒 |
+| 中间跑多少轮 | RTX 5090（PyTorch） | L20（PyTorch） | GB10（PyTorch） | M5 Ultra（MLX） |
+| --- | --- | --- | --- | --- |
+| 1 轮 | 8 步 | 8 步 | 8 步 | 8 步 |
+| 2 轮 | 15 步 | 15 步 | 15 步 | 9 步 |
+| 3 轮 | 16 步 | 16 步 | 16 步 | 16 步 |
+| 4 轮 | 16 步 | 16 步 | 16 步 | 16 步 |
+| 训练时间（4000 steps） | 16 秒 | 18 秒 | 23 秒 | 30 秒 |
 
 ![RTX 5090 的结果](mp4/zh-CN/09-my-own-run-rtx5090.mp4)
 
@@ -107,9 +107,9 @@ python looped_torch.py
 
 想看它的极限，可以改用 `--train-hops 16 --test-hops 32 --train-passes 6`。
 
-**真实 model：Inkling。** 我用可以自选轮数的 research 版（`TML-d24-varloop-research`，约 20 GB），在自己的两张卡上经 [vLLM](https://github.com/vllm-project/vllm) 实际跑了：RTX 5090（32 GB）和 L20（48 GB）。
+**真实 model：Inkling。** 我用可以自选轮数的 research 版（`TML-d24-varloop-research`，约 20 GB），在三部 Nvidia 机器上经 [vLLM](https://github.com/vllm-project/vllm) 实际跑了：RTX 5090（32 GB）、L20（48 GB），以及一部 GB10（MSI EdgeXpert：Arm CPU，128 GB 内存由 CPU 和 GPU 共用）。
 
-先说一个陷阱。我测试当日（2026-11-29）vLLM 的正式版还加载不了 Inkling，所以我在一个独立环境安装了 nightly 版（`0.34.1rc1.dev335`）：
+先说一个陷阱。我测试当日（2026-11-29）vLLM 的正式版还加载不了 Inkling，所以我在一个独立环境安装了 nightly 版（`0.34.1rc1.dev335`；GB10 是 Arm 架构，用的是下一个 commit 的 aarch64 wheel，`dev336`）：
 
 ```bash
 python3 -m venv vllm-venv
@@ -131,21 +131,23 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 
 结果（同一份 checkpoint，只改轮数）：
 
-| 中间 12 层跑多少轮 | RTX 5090 每秒 token | L20 每秒 token | RTX 5090 追箭头题 | L20 追箭头题 | 每 1,000 token 的 KV cache |
-| --- | --- | --- | --- | --- | --- |
-| 1 轮 | 349 | 200 | 17% | 16% | 0.46 GiB |
-| 2 轮 | 240 | 140 | 17% | 16% | 0.69 GiB |
-| 3 轮（Inkling 2 Mini 的设置） | 183 | 107 | 24% | 24% | 0.92 GiB |
-| 4 轮 | 147 | 87 | 21% | 20% | 1.16 GiB |
-| 5 轮 | 124 | 73 | 22% | 20% | 1.39 GiB |
+| 中间 12 层跑多少轮 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | RTX 5090 追箭头题 | L20 追箭头题 | GB10 追箭头题 | 每 1,000 token 的 KV cache（5090、L20） |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 轮 | 349 | 200 | 68 | 17% | 16% | 20% | 0.46 GiB |
+| 2 轮 | 240 | 140 | 49 | 17% | 16% | 19% | 0.69 GiB |
+| 3 轮（Inkling 2 Mini 的设置） | 183 | 107 | 38 | 24% | 24% | 24% | 0.92 GiB |
+| 4 轮 | 147 | 87 | 31 | 21% | 20% | 22% | 1.16 GiB |
+| 5 轮 | 124 | 73 | 27 | 22% | 20% | 23% | 1.39 GiB |
 
-![Inkling 在 RTX 5090 和 L20 上经 vLLM：不同轮数的速度和准确度](mp4/zh-CN/13-inkling-passes-nvidia-vllm.mp4)
+![Inkling 在 RTX 5090、L20 和 GB10 上经 vLLM：不同轮数的速度和准确度](mp4/zh-CN/13-inkling-passes-nvidia-vllm.mp4)
 
-- **每多一轮就慢一截，幅度和预计的差不多。** 这个 model 有 24 层，中间 12 层重复运行，所以 1 轮是跑 24 层，3 轮是跑 48 层。层数加倍，5090 由每秒 349 个 token 变成 183 个，几乎刚好一半。L20 也一样（200 变 107）。
-- **权重没有增加。** 两张卡在每个轮数下，vLLM 报告的权重都是 17.64 GiB。
+- **每多一轮就慢一截，幅度和预计的差不多。** 这个 model 有 24 层，中间 12 层重复运行，所以 1 轮是跑 24 层，3 轮是跑 48 层。层数加倍，5090 由每秒 349 个 token 变成 183 个，几乎刚好一半。L20 也一样（200 变 107）。GB10 跌幅小一点（68 变 38）。
+- **权重没有增加。** 三部机器在每个轮数下，vLLM 报告的权重都是 17.64 GiB。
 - **KV cache 却会增加，这是「RAM 不变」没有说的部分。** 每一轮都要保留自己的 attention cache，所以每 1,000 个 token 的 context 所需内存是直线上升的，由 1 轮的 0.46 GiB 到 5 轮的 1.39 GiB。Prompt 短的时候不会察觉，context 长就会：跑 4 轮时，vLLM 在我给它的内存之内开不了 4,096 token 的 context，直接拒绝启动。
 - **追箭头题的走势和 Mac 上一样。** 1 轮和 2 轮持平，3 轮上一级，之后没有再进步。题目相同，同样「不准写草稿」（只看 "Answer:" 之后第一个 token），每个轮数 280 条题目，只跑一次，随机猜约 8%。它支持「那几轮确实有在做事」，更细的结论就说不了。
 - **两张卡都是共用的。** 5090 本身已经有另一个服务占用 7 GB，L20 被占用 20 GB，我没有停掉它们。所以 context 设得很短：5090 是 1,024 token（4、5 轮是 512），L20 是 4,096（4、5 轮是 2,048）。官方要求 32 GB VRAM；context 短的话，5090 剩下的 23 GB 已经跑得动。
+- **GB10 是三部之中最慢、内存最多的。** 它有 128 GB，但由 CPU 和 GPU 共用；跑 3 轮时每秒 38 个 token，5090 是 183 个。它同样是共用的：LM Studio 加载了另外三个 model（约 53 GB），我没有停掉。Context 和 5090 一样是 1,024 token。
+- **GB10 多了三件事要处理。** 第一，vLLM 第一次启动时要编译一个小工具，需要 Python 的 header（`python3-dev`）。第二，启动很慢：第一个 server 约 6 分钟，之后每个 2 至 3 分钟，两张卡只要 24 秒。第三件最花时间：内存是共用的，vLLM 量度「GPU 可用内存」期间数字会变，所以 `--gpu-memory-utilization` 靠不住。设 0.2 时，它在权重之外再给了 KV cache 21.4 GiB；设 0.1 时就以 "Error in memory profiling" 拒绝启动。最后可行的做法是直接指定 KV cache 大小，并把比例设低：`--kv-cache-memory-bytes 8589934592 --gpu-memory-utilization 0.05`（8 GiB，我的 script 里是 `--kv-gib 8 --mem 0.05`）。1 轮是用第一种方法跑的，2 至 5 轮用固定大小。固定 8 GiB 之下，2 轮时 cache 放得下 11,389 个 token，5 轮时是 5,693 个，即每 1,000 token 0.70 和 1.41 GiB，增幅和两张卡一样。
 - **不要把这些速度和下面 Mac 的数字当成硬件 benchmark 来比较。** 引擎不同（这里是 vLLM，Mac 那边是未合并的 mlx-lm branch 或 oMLX），oMLX 用的还是 4-bit checkpoint。
 
 我也试过 model card 上的 `transformers` 写法（`AutoModelForMultimodalLM.from_pretrained(model_id, text_config={"loop_num_passes": 2})`）。在我的机器上权重加载得非常慢，我把它停掉了，所以这条路我不能保证。另外还有给 llama.cpp 用的 GGUF 版（`ggml-org/Inkling-2-Mini-GGUF`），我没有跑过。
@@ -265,12 +267,12 @@ MLX 是 Apple Silicon 专用的。我试过在 Linux 上跑：CPU 版慢到跑�
 
 ## 总结
 
-Agent 在 model 外面循环，每一轮都要写字。Looped transformer 在里面循环，不用写字。循环换来的是推理步数，换不到知识；省的是 RAM，付出的是时间。我那个 34 万参数的小 model，训练时只见过最长 8 步的题目，多跑两轮就答到 16 步，在 5090 和 M5 Ultra 上都重现了。真实 model Inkling 在 RTX 5090、L20 和 Mac 上都是每多跑一轮就慢一截，权重大小不变；会增加的只有 KV cache，context 长的时候就要留意。在 Mac 上，oMLX 0.8.4 跑同样 3 轮比纯 MLX 快两倍多。
+Agent 在 model 外面循环，每一轮都要写字。Looped transformer 在里面循环，不用写字。循环换来的是推理步数，换不到知识；省的是 RAM，付出的是时间。我那个 34 万参数的小 model，训练时只见过最长 8 步的题目，多跑两轮就答到 16 步，在 5090、L20、GB10 和 M5 Ultra 上都重现了。真实 model Inkling 在 RTX 5090、L20、GB10 和 Mac 上都是每多跑一轮就慢一截，权重大小不变；会增加的只有 KV cache，context 长的时候就要留意。在 Mac 上，oMLX 0.8.4 跑同样 3 轮比纯 MLX 快两倍多。
 
 ## 文件与出处
 
 - Code：`file code/looped_torch.py`（Nvidia）、`file code/looped_mlx.py`（Mac）、`file code/inkling_passes_mlx.py`（纯 MLX，Inkling 跑 1 至 5 轮）、`file code/inkling_omlx.py`（经 oMLX 测试 Inkling）、`file code/inkling_vllm.py`（Nvidia 经 vLLM，Inkling 跑 1 至 5 轮）
-- 我的运行结果和 log：`file source/result_5090.json`、`file source/result_l20.json`、`file source/result_m5ultra_mlx.json`、`file source/result_inkling_m5ultra_mlx.json`、`file source/result_inkling_m5ultra_omlx.json`、`file source/result_inkling_5090_vllm.json`、`file source/result_inkling_l20_vllm.json`、`source/run_*.log`
+- 我的运行结果和 log：`file source/result_5090.json`、`file source/result_l20.json`、`file source/result_gb10.json`、`file source/result_m5ultra_mlx.json`、`file source/result_inkling_m5ultra_mlx.json`、`file source/result_inkling_m5ultra_omlx.json`、`file source/result_inkling_5090_vllm.json`、`file source/result_inkling_l20_vllm.json`、`file source/result_inkling_gb10_vllm.json`、`source/run_*.log`
 - 这个概念、chain 题目和「死记事实」实验的数字出自 David Louapre, [Looped Transformers: Thinking twice with the same weights](https://huggingface.co/spaces/dlouapre/looped-transformers)（Hugging Face，2026-11-25，CC BY 4.0）。GIF 01、02、08 是我重画的示意图。
 - Inkling 2 Mini 的运行方法和硬件要求：[Hugging Face blog](https://hf.co/blog/inkling2mini)、[TML-d24-varloop-research model card](https://huggingface.co/thinkingmachines/TML-d24-varloop-research)
 - GLM-5.4：[Z.ai overview](https://docs.z.ai/guides/llm/glm-5.4)

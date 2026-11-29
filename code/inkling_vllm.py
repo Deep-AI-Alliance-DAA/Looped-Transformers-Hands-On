@@ -73,7 +73,10 @@ def direct(q):
 def gpu_used(gpu):
     o = subprocess.run(["nvidia-smi", "-i", str(gpu), "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
                        capture_output=True, text=True).stdout
-    return int(o.strip())
+    try:
+        return int(o.strip())
+    except ValueError:  # unified-memory boxes (GB10) report N/A
+        return None
 
 
 def main():
@@ -87,6 +90,9 @@ def main():
     ap.add_argument("--host-ram", default="30G", help="cap on host RAM for the server")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--max-len", type=int, default=4096, help="context length; lower it if VRAM is tight")
+    ap.add_argument("--kv-gib", type=float, default=0,
+                    help="fixed KV cache size in GiB; use on unified-memory boxes (GB10) where vLLM's free-memory profiling is unreliable")
+    ap.add_argument("--model", default=REPO, help="repo id or a local folder with the checkpoint")
     ap.add_argument("--out", default="result_inkling_vllm.json")
     a = ap.parse_args()
     global BASE
@@ -95,14 +101,17 @@ def main():
     questions = {h: [make_question(rng, h) for _ in range(a.n)] for h in HOPS}
     env = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=str(a.gpu))
     out = {"repo": REPO, "label": a.label, "engine": "vLLM", "n_per_hop": a.n, "hops": HOPS,
-           "gpu_memory_utilization": a.mem, "max_model_len": a.max_len, "runs": []}
+           "gpu_memory_utilization": a.mem, "kv_cache_gib_fixed": a.kv_gib or None,
+           "max_model_len": a.max_len, "runs": []}
 
     for p in a.passes:
-        cmd = [a.vllm, "serve", REPO, "--host", "127.0.0.1", "--port", str(a.port),
+        cmd = [a.vllm, "serve", a.model, "--host", "127.0.0.1", "--port", str(a.port),
                "--served-model-name", "inkling", "--max-model-len", str(a.max_len),
                "--gpu-memory-utilization", str(a.mem),
                "--limit-mm-per-prompt", json.dumps({"image": 0}),  # text only
                "--hf-overrides", json.dumps({"text_config": {"loop_num_passes": p}})]
+        if a.kv_gib:
+            cmd += ["--kv-cache-memory-bytes", str(int(a.kv_gib * 2**30))]
         if shutil.which("systemd-run"):  # keep the server from starving other services of host RAM
             cmd = ["systemd-run", "--user", "--scope", "--quiet", "-p", f"MemoryMax={a.host_ram}",
                    "-p", "MemorySwapMax=0"] + cmd
@@ -141,10 +150,16 @@ def main():
                 print(f"{a.label} passes={p} hops={h:2d} acc={acc[h]:.2f} chance={1/(3*(h+1)):.2f}", flush=True)
             logtxt = open(log.name, errors="replace").read()
             m = re.search(r"Model loading took ([\d.]+) GiB", logtxt)
+            kv = re.search(r"Available KV cache memory: ([\d.]+) GiB", logtxt)
+            kvt = re.search(r"GPU KV cache size: ([\d,]+) tokens", logtxt)
+            mem_kb = [int(l.split()[1]) for l in open("/proc/meminfo") if l.startswith("MemAvailable")][0]
             run = {"passes": p, "load_s": round(load_s, 1), "speed_runs": sp,
                    "gen_tps": sorted(s["tps"] for s in sp)[1],
                    "weights_gib": float(m.group(1)) if m else None,
-                   "gpu_reserved_mib": gpu_used(a.gpu) - before,
+                   "kv_cache_gib": float(kv.group(1)) if kv else (a.kv_gib or None),
+                   "kv_cache_tokens": int(kvt.group(1).replace(",", "")) if kvt else None,
+                   "host_mem_available_gib": round(mem_kb / 2**20, 1),
+                   "gpu_reserved_mib": None if before is None else gpu_used(a.gpu) - before,
                    "acc": acc, "acc_mean": round(sum(acc.values()) / len(acc), 3),
                    "chain_s": round(time.time() - t1, 1), "long_answer": text, "misses": misses}
             print(json.dumps({k: run[k] for k in ("passes", "load_s", "gen_tps", "weights_gib",

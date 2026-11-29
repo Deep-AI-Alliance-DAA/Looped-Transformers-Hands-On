@@ -1,5 +1,5 @@
 """Inkling varloop on Nvidia through vLLM: speed and pointer-task accuracy by pass count.
-Usage: python make_gif_nvidia.py yue|en|zh|zh-CN OUT.gif   (reads result_inkling_{5090,l20}_vllm.json next to it)"""
+Usage: python make_gif_nvidia.py yue|en|zh|zh-CN OUT.gif   (reads result_inkling_{5090,l20,gb10}_vllm.json next to it)"""
 import json, os, sys
 import numpy as np
 import matplotlib
@@ -16,26 +16,27 @@ for f in [REG, REG.replace("Regular", "Bold")]:
 plt.rcParams["font.family"] = fm.FontProperties(fname=REG).get_name()
 plt.rcParams["axes.spines.top"] = False
 plt.rcParams["axes.spines.right"] = False
-C5090, CL20, GREY, INK, SOFT = "#E8590C", "#1971C2", "#868E96", "#212529", "#DEE2E6"
+C5090, CL20, CGB10, GREY, INK, SOFT = "#E8590C", "#1971C2", "#2F9E44", "#868E96", "#212529", "#DEE2E6"
 T = {
     "yue": dict(tps="每秒出幾多 token", acc="跟箭嘴題答啱 %（唔畀寫草稿）", x="中間 12 層行幾多轉",
-                head="Inkling varloop 喺 Nvidia：行 {} 轉", sub="同一份 checkpoint，vLLM。兩張卡都係轉數越多越慢；weights 一直係 17.6 GiB。",
+                head="Inkling varloop 喺 Nvidia：行 {} 轉", sub="同一份 checkpoint，vLLM。三部機都係轉數越多越慢；weights 一直係 17.6 GiB。",
                 guess="亂估大約 8%"),
     "en": dict(tps="tokens per second", acc="pointer-task accuracy % (no scratchpad)", x="passes through the 12 core layers",
-               head="Inkling varloop on Nvidia: passes = {}", sub="Same checkpoint, vLLM. Both cards slow down with every pass; weights stay at 17.6 GiB.",
+               head="Inkling varloop on Nvidia: passes = {}", sub="Same checkpoint, vLLM. All three machines slow down with every pass; weights stay at 17.6 GiB.",
                guess="random guess ≈ 8%"),
     "zh": dict(tps="每秒輸出多少 token", acc="追箭頭題答對 %（不准寫草稿）", x="中間 12 層跑多少輪",
-               head="Inkling varloop 在 Nvidia：跑 {} 輪", sub="同一份 checkpoint，vLLM。兩張卡都是輪數越多越慢；權重一直是 17.6 GiB。",
+               head="Inkling varloop 在 Nvidia：跑 {} 輪", sub="同一份 checkpoint，vLLM。三台機器都是輪數越多越慢；權重一直是 17.6 GiB。",
                guess="隨機猜約 8%"),
 }["zh" if LANG == "zh-CN" else LANG]
 if LANG == "zh-CN":
     from zh_cn import to_cn
     T = {k: [to_cn(x) for x in v] if isinstance(v, list) else to_cn(v) for k, v in T.items()}
 cards = [("RTX 5090", C5090, json.load(open(os.path.join(HERE, "result_inkling_5090_vllm.json")))["runs"]),
-         ("L20", CL20, json.load(open(os.path.join(HERE, "result_inkling_l20_vllm.json")))["runs"])]
+         ("L20", CL20, json.load(open(os.path.join(HERE, "result_inkling_l20_vllm.json")))["runs"]),
+         ("GB10", CGB10, json.load(open(os.path.join(HERE, "result_inkling_gb10_vllm.json")))["runs"])]
 P = [r["passes"] for r in cards[0][2]]
 x = np.arange(len(P))
-W = 0.38
+W = 0.27
 frames, durs = [], []
 for k in range(1, len(P) + 1):
     fig, axs = plt.subplots(1, 2, figsize=(9, 5), dpi=100, facecolor="white")
@@ -45,11 +46,11 @@ for k in range(1, len(P) + 1):
         for i, (name, col, runs) in enumerate(cards):
             v = [r[key] * (100 if key == "acc_mean" else 1) for r in runs]
             top = max(top, max(v))
-            off = (i - 0.5) * W
+            off = (i - 1) * W
             ax.bar(x + off, v, color=SOFT, width=W * 0.94, zorder=1)
             ax.bar(x[:k] + off, v[:k], color=col, width=W * 0.94, zorder=2, label=name)
             for xx, y in zip(x[:k], v[:k]):
-                ax.text(xx + off, y + max(v) * 0.02, fmt.format(y), ha="center", fontsize=9.5, color=INK)
+                ax.text(xx + off, y + max(v) * 0.02, fmt.format(y), ha="center", fontsize=8.5, color=INK)
         ax.set_ylim(0, top * 1.22)
         ax.set_xticks(x)
         ax.set_xticklabels(P)

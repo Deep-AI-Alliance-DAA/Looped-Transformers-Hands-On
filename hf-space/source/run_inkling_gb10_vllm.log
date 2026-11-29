@@ -1,0 +1,42 @@
+gb10 passes=1 hops= 1 acc=0.17 chance=0.17
+gb10 passes=1 hops= 2 acc=0.30 chance=0.11
+gb10 passes=1 hops= 3 acc=0.23 chance=0.08
+gb10 passes=1 hops= 4 acc=0.28 chance=0.07
+gb10 passes=1 hops= 6 acc=0.17 chance=0.05
+gb10 passes=1 hops= 8 acc=0.10 chance=0.04
+gb10 passes=1 hops=12 acc=0.12 chance=0.03
+{"passes": 1, "load_s": 360.1, "gen_tps": 67.8, "weights_gib": 17.64, "gpu_reserved_mib": null, "acc_mean": 0.196}
+# pass 2: first attempt (gpu_memory_utilization 0.1) failed with 'Error in memory profiling'; rerun with a fixed 8 GiB KV cache
+gb10 passes=2 hops= 1 acc=0.30 chance=0.17
+gb10 passes=2 hops= 2 acc=0.25 chance=0.11
+gb10 passes=2 hops= 3 acc=0.25 chance=0.08
+gb10 passes=2 hops= 4 acc=0.20 chance=0.07
+gb10 passes=2 hops= 6 acc=0.12 chance=0.05
+gb10 passes=2 hops= 8 acc=0.12 chance=0.04
+gb10 passes=2 hops=12 acc=0.10 chance=0.03
+{"passes": 2, "load_s": 147.1, "gen_tps": 48.7, "weights_gib": 17.64, "gpu_reserved_mib": null, "acc_mean": 0.193}
+# pass 3 did not start: free-memory check failed at gpu_memory_utilization 0.2; rerun below at 0.05
+gb10 passes=3 hops= 1 acc=0.25 chance=0.17
+gb10 passes=3 hops= 2 acc=0.23 chance=0.11
+gb10 passes=3 hops= 3 acc=0.40 chance=0.08
+gb10 passes=3 hops= 4 acc=0.33 chance=0.07
+gb10 passes=3 hops= 6 acc=0.15 chance=0.05
+gb10 passes=3 hops= 8 acc=0.15 chance=0.04
+gb10 passes=3 hops=12 acc=0.15 chance=0.03
+{"passes": 3, "load_s": 141.0, "gen_tps": 38.3, "weights_gib": 17.64, "gpu_reserved_mib": null, "acc_mean": 0.236}
+gb10 passes=4 hops= 1 acc=0.23 chance=0.17
+gb10 passes=4 hops= 2 acc=0.23 chance=0.11
+gb10 passes=4 hops= 3 acc=0.35 chance=0.08
+gb10 passes=4 hops= 4 acc=0.33 chance=0.07
+gb10 passes=4 hops= 6 acc=0.15 chance=0.05
+gb10 passes=4 hops= 8 acc=0.10 chance=0.04
+gb10 passes=4 hops=12 acc=0.17 chance=0.03
+{"passes": 4, "load_s": 153.0, "gen_tps": 31.4, "weights_gib": 17.64, "gpu_reserved_mib": null, "acc_mean": 0.221}
+gb10 passes=5 hops= 1 acc=0.33 chance=0.17
+gb10 passes=5 hops= 2 acc=0.23 chance=0.11
+gb10 passes=5 hops= 3 acc=0.35 chance=0.08
+gb10 passes=5 hops= 4 acc=0.30 chance=0.07
+gb10 passes=5 hops= 6 acc=0.10 chance=0.05
+gb10 passes=5 hops= 8 acc=0.12 chance=0.04
+gb10 passes=5 hops=12 acc=0.20 chance=0.03
+{"passes": 5, "load_s": 177.0, "gen_tps": 26.8, "weights_gib": 17.64, "gpu_reserved_mib": null, "acc_mean": 0.232}

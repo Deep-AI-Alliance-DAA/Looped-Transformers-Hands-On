@@ -2,7 +2,7 @@
 
 English · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [廣東話](README.yue.md)
 
-Everyone is building agents. This time I went the other way and played with **looped transformers**. I trained a tiny one on my RTX 5090 with PyTorch and another on my M5 Ultra with MLX; each run took under half a minute. Then I ran a real looped model, Inkling, at 1 to 5 passes on three machines: the RTX 5090 and an L20 through vLLM, and the Mac through oMLX 0.8.4 and plain MLX. This post starts from zero and includes the code and the commands.
+Everyone is building agents. This time I went the other way and played with **looped transformers**. I trained a tiny one on my RTX 5090 with PyTorch and another on my M5 Ultra with MLX; each run took under half a minute. Then I ran a real looped model, Inkling, at 1 to 5 passes on four machines: the RTX 5090, an L20 and a GB10 box through vLLM, and the Mac through oMLX 0.8.4 and plain MLX. This post starts from zero and includes the code and the commands.
 
 ## The whole idea in one sentence
 
@@ -76,15 +76,15 @@ The task is a simplified version of the treasure hunt in the original article. T
 - Training chains are **at most 8 hops**; each training step uses a random 1 to 4 passes
 - Testing goes up to **16 hops**, a length it has never seen
 
-Results on three machines (longest chain answered with at least 90% accuracy):
+Results on four machines (longest chain answered with at least 90% accuracy):
 
-| Core passes | RTX 5090 (PyTorch) | L20 (PyTorch) | M5 Ultra (MLX) |
-| --- | --- | --- | --- |
-| 1 | 8 hops | 8 hops | 8 hops |
-| 2 | 15 hops | 15 hops | 9 hops |
-| 3 | 16 hops | 16 hops | 16 hops |
-| 4 | 16 hops | 16 hops | 16 hops |
-| Training time (4,000 steps) | 16 s | 18 s | 30 s |
+| Core passes | RTX 5090 (PyTorch) | L20 (PyTorch) | GB10 (PyTorch) | M5 Ultra (MLX) |
+| --- | --- | --- | --- | --- |
+| 1 | 8 hops | 8 hops | 8 hops | 8 hops |
+| 2 | 15 hops | 15 hops | 15 hops | 9 hops |
+| 3 | 16 hops | 16 hops | 16 hops | 16 hops |
+| 4 | 16 hops | 16 hops | 16 hops | 16 hops |
+| Training time (4,000 steps) | 16 s | 18 s | 23 s | 30 s |
 
 ![Result on the RTX 5090](gif/en/09-my-own-run-rtx5090.gif)
 
@@ -109,9 +109,9 @@ python looped_torch.py
 
 To push it, try `--train-hops 16 --test-hops 32 --train-passes 6`.
 
-**The real thing, Inkling.** I ran the research build with a selectable pass count (`TML-d24-varloop-research`, about 20 GB) on both of my cards, an RTX 5090 (32 GB) and an L20 (48 GB), through [vLLM](https://github.com/vllm-project/vllm).
+**The real thing, Inkling.** I ran the research build with a selectable pass count (`TML-d24-varloop-research`, about 20 GB) on three Nvidia machines, an RTX 5090 (32 GB), an L20 (48 GB) and a GB10 box (an MSI EdgeXpert: Arm CPU, 128 GB of memory shared between CPU and GPU), through [vLLM](https://github.com/vllm-project/vllm).
 
-One trap first. On the day I tested (2026-11-29) the stable vLLM release did not load Inkling yet, so I installed the nightly build into its own environment (`0.34.1rc1.dev335`):
+One trap first. On the day I tested (2026-11-29) the stable vLLM release did not load Inkling yet, so I installed the nightly build into its own environment (`0.34.1rc1.dev335`; on the GB10, which is Arm, the aarch64 wheel one commit later, `dev336`):
 
 ```bash
 python3 -m venv vllm-venv
@@ -133,21 +133,23 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 
 Results (same checkpoint, only the pass count changes):
 
-| Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | RTX 5090 pointer task | L20 pointer task | KV cache per 1,000 tokens |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 349 | 200 | 17% | 16% | 0.46 GiB |
-| 2 | 240 | 140 | 17% | 16% | 0.69 GiB |
-| 3 (the Inkling 2 Mini setting) | 183 | 107 | 24% | 24% | 0.92 GiB |
-| 4 | 147 | 87 | 21% | 20% | 1.16 GiB |
-| 5 | 124 | 73 | 22% | 20% | 1.39 GiB |
+| Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | RTX 5090 pointer task | L20 pointer task | GB10 pointer task | KV cache per 1,000 tokens (5090, L20) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 349 | 200 | 68 | 17% | 16% | 20% | 0.46 GiB |
+| 2 | 240 | 140 | 49 | 17% | 16% | 19% | 0.69 GiB |
+| 3 (the Inkling 2 Mini setting) | 183 | 107 | 38 | 24% | 24% | 24% | 0.92 GiB |
+| 4 | 147 | 87 | 31 | 21% | 20% | 22% | 1.16 GiB |
+| 5 | 124 | 73 | 27 | 22% | 20% | 23% | 1.39 GiB |
 
-![Inkling on the RTX 5090 and L20 through vLLM: speed and accuracy by pass count](gif/en/13-inkling-passes-nvidia-vllm.gif)
+![Inkling on the RTX 5090, L20 and GB10 through vLLM: speed and accuracy by pass count](gif/en/13-inkling-passes-nvidia-vllm.gif)
 
-- **Every extra pass costs speed, by about the amount you would predict.** The model has 24 layers and the middle 12 repeat, so 1 pass runs 24 layers and 3 passes run 48. Twice the layers, and the 5090 goes from 349 to 183 tokens per second, almost exactly half. The L20 does the same (200 to 107).
-- **The weights never grow.** vLLM reports 17.64 GiB of weights at every pass count on both cards.
+- **Every extra pass costs speed, by about the amount you would predict.** The model has 24 layers and the middle 12 repeat, so 1 pass runs 24 layers and 3 passes run 48. Twice the layers, and the 5090 goes from 349 to 183 tokens per second, almost exactly half. The L20 does the same (200 to 107). The GB10 drops a little less (68 to 38).
+- **The weights never grow.** vLLM reports 17.64 GiB of weights at every pass count on all three machines.
 - **The KV cache does grow, and this is the part "RAM stays flat" leaves out.** Each pass keeps its own attention cache, so the memory needed per 1,000 tokens of context rises in a straight line, from 0.46 GiB at 1 pass to 1.39 GiB at 5. With short prompts you will not notice. With long context you will: at 4 passes vLLM refused to start with a 4,096-token context in the memory I had given it.
 - **The pointer task moves the same way as on the Mac.** Flat at 1 and 2 passes, a step up at 3, then no further gain. Same questions, same "no scratchpad" setup (the first token after "Answer:"), 280 questions per pass count, one run, random guessing at about 8%. It supports "the passes are doing real work" and nothing finer than that.
 - **Both cards were shared.** The 5090 already had 7 GB in use by another service and the L20 had 20 GB, and I left those running. So I used short contexts: 1,024 tokens on the 5090 (512 for 4 and 5 passes) and 4,096 on the L20 (2,048 for 4 and 5 passes). The official requirement is 32 GB of VRAM; with a short context it ran in the 23 GB the 5090 had free.
+- **The GB10 is the slowest of the three and the roomiest.** It has 128 GB, but the CPU and GPU share it, and it produced 38 tokens per second at 3 passes against 183 on the 5090. It was also shared: LM Studio had three other models loaded (about 53 GB) and I left them running. Same 1,024-token context as the 5090.
+- **The GB10 needed three things the cards did not.** First, vLLM compiles a small helper on first start and needs the Python headers (`python3-dev`). Second, startup is slow: about 6 minutes for the first server and 2 to 3 minutes for the later ones, against 24 seconds on the cards. Third, and the one that cost me time: with shared memory the "free GPU memory" figure moves while vLLM measures it, so `--gpu-memory-utilization` is unreliable. At 0.2 it handed the KV cache 21.4 GiB on top of the weights, and at 0.1 it refused to start with "Error in memory profiling". What worked was giving the KV cache a fixed size and keeping the fraction low: `--kv-cache-memory-bytes 8589934592 --gpu-memory-utilization 0.05` (8 GiB; `--kv-gib 8 --mem 0.05` in my script). I ran 1 pass the first way and 2 to 5 passes with the fixed size. With 8 GiB fixed, the cache held 11,389 tokens at 2 passes and 5,693 at 5, which is 0.70 and 1.41 GiB per 1,000 tokens, the same growth as on the cards.
 - **Do not compare these speeds with the Mac numbers below as hardware benchmarks.** The engines differ (vLLM here, an unmerged mlx-lm branch or oMLX there), and oMLX uses a 4-bit checkpoint.
 
 I also tried the `transformers` snippet from the model card (`AutoModelForMultimodalLM.from_pretrained(model_id, text_config={"loop_num_passes": 2})`). On my machine the weights loaded so slowly that I stopped it, so I cannot vouch for that route. There is also a GGUF build for llama.cpp (`ggml-org/Inkling-2-Mini-GGUF`), which I have not run.
@@ -267,12 +269,12 @@ Where the analogy breaks: the brain runs continuously, not in three tidy passes;
 
 ## Summary
 
-An agent loops outside the model and has to write on every trip. A looped transformer loops inside and writes nothing. Looping buys reasoning steps and does not buy knowledge; it saves RAM and spends time. My 340,000-parameter model saw chains of at most 8 hops in training and solved 16 hops with two more passes, on both the 5090 and the M5 Ultra. The real model, Inkling, got slower with every extra pass on the RTX 5090, the L20 and the Mac, while the weights stayed the same size; only the KV cache grew, which matters once the context is long. On the Mac, oMLX 0.8.4 ran the same 3 passes more than twice as fast as plain MLX.
+An agent loops outside the model and has to write on every trip. A looped transformer loops inside and writes nothing. Looping buys reasoning steps and does not buy knowledge; it saves RAM and spends time. My 340,000-parameter model saw chains of at most 8 hops in training and solved 16 hops with two more passes, on the 5090, the L20, the GB10 and the M5 Ultra. The real model, Inkling, got slower with every extra pass on the RTX 5090, the L20, the GB10 and the Mac, while the weights stayed the same size; only the KV cache grew, which matters once the context is long. On the Mac, oMLX 0.8.4 ran the same 3 passes more than twice as fast as plain MLX.
 
 ## Files and sources
 
 - Code: `code/looped_torch.py` (Nvidia), `code/looped_mlx.py` (Mac), `code/inkling_passes_mlx.py` (plain MLX, Inkling at 1 to 5 passes), `code/inkling_omlx.py` (Inkling through oMLX), `code/inkling_vllm.py` (Inkling on Nvidia through vLLM, 1 to 5 passes)
-- My run results and logs: `source/result_5090.json`, `source/result_l20.json`, `source/result_m5ultra_mlx.json`, `source/result_inkling_m5ultra_mlx.json`, `source/result_inkling_m5ultra_omlx.json`, `source/result_inkling_5090_vllm.json`, `source/result_inkling_l20_vllm.json`, `source/run_*.log`
+- My run results and logs: `source/result_5090.json`, `source/result_l20.json`, `source/result_gb10.json`, `source/result_m5ultra_mlx.json`, `source/result_inkling_m5ultra_mlx.json`, `source/result_inkling_m5ultra_omlx.json`, `source/result_inkling_5090_vllm.json`, `source/result_inkling_l20_vllm.json`, `source/result_inkling_gb10_vllm.json`, `source/run_*.log`
 - The idea, the chain task and the numbers for the fact-memorising experiment come from David Louapre, [Looped Transformers: Thinking twice with the same weights](https://huggingface.co/spaces/dlouapre/looped-transformers) (Hugging Face, 2026-11-25, CC BY 4.0). GIFs 01, 02 and 08 are illustrations I redrew.
 - Inkling 2 Mini usage and hardware requirements: [Hugging Face blog](https://hf.co/blog/inkling2mini), [TML-d24-varloop-research model card](https://huggingface.co/thinkingmachines/TML-d24-varloop-research)
 - GLM-5.4: [Z.ai overview](https://docs.z.ai/guides/llm/glm-5.4)
