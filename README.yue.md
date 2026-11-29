@@ -143,7 +143,7 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 | 4 轉 | 147 | 87 | 31 |
 | 5 轉 | 124 | 73 | 27 |
 
-**跟箭嘴題答啱 %**（亂估大約 8%）
+**答啱率**（亂估大約 8%）
 
 | 轉數 | RTX 5090 | L20 | GB10 |
 | --- | :---: | :---: | :---: |
@@ -193,7 +193,7 @@ MLX 版同 PyTorch 版係同一個 model、同一條題目，逐行對得返。�
 | 啱邊個 | 想即刻用、想快 | 想自己改轉數做實驗 |
 | 點裝 | 裝個 app，喺入面撳 download | 裝一條未 merge 嘅 mlx-lm branch |
 | Checkpoint | `Inkling-2-Mini-oQ4e-mtp`（4-bit，16 GB） | `TML-d24-varloop-research`（原裝，20 GB） |
-| 轉數 | 固定 3 轉 | 1 至 5 轉任揀 |
+| 轉數 | 預設 3 轉；改 config 可以行 1 至 5 轉，但得 3 轉答得啱 | 1 至 5 轉任揀 |
 | 3 轉嘅速度 | 每秒 124 個 token | 每秒 46 個 token |
 
 ![喺 Mac 玩 Inkling 嘅兩條路](img/zh/04-mac-two-routes.png)
@@ -220,7 +220,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 
 結果（全部都係 3 轉，M5 Ultra）：
 
-| 設定 | 每秒出幾多 token | 記憶體 | 跟箭嘴題答啱 % |
+| 設定 | 每秒出幾多 token | 記憶體 | 答啱率 |
 | --- | :---: | :---: | :---: |
 | 純 MLX（路線二，20 GB 原裝 checkpoint） | 46 | 20.3 GB | 28% |
 | oMLX 0.8.4，熄咗 MTP | 106 | 17.7 GB | 24% |
@@ -235,7 +235,17 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 - **LoopCD 喺呢條題目睇唔出分別。** LoopCD 係揀 token 嗰陣攞最後一轉同第一轉比較。開咗之後 280 條答啱 69 條，冇開係 66 條，差 3 條即係冇分別；速度就慢咗一成左右（106 變 94）。開 LoopCD 加 MTP 嗰組三次計時係 83、104、120，好飄，104 呢個數唔好睇得太實。
 - **兩條路嘅數唔可以直接比。** Checkpoint 唔同（4-bit 16 GB 對原裝 20 GB），所以「快兩倍幾」入面有幾多係 oMLX 嘅 kernel、幾多係量化，我分唔開。答啱率嘅量度方法同題目亦有少少唔同，24% 對 28% 唔代表 oMLX 版差啲。
 - **喺 oMLX 熄唔到 thinking。** 我喺 chat API 傳 `reasoning_effort: "none"`，佢照樣先寫一段 thinking。所以「唔畀寫草稿」嘅測試我改用 `/v1/completions`，自己砌 prompt，逼佢由 "Answer:" 之後直接答。
-- **喺 oMLX 改唔到轉數。** 呢個 checkpoint 係固定 3 轉（config 寫住 `is_varloop: false`）。Source code 有讀 config 入面嘅 `loop_num_passes`，但介面冇得揀，我亦冇試過改。想逐個轉數試，就行路線二。
+- **喺 oMLX 改到轉數，但得 3 轉有用。** 介面冇得揀轉數，不過佢係讀 model folder 入面 `config.json` 嘅 `loop_config.num_passes`。我備份咗個 config，逐次改做 1 至 5，unload 再 load，做完還原（`code/omlx_passes.sh`）：
+
+| 轉數 | 每秒出幾多 token | 記憶體 | 答啱率 |
+| --- | :---: | :---: | :---: |
+| 1 轉 | 218 | 17.7 GB | 6% |
+| 2 轉 | 142 | 17.7 GB | 7% |
+| 3 轉（原本設定） | 113 | 18.4 GB | 24% |
+| 4 轉 | 83 | 17.7 GB | 6% |
+| 5 轉 | 69 | 17.7 GB | 1% |
+
+速度照樣跟轉數跌，但答啱率一離開 3 轉就跌到亂估（約 8%）或者更差。原因係呢份 checkpoint 訓練嗰陣固定行 3 轉（config 寫住 `is_varloop: false`），唔似路線二嗰份 research 版係訓練到 1 至 5 轉都得。所以喺 oMLX 改轉數只係換到速度，換唔到可以用嘅答案；想逐個轉數試，仍然要行路線二。今次 3 轉三次計時係 97、113、126（中位數 113），上面個表嗰次係 124，即係呢個數本身有一成左右上落。記憶體得 3 轉係 18.4 GB，其餘係 17.7 GB，同熄咗 MTP 嗰個數一樣，似係 MTP 喺其他轉數冇開到，呢點我冇再查。
 
 ### 路線二：純 MLX（可以自己揀轉數）
 
@@ -259,7 +269,7 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 結果（同一份 checkpoint，淨係改轉數）：
 
-| 中間 12 層行幾多轉 | 每秒出幾多 token | 記憶體 | 跟箭嘴題答啱 % |
+| 中間 12 層行幾多轉 | 每秒出幾多 token | 記憶體 | 答啱率 |
 | --- | :---: | :---: | :---: |
 | 1 轉 | 117 | 20.3 GB | 16% |
 | 2 轉 | 67 | 20.3 GB | 20% |
@@ -277,36 +287,37 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 ## 四部機擺埋一齊
 
-上面 Nvidia 同 Mac 分開講，呢度將四部機放埋同一個表。全部用同一份 research checkpoint，淨係改轉數；三部 Nvidia 機用 vLLM，Mac 用純 MLX。
+上面 Nvidia 同 Mac 分開講，呢度將四部機放埋同一個表。全部用同一份 research checkpoint，淨係改轉數；三部 Nvidia 機用 vLLM，Mac 用純 MLX。最後一欄 oMLX 係另一份 4-bit checkpoint（`Inkling-2-Mini-oQ4e-mtp`），訓練嗰陣固定 3 轉。
 
 **每秒出幾多 token**（越高越快）
 
 | 轉數 | RTX 5090 | L20 | GB10 | M5 Ultra（純 MLX） | M5 Ultra（oMLX） |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| 1 轉 | 349 | 200 | 68 | 117 | — |
-| 2 轉 | 240 | 140 | 49 | 67 | — |
-| 3 轉（Inkling 2 Mini） | 183 | 107 | 38 | 46 | 124 |
-| 4 轉 | 147 | 87 | 31 | 36 | — |
-| 5 轉 | 124 | 73 | 27 | 29 | — |
+| 1 轉 | 349 | 200 | 68 | 117 | 218 |
+| 2 轉 | 240 | 140 | 49 | 67 | 142 |
+| 3 轉（Inkling 2 Mini） | 183 | 107 | 38 | 46 | 113 |
+| 4 轉 | 147 | 87 | 31 | 36 | 83 |
+| 5 轉 | 124 | 73 | 27 | 29 | 69 |
 
-**跟箭嘴題答啱 %**（亂估大約 8%）
+**答啱率**（亂估大約 8%）
 
 | 轉數 | RTX 5090 | L20 | GB10 | M5 Ultra（純 MLX） | M5 Ultra（oMLX） |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| 1 轉 | 17% | 16% | 20% | 16% | — |
-| 2 轉 | 17% | 16% | 19% | 20% | — |
+| 1 轉 | 17% | 16% | 20% | 16% | 6% |
+| 2 轉 | 17% | 16% | 19% | 20% | 7% |
 | 3 轉（Inkling 2 Mini） | 24% | 24% | 24% | 28% | 24% |
-| 4 轉 | 21% | 20% | 22% | 27% | — |
-| 5 轉 | 22% | 20% | 23% | 28% | — |
+| 4 轉 | 21% | 20% | 22% | 27% | 6% |
+| 5 轉 | 22% | 20% | 23% | 28% | 1% |
 
-oMLX 嗰欄得 3 轉有數，因為嗰份 checkpoint 固定行 3 轉。
+oMLX 嗰欄係改 config 逐個轉數行出嚟。佢快過純 MLX，但嗰份 checkpoint 訓練嗰陣固定 3 轉，所以得 3 轉答得啱，其餘轉數跌到亂估水平。
+
 ![Inkling 喺四部機行 1 至 5 轉](gif/zh/14-inkling-passes-four-machines.gif)
 
 - **「答啱」即係跟箭嘴題嘅答啱率。** 題目畀一串「Amy 指住 Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會去到邊個。Model 唔准寫草稿，淨係睇佢第一個答案，所以佢只可以靠入面兜圈去計。280 條題目答啱幾多個百分比，就係呢個數；亂估大約 8%。
 - **四部機走勢一樣。** 轉數越多越慢；答啱率喺 3 轉上一級，之後冇再升。
 - **Mac 唔係最差，要睇用邊個引擎。** 淨係睇 3 轉（Inkling 2 Mini 嘅設定），由快到慢排：
 
-| 3 轉排名 | 機器 | 引擎 | 每秒 token | 答啱 % |
+| 3 轉排名 | 機器 | 引擎 | 每秒 token | 答啱率 |
 | --- | :---: | :---: | :---: | :---: |
 | 1 | RTX 5090 | vLLM | 183 | 24% |
 | 2 | M5 Ultra | oMLX 0.8.4（4-bit checkpoint） | 124 | 24% |
@@ -314,9 +325,9 @@ oMLX 嗰欄得 3 轉有數，因為嗰份 checkpoint 固定行 3 轉。
 | 4 | M5 Ultra | 純 MLX | 46 | 28% |
 | 5 | GB10 | vLLM | 38 | 24% |
 
-用純 MLX，Mac 只係快過 GB10；轉用 oMLX 就快過 L20，僅次於 5090。圖入面個菱形就係 oMLX 嗰個結果。
+用純 MLX，Mac 只係快過 GB10；轉用 oMLX 就快過 L20，僅次於 5090。圖入面斜紋嗰組柱就係 oMLX。排名表用嘅 124 係之前單獨跑 3 轉嗰次，逐個轉數跑嗰次係 113，兩個數都快過 L20。
 
-- **唔好當硬件 benchmark。** Mac 用嘅引擎唔同（MLX 對 vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，轉數固定係 3，所以佢快咗幾多係引擎、幾多係量化，分唔到。
+- **唔好當硬件 benchmark。** Mac 用嘅引擎唔同（MLX 對 vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，訓練嗰陣固定 3 轉，所以佢快咗幾多係引擎、幾多係量化，分唔到。
 
 ## 引擎調校：同一部機可以快好多
 
@@ -361,8 +372,8 @@ Agent 係喺 model 出面兜圈，每轉都要寫字。Looped transformer 係喺
 
 ## 檔案同出處
 
-- Code：`code/looped_torch.py`（Nvidia）、`code/looped_mlx.py`（Mac）、`code/inkling_passes_mlx.py`（純 MLX，Inkling 行 1 至 5 轉）、`code/inkling_omlx.py`（經 oMLX 測 Inkling）、`code/inkling_vllm.py`（Nvidia 經 vLLM，Inkling 行 1 至 5 轉）
-- 我嘅 run 結果同 log：`source/result_5090.json`、`source/result_l20.json`、`source/result_gb10.json`、`source/result_m5ultra_mlx.json`、`source/result_inkling_m5ultra_mlx.json`、`source/result_inkling_m5ultra_omlx.json`、`source/result_inkling_5090_vllm.json`、`source/result_inkling_l20_vllm.json`、`source/result_inkling_gb10_vllm.json`、`source/run_*.log`
+- Code：`code/looped_torch.py`（Nvidia）、`code/looped_mlx.py`（Mac）、`code/inkling_passes_mlx.py`（純 MLX，Inkling 行 1 至 5 轉）、`code/inkling_omlx.py`（經 oMLX 測 Inkling）、`code/omlx_passes.sh`（喺 oMLX 改 config 行 1 至 5 轉）、`code/inkling_vllm.py`（Nvidia 經 vLLM，Inkling 行 1 至 5 轉）
+- 我嘅 run 結果同 log：`source/result_5090.json`、`source/result_l20.json`、`source/result_gb10.json`、`source/result_m5ultra_mlx.json`、`source/result_inkling_m5ultra_mlx.json`、`source/result_inkling_m5ultra_omlx.json`、`source/result_inkling_m5ultra_omlx_passes.json`、`source/result_inkling_5090_vllm.json`、`source/result_inkling_l20_vllm.json`、`source/result_inkling_gb10_vllm.json`、`source/run_*.log`
 - 個 idea、chain 題目同「死記 fact」實驗嘅數字出自 David Louapre, [Looped Transformers: Thinking twice with the same weights](https://huggingface.co/spaces/dlouapre/looped-transformers)（Hugging Face，2026-11-25，CC BY 4.0）。GIF 01、02、08 係我重畫嘅示意圖。
 - Inkling 2 Mini 嘅 run 法同硬件要求：[Hugging Face blog](https://hf.co/blog/inkling2mini)、[TML-d24-varloop-research model card](https://huggingface.co/thinkingmachines/TML-d24-varloop-research)
 - GLM-5.4：[Z.ai overview](https://docs.z.ai/guides/llm/glm-5.4)

@@ -153,7 +153,7 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-03.png"
 alt="轉數 / RTX 5090 / L20 / GB10" /></p>
-<p><strong>跟箭嘴題答啱 %</strong>（亂估大約 8%）</p>
+<p><strong>答啱率</strong>（亂估大約 8%）</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-04.png"
 alt="轉數 / RTX 5090 / L20 / GB10" /></p>
@@ -252,7 +252,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 <p>結果（全部都係 3 轉，M5 Ultra）：</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-07.png"
-alt="設定 / 每秒出幾多 token / 記憶體 / 跟箭嘴題答啱 %" /></p>
+alt="設定 / 每秒出幾多 token / 記憶體 / 答啱率" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/12-inkling-omlx-speed-m5ultra.gif"
 alt="同樣行 3 轉，oMLX 0.8.4 快幾多" /></p>
@@ -275,11 +275,22 @@ kernel、幾多係量化，我分唔開。答啱率嘅量度方法同題目亦�
 thinking。所以「唔畀寫草稿」嘅測試我改用
 <code>/v1/completions</code>，自己砌 prompt，逼佢由 "Answer:"
 之後直接答。</li>
-<li><strong>喺 oMLX 改唔到轉數。</strong> 呢個 checkpoint 係固定 3
-轉（config 寫住 <code>is_varloop: false</code>）。Source code 有讀
-config 入面嘅
-<code>loop_num_passes</code>，但介面冇得揀，我亦冇試過改。想逐個轉數試，就行路線二。</li>
+<li><strong>喺 oMLX 改到轉數，但得 3 轉有用。</strong>
+介面冇得揀轉數，不過佢係讀 model folder 入面 <code>config.json</code> 嘅
+<code>loop_config.num_passes</code>。我備份咗個 config，逐次改做 1 至
+5，unload 再 load，做完還原（<code>code/omlx_passes.sh</code>）：</li>
 </ul>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-08.png"
+alt="轉數 / 每秒出幾多 token / 記憶體 / 答啱率" /></p>
+<p>速度照樣跟轉數跌，但答啱率一離開 3 轉就跌到亂估（約
+8%）或者更差。原因係呢份 checkpoint 訓練嗰陣固定行 3 轉（config 寫住
+<code>is_varloop: false</code>），唔似路線二嗰份 research 版係訓練到 1
+至 5 轉都得。所以喺 oMLX
+改轉數只係換到速度，換唔到可以用嘅答案；想逐個轉數試，仍然要行路線二。今次
+3 轉三次計時係 97、113、126（中位數 113），上面個表嗰次係
+124，即係呢個數本身有一成左右上落。記憶體得 3 轉係 18.4 GB，其餘係 17.7
+GB，同熄咗 MTP 嗰個數一樣，似係 MTP 喺其他轉數冇開到，呢點我冇再查。</p>
 <h4 id="路線二純-mlx可以自己揀轉數">路線二：純
 MLX（可以自己揀轉數）</h4>
 <p>呢條路用嘅係可以自己揀轉數嘅 research 版
@@ -298,8 +309,8 @@ cfg[&quot;loop_config&quot;][&quot;num_passes&quot;] = 2            # 1 至 5
 model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</pre>
 <p>結果（同一份 checkpoint，淨係改轉數）：</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-08.png"
-alt="中間 12 層行幾多轉 / 每秒出幾多 token / 記憶體 / 跟箭嘴題答啱 %" /></p>
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-09.png"
+alt="中間 12 層行幾多轉 / 每秒出幾多 token / 記憶體 / 答啱率" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/11-inkling-passes-m5ultra-mlx.gif"
 alt="Inkling varloop 喺 M5 Ultra 行 1 至 5 轉" /></p>
@@ -323,16 +334,20 @@ vLLM，Mac 就用 MLX，唔好撈亂。</p>
 <h3 id="四部機擺埋一齊">四部機擺埋一齊</h3>
 <p>上面 Nvidia 同 Mac 分開講，呢度將四部機放埋同一個表。全部用同一份
 research checkpoint，淨係改轉數；三部 Nvidia 機用 vLLM，Mac 用純
-MLX。</p>
+MLX。最後一欄 oMLX 係另一份 4-bit
+checkpoint（<code>Inkling-2-Mini-oQ4e-mtp</code>），訓練嗰陣固定 3
+轉。</p>
 <p><strong>每秒出幾多 token</strong>（越高越快）</p>
-<p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-09.png"
-alt="轉數 / RTX 5090 / L20 / GB10 / M5 Ultra（純 MLX） / M5 Ultra（oMLX）" /></p>
-<p><strong>跟箭嘴題答啱 %</strong>（亂估大約 8%）</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-10.png"
 alt="轉數 / RTX 5090 / L20 / GB10 / M5 Ultra（純 MLX） / M5 Ultra（oMLX）" /></p>
-<p>oMLX 嗰欄得 3 轉有數，因為嗰份 checkpoint 固定行 3 轉。 <img
+<p><strong>答啱率</strong>（亂估大約 8%）</p>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-11.png"
+alt="轉數 / RTX 5090 / L20 / GB10 / M5 Ultra（純 MLX） / M5 Ultra（oMLX）" /></p>
+<p>oMLX 嗰欄係改 config 逐個轉數行出嚟。佢快過純 MLX，但嗰份 checkpoint
+訓練嗰陣固定 3 轉，所以得 3 轉答得啱，其餘轉數跌到亂估水平。</p>
+<p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/14-inkling-passes-four-machines.gif"
 alt="Inkling 喺四部機行 1 至 5 轉" /></p>
 <ul>
@@ -346,14 +361,15 @@ Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會�
 2 Mini 嘅設定），由快到慢排：</li>
 </ul>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-11.png"
-alt="3 轉排名 / 機器 / 引擎 / 每秒 token / 答啱 %" /></p>
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-12.png"
+alt="3 轉排名 / 機器 / 引擎 / 每秒 token / 答啱率" /></p>
 <p>用純 MLX，Mac 只係快過 GB10；轉用 oMLX 就快過 L20，僅次於
-5090。圖入面個菱形就係 oMLX 嗰個結果。</p>
+5090。圖入面斜紋嗰組柱就係 oMLX。排名表用嘅 124 係之前單獨跑 3
+轉嗰次，逐個轉數跑嗰次係 113，兩個數都快過 L20。</p>
 <ul>
 <li><strong>唔好當硬件 benchmark。</strong> Mac 用嘅引擎唔同（MLX 對
-vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，轉數固定係
-3，所以佢快咗幾多係引擎、幾多係量化，分唔到。</li>
+vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，訓練嗰陣固定
+3 轉，所以佢快咗幾多係引擎、幾多係量化，分唔到。</li>
 </ul>
 <h3 id="引擎調校同一部機可以快好多">引擎調校：同一部機可以快好多</h3>
 <p>上面個排名唔係硬件嘅極限。同一部 M5 Ultra，由純 MLX 轉去 oMLX，3
@@ -361,7 +377,7 @@ vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，轉
 引擎同佢啲設定。所以睇呢類數字，要問埋「引擎調校咗未」。</p>
 <p>我實際量到嘅調校：</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-12.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-13.png"
 alt="調校 / 機器 / 結果" /></p>
 <p>仲有幾樣我<strong>冇試</strong>，但好可能有幫助：</p>
 <ul>
@@ -411,10 +427,11 @@ RAM，畀嘅係時間。我個 34 萬 parameters 嘅細 model，訓練只見過 
 <ul>
 <li>Code：<code>code/looped_torch.py</code>（Nvidia）、<code>code/looped_mlx.py</code>（Mac）、<code>code/inkling_passes_mlx.py</code>（純
 MLX，Inkling 行 1 至 5 轉）、<code>code/inkling_omlx.py</code>（經 oMLX
-測 Inkling）、<code>code/inkling_vllm.py</code>（Nvidia 經 vLLM，Inkling
-行 1 至 5 轉）</li>
+測 Inkling）、<code>code/omlx_passes.sh</code>（喺 oMLX 改 config 行 1
+至 5 轉）、<code>code/inkling_vllm.py</code>（Nvidia 經 vLLM，Inkling 行
+1 至 5 轉）</li>
 <li>我嘅 run 結果同
-log：<code>source/result_5090.json</code>、<code>source/result_l20.json</code>、<code>source/result_gb10.json</code>、<code>source/result_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_omlx.json</code>、<code>source/result_inkling_5090_vllm.json</code>、<code>source/result_inkling_l20_vllm.json</code>、<code>source/result_inkling_gb10_vllm.json</code>、<code>source/run_*.log</code></li>
+log：<code>source/result_5090.json</code>、<code>source/result_l20.json</code>、<code>source/result_gb10.json</code>、<code>source/result_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_omlx.json</code>、<code>source/result_inkling_m5ultra_omlx_passes.json</code>、<code>source/result_inkling_5090_vllm.json</code>、<code>source/result_inkling_l20_vllm.json</code>、<code>source/result_inkling_gb10_vllm.json</code>、<code>source/run_*.log</code></li>
 <li>個 idea、chain 題目同「死記 fact」實驗嘅數字出自 David Louapre, <a
 href="https://huggingface.co/spaces/dlouapre/looped-transformers">Looped
 Transformers: Thinking twice with the same weights</a>（Hugging

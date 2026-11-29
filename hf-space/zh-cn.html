@@ -242,7 +242,7 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 </tr>
 </tbody>
 </table>
-<p><strong>追箭头题答对 %</strong>（随机猜大约 8%）</p>
+<p><strong>答对率</strong>（随机猜大约 8%）</p>
 <table>
 <thead>
 <tr class="header">
@@ -398,7 +398,7 @@ Ultra 上实际跑了：</p>
 </tr>
 <tr class="even">
 <td>轮数</td>
-<td>固定 3 轮</td>
+<td>默认 3 轮；修改 config 可以跑 1 至 5 轮，但只有 3 轮答得对</td>
 <td>1 至 5 轮任选</td>
 </tr>
 <tr class="odd">
@@ -441,7 +441,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 <th>设置</th>
 <th style="text-align: center;">每秒输出多少 token</th>
 <th style="text-align: center;">内存</th>
-<th style="text-align: center;">追箭头题答对 %</th>
+<th style="text-align: center;">答对率</th>
 </tr>
 </thead>
 <tbody>
@@ -498,11 +498,63 @@ kernel、多少来自量化，我无法分开。答对率的量度方法和题�
 thinking。所以「不准写草稿」的测试我改用
 <code>/v1/completions</code>，自行组合 prompt，逼它在 "Answer:"
 之后直接作答。</li>
-<li><strong>在 oMLX 改不到轮数。</strong> 这个 checkpoint 固定 3
-轮（config 写着 <code>is_varloop: false</code>）。Source code 会读取
-config 里的
-<code>loop_num_passes</code>，但界面没有这个选项，我也没有试过修改。想逐个轮数测试，请走路线二。</li>
+<li><strong>在 oMLX 可以改轮数，但只有 3 轮有用。</strong>
+界面没有轮数选项，不过它会读取 model 文件夹内 <code>config.json</code>
+的 <code>loop_config.num_passes</code>。我备份了 config，逐次改成 1 至
+5，unload 后再
+load，完成后还原（<code>code/omlx_passes.sh</code>）：</li>
 </ul>
+<table>
+<thead>
+<tr class="header">
+<th>轮数</th>
+<th style="text-align: center;">每秒输出多少 token</th>
+<th style="text-align: center;">内存</th>
+<th style="text-align: center;">答对率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 轮</td>
+<td style="text-align: center;">218</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">6%</td>
+</tr>
+<tr class="even">
+<td>2 轮</td>
+<td style="text-align: center;">142</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">7%</td>
+</tr>
+<tr class="odd">
+<td>3 轮（原本设置）</td>
+<td style="text-align: center;">113</td>
+<td style="text-align: center;">18.4 GB</td>
+<td style="text-align: center;">24%</td>
+</tr>
+<tr class="even">
+<td>4 轮</td>
+<td style="text-align: center;">83</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">6%</td>
+</tr>
+<tr class="odd">
+<td>5 轮</td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">1%</td>
+</tr>
+</tbody>
+</table>
+<p>速度同样随轮数下降，但答对率一离开 3 轮就跌到随机猜（约
+8%）甚至更差。原因是这份 checkpoint 训练时固定跑 3 轮（config 写着
+<code>is_varloop: false</code>），不像路线二那份 research 版是训练成 1
+至 5 轮都可以。所以在 oMLX
+改轮数只换到速度，换不到可用的答案；想逐个轮数测试，仍然要走路线二。这次
+3 轮的三次计时是 97、113、126（中位数 113），上表那次是
+124，即这个数字本身有一成左右的波动。内存只有 3 轮是 18.4 GB，其余是
+17.7 GB，与关闭 MTP 时相同，看来 MTP
+在其他轮数没有激活，这一点我没有再查。</p>
 <h3 id="路线二纯-mlx可以自选轮数">路线二：纯 MLX（可以自选轮数）</h3>
 <p>这条路用的是可以自选轮数的 research 版
 <code>TML-d24-varloop-research</code>（一个 20 GB 的 checkpoint）。</p>
@@ -525,7 +577,7 @@ model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</code></pre
 <th>中间 12 层跑多少轮</th>
 <th style="text-align: center;">每秒输出多少 token</th>
 <th style="text-align: center;">内存</th>
-<th style="text-align: center;">追箭头题答对 %</th>
+<th style="text-align: center;">答对率</th>
 </tr>
 </thead>
 <tbody>
@@ -581,7 +633,10 @@ vLLM，Mac 用 MLX。</p>
 <h2 id="四台机器放在一起">四台机器放在一起</h2>
 <p>上面 Nvidia 和 Mac
 是分开讲的，这里把四台机器放进同一个表。全部用同一份 research
-checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
+checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。最后一栏
+oMLX 是另一份 4-bit
+checkpoint（<code>Inkling-2-Mini-oQ4e-mtp</code>），训练时固定 3
+轮。</p>
 <p><strong>每秒输出多少 token</strong>（越高越快）</p>
 <table>
 <thead>
@@ -601,7 +656,7 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <td style="text-align: center;">200</td>
 <td style="text-align: center;">68</td>
 <td style="text-align: center;">117</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">218</td>
 </tr>
 <tr class="even">
 <td>2 轮</td>
@@ -609,7 +664,7 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <td style="text-align: center;">140</td>
 <td style="text-align: center;">49</td>
 <td style="text-align: center;">67</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">142</td>
 </tr>
 <tr class="odd">
 <td>3 轮（Inkling 2 Mini）</td>
@@ -617,7 +672,7 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <td style="text-align: center;">107</td>
 <td style="text-align: center;">38</td>
 <td style="text-align: center;">46</td>
-<td style="text-align: center;">124</td>
+<td style="text-align: center;">113</td>
 </tr>
 <tr class="even">
 <td>4 轮</td>
@@ -625,7 +680,7 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <td style="text-align: center;">87</td>
 <td style="text-align: center;">31</td>
 <td style="text-align: center;">36</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">83</td>
 </tr>
 <tr class="odd">
 <td>5 轮</td>
@@ -633,11 +688,11 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <td style="text-align: center;">73</td>
 <td style="text-align: center;">27</td>
 <td style="text-align: center;">29</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">69</td>
 </tr>
 </tbody>
 </table>
-<p><strong>追箭头题答对 %</strong>（随机猜大约 8%）</p>
+<p><strong>答对率</strong>（随机猜大约 8%）</p>
 <table>
 <thead>
 <tr class="header">
@@ -656,7 +711,7 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <td style="text-align: center;">16%</td>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">16%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">6%</td>
 </tr>
 <tr class="even">
 <td>2 轮</td>
@@ -664,7 +719,7 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <td style="text-align: center;">16%</td>
 <td style="text-align: center;">19%</td>
 <td style="text-align: center;">20%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">7%</td>
 </tr>
 <tr class="odd">
 <td>3 轮（Inkling 2 Mini）</td>
@@ -680,7 +735,7 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">22%</td>
 <td style="text-align: center;">27%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">6%</td>
 </tr>
 <tr class="odd">
 <td>5 轮</td>
@@ -688,12 +743,14 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">23%</td>
 <td style="text-align: center;">28%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">1%</td>
 </tr>
 </tbody>
 </table>
-<p>oMLX 一栏只有 3 轮有数字，因为那份 checkpoint 固定跑 3 轮。
-<video src="mp4/zh-CN/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 在四台机器跑 1 至 5 轮"></video></p>
+<p>oMLX 一栏是修改 config 逐个轮数跑出来的。它比纯 MLX 快，但那份
+checkpoint 训练时固定 3 轮，所以只有 3
+轮答得对，其余轮数跌到随机猜的水平。</p>
+<p><video src="mp4/zh-CN/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 在四台机器跑 1 至 5 轮"></video></p>
 <ul>
 <li><strong>「答对」是指追箭头题的答对率。</strong> 题目给出一串「Amy
 指向 Ben、Ben 指向 Carl……」，问从某个人开始沿着箭头走几步会到达谁。Model
@@ -711,7 +768,7 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 <th style="text-align: center;">机器</th>
 <th style="text-align: center;">引擎</th>
 <th style="text-align: center;">每秒 token</th>
-<th style="text-align: center;">答对 %</th>
+<th style="text-align: center;">答对率</th>
 </tr>
 </thead>
 <tbody>
@@ -753,11 +810,12 @@ checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
 </tbody>
 </table>
 <p>用纯 MLX，Mac 只比 GB10 快；改用 oMLX 就比 L20 快，仅次于
-5090。图中的菱形就是 oMLX 的结果。</p>
+5090。图中斜纹的一组长条就是 oMLX。排名表用的 124 来自之前单独跑 3
+轮的那次，逐个轮数跑的那次是 113，两个数字都比 L20 快。</p>
 <ul>
 <li><strong>不要当成硬件 benchmark。</strong> Mac 用的引擎不同（MLX 对
-vLLM），每格只跑了一次。oMLX 用的是另一份 4-bit checkpoint，轮数固定是
-3，所以它快了多少来自引擎、多少来自量化，分不出来。</li>
+vLLM），每格只跑了一次。oMLX 用的是另一份 4-bit checkpoint，训练时固定 3
+轮，所以它快了多少来自引擎、多少来自量化，分不出来。</li>
 </ul>
 <h2
 id="引擎调校同一台机器可以快很多">引擎调校：同一台机器可以快很多</h2>
@@ -857,10 +915,11 @@ RAM，付出的是时间。我那个 34 万参数的小 model，训练时只见�
 <ul>
 <li>Code：<code>code/looped_torch.py</code>（Nvidia）、<code>code/looped_mlx.py</code>（Mac）、<code>code/inkling_passes_mlx.py</code>（纯
 MLX，Inkling 跑 1 至 5 轮）、<code>code/inkling_omlx.py</code>（经 oMLX
-测试 Inkling）、<code>code/inkling_vllm.py</code>（Nvidia 经
-vLLM，Inkling 跑 1 至 5 轮）</li>
+测试 Inkling）、<code>code/omlx_passes.sh</code>（在 oMLX 修改 config 跑
+1 至 5 轮）、<code>code/inkling_vllm.py</code>（Nvidia 经 vLLM，Inkling
+跑 1 至 5 轮）</li>
 <li>我的运行结果和
-log：<code>source/result_5090.json</code>、<code>source/result_l20.json</code>、<code>source/result_gb10.json</code>、<code>source/result_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_omlx.json</code>、<code>source/result_inkling_5090_vllm.json</code>、<code>source/result_inkling_l20_vllm.json</code>、<code>source/result_inkling_gb10_vllm.json</code>、<code>source/run_*.log</code></li>
+log：<code>source/result_5090.json</code>、<code>source/result_l20.json</code>、<code>source/result_gb10.json</code>、<code>source/result_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_omlx.json</code>、<code>source/result_inkling_m5ultra_omlx_passes.json</code>、<code>source/result_inkling_5090_vllm.json</code>、<code>source/result_inkling_l20_vllm.json</code>、<code>source/result_inkling_gb10_vllm.json</code>、<code>source/run_*.log</code></li>
 <li>这个概念、chain 题目和「死记事实」实验的数字出自 David Louapre, <a
 href="https://huggingface.co/spaces/dlouapre/looped-transformers">Looped
 Transformers: Thinking twice with the same weights</a>（Hugging

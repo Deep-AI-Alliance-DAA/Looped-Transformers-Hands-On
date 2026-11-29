@@ -175,7 +175,7 @@ def img4():
     cards = [
         (0.6, GREEN, "#EBFBEE", t("路線一：oMLX 0.8.4", "Route 1: oMLX 0.8.4", "路線一：oMLX 0.8.4"),
          t("最易、最快", "easiest and fastest", "最簡單、最快"), od["gen_tps"], od["model_memory_gb"],
-         t("固定 3 轉", "fixed at 3", "固定 3 輪"), "Inkling-2-Mini-oQ4e-mtp (4-bit)"),
+         t("預設 3 轉", "3 by default", "預設 3 輪"), "Inkling-2-Mini-oQ4e-mtp (4-bit)"),
         (8.3, LOOP, LOOP_BG, t("路線二：純 MLX", "Route 2: plain MLX", "路線二：純 MLX"),
          t("可以自己揀轉數", "you choose the pass count", "可以自選輪數"), m3["gen_tps"], m3["peak_gb"],
          t(f"{ps[0]} 至 {ps[-1]} 轉任揀", f"{ps[0]} to {ps[-1]}, your choice", f"{ps[0]} 至 {ps[-1]} 輪自選"),

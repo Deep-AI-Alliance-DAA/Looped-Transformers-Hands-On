@@ -261,8 +261,7 @@ the same questions as the Mac scripts, then stops that server.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Pointer task, correct %</strong> (random guessing is about
-8%)</p>
+<p><strong>Accuracy</strong> (random guessing is about 8%)</p>
 <table>
 <thead>
 <tr class="header">
@@ -431,7 +430,8 @@ Mac, and I ran both on the M5 Ultra:</p>
 </tr>
 <tr class="even">
 <td>Passes</td>
-<td>Fixed at 3</td>
+<td>3 by default; editing the config runs 1 to 5, but only 3 gives right
+answers</td>
 <td>Any of 1 to 5</td>
 </tr>
 <tr class="odd">
@@ -476,7 +476,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # my t
 <th>Setting</th>
 <th style="text-align: center;">Tokens per second</th>
 <th style="text-align: center;">Memory</th>
-<th style="text-align: center;">Pointer task correct %</th>
+<th style="text-align: center;">Accuracy</th>
 </tr>
 </thead>
 <tbody>
@@ -537,12 +537,66 @@ worse.</li>
 block of thinking. For the no-scratch-paper test I used
 <code>/v1/completions</code> with a hand-built prompt that forces the
 answer to start right after "Answer:".</li>
-<li><strong>I could not change the pass count in oMLX.</strong> This
-checkpoint is fixed at 3 passes (<code>is_varloop: false</code> in its
-config). The source code reads <code>loop_num_passes</code> from the
-config, but there is no setting for it in the UI and I did not try
-editing it. To sweep pass counts, use route 2.</li>
+<li><strong>You can change the pass count in oMLX, but only 3 is
+useful.</strong> There is no setting for it in the UI, but oMLX reads
+<code>loop_config.num_passes</code> from <code>config.json</code> in the
+model folder. I backed up the config, set it to 1 through 5 in turn,
+unloaded and reloaded the model each time, then restored it
+(<code>code/omlx_passes.sh</code>):</li>
 </ul>
+<table>
+<thead>
+<tr class="header">
+<th>Passes</th>
+<th style="text-align: center;">Tokens per second</th>
+<th style="text-align: center;">Memory</th>
+<th style="text-align: center;">Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: center;">218</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">6%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: center;">142</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">7%</td>
+</tr>
+<tr class="odd">
+<td>3 (shipped setting)</td>
+<td style="text-align: center;">113</td>
+<td style="text-align: center;">18.4 GB</td>
+<td style="text-align: center;">24%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: center;">83</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">6%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">1%</td>
+</tr>
+</tbody>
+</table>
+<p>Speed still falls with every pass, but accuracy drops to random
+guessing (about 8%) or worse as soon as you leave 3. This checkpoint was
+trained at a fixed 3 passes (<code>is_varloop: false</code> in its
+config), unlike the research checkpoint in route 2, which was trained to
+work from 1 to 5. So changing the pass count in oMLX buys speed and no
+usable answers; to sweep pass counts, still use route 2. The three
+timings at 3 passes this time were 97, 113 and 126 (median 113), against
+124 in the table above, so that number moves by roughly a tenth between
+runs. Memory was 18.4 GB only at 3 passes and 17.7 GB elsewhere, the
+same as with MTP off, which suggests MTP did not engage at the other
+pass counts; I did not look into that further.</p>
 <h3 id="route-2-plain-mlx-choose-the-pass-count">Route 2: plain MLX
 (choose the pass count)</h3>
 <p>This route uses the research build
@@ -569,7 +623,7 @@ model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</code></pre
 <th>Passes through the 12 core layers</th>
 <th style="text-align: center;">Tokens per second</th>
 <th style="text-align: center;">Memory</th>
-<th style="text-align: center;">Pointer task correct %</th>
+<th style="text-align: center;">Accuracy</th>
 </tr>
 </thead>
 <tbody>
@@ -630,7 +684,9 @@ side</h2>
 <p>The Nvidia and Mac sections above are separate, so here are all four
 machines in one table. Every run uses the same research checkpoint and
 changes only the pass count. The three Nvidia machines run vLLM and the
-Mac runs plain MLX.</p>
+Mac runs plain MLX. The last column, oMLX, is a different 4-bit
+checkpoint (<code>Inkling-2-Mini-oQ4e-mtp</code>) trained at a fixed 3
+passes.</p>
 <p><strong>Tokens per second</strong> (higher is faster)</p>
 <table>
 <thead>
@@ -650,7 +706,7 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">200</td>
 <td style="text-align: center;">68</td>
 <td style="text-align: center;">117</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">218</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -658,7 +714,7 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">140</td>
 <td style="text-align: center;">49</td>
 <td style="text-align: center;">67</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">142</td>
 </tr>
 <tr class="odd">
 <td>3 (Inkling 2 Mini)</td>
@@ -666,7 +722,7 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">107</td>
 <td style="text-align: center;">38</td>
 <td style="text-align: center;">46</td>
-<td style="text-align: center;">124</td>
+<td style="text-align: center;">113</td>
 </tr>
 <tr class="even">
 <td>4</td>
@@ -674,7 +730,7 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">87</td>
 <td style="text-align: center;">31</td>
 <td style="text-align: center;">36</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">83</td>
 </tr>
 <tr class="odd">
 <td>5</td>
@@ -682,12 +738,11 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">73</td>
 <td style="text-align: center;">27</td>
 <td style="text-align: center;">29</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">69</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Pointer task, correct %</strong> (random guessing is about
-8%)</p>
+<p><strong>Accuracy</strong> (random guessing is about 8%)</p>
 <table>
 <thead>
 <tr class="header">
@@ -706,7 +761,7 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">16%</td>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">16%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">6%</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -714,7 +769,7 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">16%</td>
 <td style="text-align: center;">19%</td>
 <td style="text-align: center;">20%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">7%</td>
 </tr>
 <tr class="odd">
 <td>3 (Inkling 2 Mini)</td>
@@ -730,7 +785,7 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">22%</td>
 <td style="text-align: center;">27%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">6%</td>
 </tr>
 <tr class="odd">
 <td>5</td>
@@ -738,13 +793,15 @@ Mac runs plain MLX.</p>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">23%</td>
 <td style="text-align: center;">28%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">1%</td>
 </tr>
 </tbody>
 </table>
-<p>The oMLX column has a number only at 3 passes because that checkpoint
-is fixed at 3.
-<video src="mp4/en/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling at 1 to 5 passes on four machines"></video></p>
+<p>The oMLX column comes from editing the config for each pass count. It
+is faster than plain MLX, but that checkpoint was trained at a fixed 3
+passes, so only 3 answers correctly and the other pass counts fall to
+random guessing.</p>
+<p><video src="mp4/en/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling at 1 to 5 passes on four machines"></video></p>
 <ul>
 <li><strong>"Correct" is the score on the pointer task.</strong> The
 prompt lists a chain such as "Amy points to Ben. Ben points to Carl."
@@ -767,7 +824,7 @@ first:</li>
 <th style="text-align: center;">Machine</th>
 <th style="text-align: center;">Engine</th>
 <th style="text-align: center;">Tokens/s</th>
-<th style="text-align: center;">Correct %</th>
+<th style="text-align: center;">Accuracy</th>
 </tr>
 </thead>
 <tbody>
@@ -809,14 +866,15 @@ first:</li>
 </tbody>
 </table>
 <p>With plain MLX the Mac only beats the GB10. With oMLX it beats the
-L20 and is second to the 5090. The diamond in the chart is the oMLX
-result.</p>
+L20 and is second to the 5090. The hatched bars in the chart are oMLX.
+The 124 in the ranking comes from the earlier 3-pass-only run; the pass
+sweep measured 113, and both are faster than the L20.</p>
 <ul>
 <li><strong>Do not read this as a hardware benchmark.</strong> The Mac
 uses a different engine (MLX against vLLM) and every cell was run once.
-oMLX uses a different, 4-bit checkpoint fixed at 3 passes, so I cannot
-say how much of its speed comes from the engine and how much from
-quantisation.</li>
+oMLX uses a different, 4-bit checkpoint trained at a fixed 3 passes, so
+I cannot say how much of its speed comes from the engine and how much
+from quantisation.</li>
 </ul>
 <h2 id="tuning-the-engine-the-same-machine-can-go-much-faster">Tuning
 the engine: the same machine can go much faster</h2>
@@ -936,14 +994,16 @@ more than twice as fast as plain MLX.</p>
 <code>code/looped_mlx.py</code> (Mac),
 <code>code/inkling_passes_mlx.py</code> (plain MLX, Inkling at 1 to 5
 passes), <code>code/inkling_omlx.py</code> (Inkling through oMLX),
-<code>code/inkling_vllm.py</code> (Inkling on Nvidia through vLLM, 1 to
-5 passes)</li>
+<code>code/omlx_passes.sh</code> (1 to 5 passes in oMLX by editing the
+config), <code>code/inkling_vllm.py</code> (Inkling on Nvidia through
+vLLM, 1 to 5 passes)</li>
 <li>My run results and logs: <code>source/result_5090.json</code>,
 <code>source/result_l20.json</code>,
 <code>source/result_gb10.json</code>,
 <code>source/result_m5ultra_mlx.json</code>,
 <code>source/result_inkling_m5ultra_mlx.json</code>,
 <code>source/result_inkling_m5ultra_omlx.json</code>,
+<code>source/result_inkling_m5ultra_omlx_passes.json</code>,
 <code>source/result_inkling_5090_vllm.json</code>,
 <code>source/result_inkling_l20_vllm.json</code>,
 <code>source/result_inkling_gb10_vllm.json</code>,

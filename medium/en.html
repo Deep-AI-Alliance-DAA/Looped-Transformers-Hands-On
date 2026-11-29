@@ -171,8 +171,7 @@ the same questions as the Mac scripts, then stops that server.</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-03.png"
 alt="Passes / RTX 5090 / L20 / GB10" /></p>
-<p><strong>Pointer task, correct %</strong> (random guessing is about
-8%)</p>
+<p><strong>Accuracy</strong> (random guessing is about 8%)</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-04.png"
 alt="Passes / RTX 5090 / L20 / GB10" /></p>
@@ -286,7 +285,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # my t
 <p>Results (all at 3 passes, M5 Ultra):</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-07.png"
-alt="Setting / Tokens per second / Memory / Pointer task correct %" /></p>
+alt="Setting / Tokens per second / Memory / Accuracy" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/12-inkling-omlx-speed-m5ultra.gif"
 alt="Same 3 passes, how much faster is oMLX 0.8.4" /></p>
@@ -314,12 +313,27 @@ worse.</li>
 block of thinking. For the no-scratch-paper test I used
 <code>/v1/completions</code> with a hand-built prompt that forces the
 answer to start right after "Answer:".</li>
-<li><strong>I could not change the pass count in oMLX.</strong> This
-checkpoint is fixed at 3 passes (<code>is_varloop: false</code> in its
-config). The source code reads <code>loop_num_passes</code> from the
-config, but there is no setting for it in the UI and I did not try
-editing it. To sweep pass counts, use route 2.</li>
+<li><strong>You can change the pass count in oMLX, but only 3 is
+useful.</strong> There is no setting for it in the UI, but oMLX reads
+<code>loop_config.num_passes</code> from <code>config.json</code> in the
+model folder. I backed up the config, set it to 1 through 5 in turn,
+unloaded and reloaded the model each time, then restored it
+(<code>code/omlx_passes.sh</code>):</li>
 </ul>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-08.png"
+alt="Passes / Tokens per second / Memory / Accuracy" /></p>
+<p>Speed still falls with every pass, but accuracy drops to random
+guessing (about 8%) or worse as soon as you leave 3. This checkpoint was
+trained at a fixed 3 passes (<code>is_varloop: false</code> in its
+config), unlike the research checkpoint in route 2, which was trained to
+work from 1 to 5. So changing the pass count in oMLX buys speed and no
+usable answers; to sweep pass counts, still use route 2. The three
+timings at 3 passes this time were 97, 113 and 126 (median 113), against
+124 in the table above, so that number moves by roughly a tenth between
+runs. Memory was 18.4 GB only at 3 passes and 17.7 GB elsewhere, the
+same as with MTP off, which suggests MTP did not engage at the other
+pass counts; I did not look into that further.</p>
 <h4 id="route-2-plain-mlx-choose-the-pass-count">Route 2: plain MLX
 (choose the pass count)</h4>
 <p>This route uses the research build
@@ -341,8 +355,8 @@ cfg[&quot;loop_config&quot;][&quot;num_passes&quot;] = 2            # 1 to 5
 model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</pre>
 <p>Results (same checkpoint, only the pass count changes):</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-08.png"
-alt="Passes through the 12 core layers / Tokens per second / Memory / Pointer task correct %" /></p>
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-09.png"
+alt="Passes through the 12 core layers / Tokens per second / Memory / Accuracy" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/11-inkling-passes-m5ultra-mlx.gif"
 alt="Inkling on the M5 Ultra: speed, memory and accuracy by pass count" /></p>
@@ -370,18 +384,22 @@ side</h3>
 <p>The Nvidia and Mac sections above are separate, so here are all four
 machines in one table. Every run uses the same research checkpoint and
 changes only the pass count. The three Nvidia machines run vLLM and the
-Mac runs plain MLX.</p>
+Mac runs plain MLX. The last column, oMLX, is a different 4-bit
+checkpoint (<code>Inkling-2-Mini-oQ4e-mtp</code>) trained at a fixed 3
+passes.</p>
 <p><strong>Tokens per second</strong> (higher is faster)</p>
-<p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-09.png"
-alt="Passes / RTX 5090 / L20 / GB10 / M5 Ultra (plain MLX) / M5 Ultra (oMLX)" /></p>
-<p><strong>Pointer task, correct %</strong> (random guessing is about
-8%)</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-10.png"
 alt="Passes / RTX 5090 / L20 / GB10 / M5 Ultra (plain MLX) / M5 Ultra (oMLX)" /></p>
-<p>The oMLX column has a number only at 3 passes because that checkpoint
-is fixed at 3. <img
+<p><strong>Accuracy</strong> (random guessing is about 8%)</p>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-11.png"
+alt="Passes / RTX 5090 / L20 / GB10 / M5 Ultra (plain MLX) / M5 Ultra (oMLX)" /></p>
+<p>The oMLX column comes from editing the config for each pass count. It
+is faster than plain MLX, but that checkpoint was trained at a fixed 3
+passes, so only 3 answers correctly and the other pass counts fall to
+random guessing.</p>
+<p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/14-inkling-passes-four-machines.gif"
 alt="Inkling at 1 to 5 passes on four machines" /></p>
 <ul>
@@ -400,17 +418,18 @@ engine.</strong> At 3 passes (the Inkling 2 Mini setting), fastest
 first:</li>
 </ul>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-11.png"
-alt="Rank at 3 passes / Machine / Engine / Tokens/s / Correct %" /></p>
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-12.png"
+alt="Rank at 3 passes / Machine / Engine / Tokens/s / Accuracy" /></p>
 <p>With plain MLX the Mac only beats the GB10. With oMLX it beats the
-L20 and is second to the 5090. The diamond in the chart is the oMLX
-result.</p>
+L20 and is second to the 5090. The hatched bars in the chart are oMLX.
+The 124 in the ranking comes from the earlier 3-pass-only run; the pass
+sweep measured 113, and both are faster than the L20.</p>
 <ul>
 <li><strong>Do not read this as a hardware benchmark.</strong> The Mac
 uses a different engine (MLX against vLLM) and every cell was run once.
-oMLX uses a different, 4-bit checkpoint fixed at 3 passes, so I cannot
-say how much of its speed comes from the engine and how much from
-quantisation.</li>
+oMLX uses a different, 4-bit checkpoint trained at a fixed 3 passes, so
+I cannot say how much of its speed comes from the engine and how much
+from quantisation.</li>
 </ul>
 <h3 id="tuning-the-engine-the-same-machine-can-go-much-faster">Tuning
 the engine: the same machine can go much faster</h3>
@@ -421,7 +440,7 @@ its settings did. So when you read numbers like these, also ask whether
 the engine was tuned.</p>
 <p>Tuning I actually measured:</p>
 <p><img
-src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-12.png"
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-13.png"
 alt="Tuning / Machine / Result" /></p>
 <p>Things I did <strong>not</strong> test that would probably help:</p>
 <ul>
@@ -487,14 +506,16 @@ more than twice as fast as plain MLX.</p>
 <code>code/looped_mlx.py</code> (Mac),
 <code>code/inkling_passes_mlx.py</code> (plain MLX, Inkling at 1 to 5
 passes), <code>code/inkling_omlx.py</code> (Inkling through oMLX),
-<code>code/inkling_vllm.py</code> (Inkling on Nvidia through vLLM, 1 to
-5 passes)</li>
+<code>code/omlx_passes.sh</code> (1 to 5 passes in oMLX by editing the
+config), <code>code/inkling_vllm.py</code> (Inkling on Nvidia through
+vLLM, 1 to 5 passes)</li>
 <li>My run results and logs: <code>source/result_5090.json</code>,
 <code>source/result_l20.json</code>,
 <code>source/result_gb10.json</code>,
 <code>source/result_m5ultra_mlx.json</code>,
 <code>source/result_inkling_m5ultra_mlx.json</code>,
 <code>source/result_inkling_m5ultra_omlx.json</code>,
+<code>source/result_inkling_m5ultra_omlx_passes.json</code>,
 <code>source/result_inkling_5090_vllm.json</code>,
 <code>source/result_inkling_l20_vllm.json</code>,
 <code>source/result_inkling_gb10_vllm.json</code>,

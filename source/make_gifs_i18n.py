@@ -40,7 +40,7 @@ T = [  # (source fragment, en, zh)
     (""" 秒", fontsize=11""", """ s", fontsize=11""", """ 秒", fontsize=11"""),
     ('"每秒出幾多 token"', '"tokens per second"', '"每秒輸出多少 token"'),
     ('"記憶體 (GB)"', '"memory (GB)"', '"記憶體 (GB)"'),
-    ('"跟箭嘴題答啱 %（唔畀寫草稿）"', '"pointer-task accuracy %"', '"追箭頭題答對 %（不准寫草稿）"'),
+    ('"答啱率 %（唔畀寫草稿）"', '"accuracy % (no scratchpad)"', '"答對率 %（不准寫草稿）"'),
     ('"中間 12 層行幾多轉"', '"passes through the 12 core layers"', '"中間 12 層跑多少輪"'),
     ('f"Inkling varloop：行 {P[k-1]} 轉"', 'f"Inkling varloop: passes = {P[k-1]}"', 'f"Inkling varloop：跑 {P[k-1]} 輪"'),
     ('同一份 20 GB checkpoint，M5 Ultra + MLX。轉數越多越慢，記憶體冇變。', 'Same 20 GB checkpoint, M5 Ultra + MLX. More passes = slower; memory unchanged.', '同一份 20 GB checkpoint，M5 Ultra + MLX。輪數越多越慢，記憶體不變。'),

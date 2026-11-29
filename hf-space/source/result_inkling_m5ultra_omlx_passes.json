@@ -1,0 +1,953 @@
+{
+ "hops": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12
+ ],
+ "runs": [
+  {
+   "label": "passes1",
+   "model": "Inkling-2-Mini-oQ4e-mtp",
+   "n_per_hop": 40,
+   "speed_runs": [
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.07,
+     "tps": 218.1
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.08,
+     "tps": 217.6
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.02,
+     "tps": 220.4
+    }
+   ],
+   "gen_tps": 218.1,
+   "model_memory_gb": 17.7,
+   "acc": {
+    "1": 0.15,
+    "2": 0.125,
+    "3": 0.075,
+    "4": 0.05,
+    "6": 0.025,
+    "8": 0.0,
+    "12": 0.0
+   },
+   "acc_mean": 0.061,
+   "chain_s": 21.0,
+   "long_answer": "",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Rachel"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "0\n\n0"
+    },
+    {
+     "hops": 1,
+     "want": "Louis",
+     "got": "Justin"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Diana"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Carol"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Rose"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "0\n\n0"
+    },
+    {
+     "hops": 1,
+     "want": "Russell",
+     "got": "Jennifer"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Lucy"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Ruth"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "Patricia"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Sandra"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Sharon"
+    },
+    {
+     "hops": 1,
+     "want": "Paul",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Steven",
+     "got": "Jeffrey"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "0\n\n0"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Steven"
+    },
+    {
+     "hops": 1,
+     "want": "Anthony",
+     "got": "0\n\n0"
+    },
+    {
+     "hops": 1,
+     "want": "Carol",
+     "got": "0\n\nThe"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "Ruth"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Lucy"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Alan"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Sharon"
+    }
+   ]
+  },
+  {
+   "label": "passes2",
+   "model": "Inkling-2-Mini-oQ4e-mtp",
+   "n_per_hop": 40,
+   "speed_runs": [
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.09,
+     "tps": 142.1
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.09,
+     "tps": 141.5
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.03,
+     "tps": 142.8
+    }
+   ],
+   "gen_tps": 142.1,
+   "model_memory_gb": 17.7,
+   "acc": {
+    "1": 0.175,
+    "2": 0.125,
+    "3": 0.075,
+    "4": 0.1,
+    "6": 0.025,
+    "8": 0.0,
+    "12": 0.0
+   },
+   "acc_mean": 0.071,
+   "chain_s": 31.7,
+   "long_answer": "",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Nancy"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Alice"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Carol"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Rose"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "Russell"
+    },
+    {
+     "hops": 1,
+     "want": "Russell",
+     "got": "Jeffrey"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Jack"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Albert"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "Jeffrey"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Arthur"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "George"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Rose"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Sharon"
+    },
+    {
+     "hops": 1,
+     "want": "Paul",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Sarah"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Brian"
+    },
+    {
+     "hops": 1,
+     "want": "Steven",
+     "got": "Michael"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Steven"
+    },
+    {
+     "hops": 1,
+     "want": "Anthony",
+     "got": "Louis"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "Bruce"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Lucy"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Alan"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Victor"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Edward"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Ronald"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "Jennifer"
+    }
+   ]
+  },
+  {
+   "label": "passes3",
+   "model": "Inkling-2-Mini-oQ4e-mtp",
+   "n_per_hop": 40,
+   "speed_runs": [
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.14,
+     "tps": 96.8
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.11,
+     "tps": 113.1
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.05,
+     "tps": 125.8
+    }
+   ],
+   "gen_tps": 113.1,
+   "model_memory_gb": 18.4,
+   "acc": {
+    "1": 0.175,
+    "2": 0.275,
+    "3": 0.275,
+    "4": 0.325,
+    "6": 0.175,
+    "8": 0.175,
+    "12": 0.25
+   },
+   "acc_mean": 0.236,
+   "chain_s": 48.6,
+   "long_answer": "",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Rachel"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Kevin"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "Emma"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Harry"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Sarah"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Brian"
+    },
+    {
+     "hops": 1,
+     "want": "Steven",
+     "got": "Albert"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Carol",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "Bruce"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Diana",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Stephen"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Victor"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Jane"
+    }
+   ]
+  },
+  {
+   "label": "passes4",
+   "model": "Inkling-2-Mini-oQ4e-mtp",
+   "n_per_hop": 40,
+   "speed_runs": [
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.16,
+     "tps": 83.1
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.11,
+     "tps": 83.6
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.05,
+     "tps": 82.9
+    }
+   ],
+   "gen_tps": 83.1,
+   "model_memory_gb": 17.7,
+   "acc": {
+    "1": 0.2,
+    "2": 0.125,
+    "3": 0.075,
+    "4": 0.05,
+    "6": 0.0,
+    "8": 0.0,
+    "12": 0.0
+   },
+   "acc_mean": 0.064,
+   "chain_s": 53.3,
+   "long_answer": "",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Rachel"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Gary"
+    },
+    {
+     "hops": 1,
+     "want": "Louis",
+     "got": "Kate"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Diana"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Jane"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Jane"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "James"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "Patricia"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Sandra"
+    },
+    {
+     "hops": 1,
+     "want": "Paul",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Sarah"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Anthony",
+     "got": "Charles"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Elizabeth"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "John"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Nancy"
+    },
+    {
+     "hops": 1,
+     "want": "Diana",
+     "got": "John"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Susan"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Alan"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Nancy"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Karen"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Ronald"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Sandra"
+    }
+   ]
+  },
+  {
+   "label": "passes5",
+   "model": "Inkling-2-Mini-oQ4e-mtp",
+   "n_per_hop": 40,
+   "speed_runs": [
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.19,
+     "tps": 69.1
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.12,
+     "tps": 69.1
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.06,
+     "tps": 69.1
+    }
+   ],
+   "gen_tps": 69.1,
+   "model_memory_gb": 17.7,
+   "acc": {
+    "1": 0.025,
+    "2": 0.0,
+    "3": 0.05,
+    "4": 0.025,
+    "6": 0.0,
+    "8": 0.0,
+    "12": 0.0
+   },
+   "acc_mean": 0.014,
+   "chain_s": 64.4,
+   "long_answer": "",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Louis",
+     "got": "Russell"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Diana"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Carol"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Rose"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Russell",
+     "got": "Jennifer"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Patricia"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Arthur"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Rose"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Paul",
+     "got": "Arthur"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Donna"
+    },
+    {
+     "hops": 1,
+     "want": "Steven",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Steven"
+    },
+    {
+     "hops": 1,
+     "want": "Anthony",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "<think>We</think>"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Diana",
+     "got": "Michelle"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Lucy"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "<think>We</think>"
+    }
+   ]
+  }
+ ]
+}

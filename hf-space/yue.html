@@ -243,7 +243,7 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 </tr>
 </tbody>
 </table>
-<p><strong>跟箭嘴題答啱 %</strong>（亂估大約 8%）</p>
+<p><strong>答啱率</strong>（亂估大約 8%）</p>
 <table>
 <thead>
 <tr class="header">
@@ -400,7 +400,7 @@ Ultra 實跑咗：</p>
 </tr>
 <tr class="even">
 <td>轉數</td>
-<td>固定 3 轉</td>
+<td>預設 3 轉；改 config 可以行 1 至 5 轉，但得 3 轉答得啱</td>
 <td>1 至 5 轉任揀</td>
 </tr>
 <tr class="odd">
@@ -442,7 +442,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 <th>設定</th>
 <th style="text-align: center;">每秒出幾多 token</th>
 <th style="text-align: center;">記憶體</th>
-<th style="text-align: center;">跟箭嘴題答啱 %</th>
+<th style="text-align: center;">答啱率</th>
 </tr>
 </thead>
 <tbody>
@@ -498,11 +498,61 @@ kernel、幾多係量化，我分唔開。答啱率嘅量度方法同題目亦�
 thinking。所以「唔畀寫草稿」嘅測試我改用
 <code>/v1/completions</code>，自己砌 prompt，逼佢由 "Answer:"
 之後直接答。</li>
-<li><strong>喺 oMLX 改唔到轉數。</strong> 呢個 checkpoint 係固定 3
-轉（config 寫住 <code>is_varloop: false</code>）。Source code 有讀
-config 入面嘅
-<code>loop_num_passes</code>，但介面冇得揀，我亦冇試過改。想逐個轉數試，就行路線二。</li>
+<li><strong>喺 oMLX 改到轉數，但得 3 轉有用。</strong>
+介面冇得揀轉數，不過佢係讀 model folder 入面 <code>config.json</code> 嘅
+<code>loop_config.num_passes</code>。我備份咗個 config，逐次改做 1 至
+5，unload 再 load，做完還原（<code>code/omlx_passes.sh</code>）：</li>
 </ul>
+<table>
+<thead>
+<tr class="header">
+<th>轉數</th>
+<th style="text-align: center;">每秒出幾多 token</th>
+<th style="text-align: center;">記憶體</th>
+<th style="text-align: center;">答啱率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 轉</td>
+<td style="text-align: center;">218</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">6%</td>
+</tr>
+<tr class="even">
+<td>2 轉</td>
+<td style="text-align: center;">142</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">7%</td>
+</tr>
+<tr class="odd">
+<td>3 轉（原本設定）</td>
+<td style="text-align: center;">113</td>
+<td style="text-align: center;">18.4 GB</td>
+<td style="text-align: center;">24%</td>
+</tr>
+<tr class="even">
+<td>4 轉</td>
+<td style="text-align: center;">83</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">6%</td>
+</tr>
+<tr class="odd">
+<td>5 轉</td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">1%</td>
+</tr>
+</tbody>
+</table>
+<p>速度照樣跟轉數跌，但答啱率一離開 3 轉就跌到亂估（約
+8%）或者更差。原因係呢份 checkpoint 訓練嗰陣固定行 3 轉（config 寫住
+<code>is_varloop: false</code>），唔似路線二嗰份 research 版係訓練到 1
+至 5 轉都得。所以喺 oMLX
+改轉數只係換到速度，換唔到可以用嘅答案；想逐個轉數試，仍然要行路線二。今次
+3 轉三次計時係 97、113、126（中位數 113），上面個表嗰次係
+124，即係呢個數本身有一成左右上落。記憶體得 3 轉係 18.4 GB，其餘係 17.7
+GB，同熄咗 MTP 嗰個數一樣，似係 MTP 喺其他轉數冇開到，呢點我冇再查。</p>
 <h3 id="路線二純-mlx可以自己揀轉數">路線二：純
 MLX（可以自己揀轉數）</h3>
 <p>呢條路用嘅係可以自己揀轉數嘅 research 版
@@ -526,7 +576,7 @@ model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</code></pre
 <th>中間 12 層行幾多轉</th>
 <th style="text-align: center;">每秒出幾多 token</th>
 <th style="text-align: center;">記憶體</th>
-<th style="text-align: center;">跟箭嘴題答啱 %</th>
+<th style="text-align: center;">答啱率</th>
 </tr>
 </thead>
 <tbody>
@@ -583,7 +633,9 @@ vLLM，Mac 就用 MLX，唔好撈亂。</p>
 <h2 id="四部機擺埋一齊">四部機擺埋一齊</h2>
 <p>上面 Nvidia 同 Mac 分開講，呢度將四部機放埋同一個表。全部用同一份
 research checkpoint，淨係改轉數；三部 Nvidia 機用 vLLM，Mac 用純
-MLX。</p>
+MLX。最後一欄 oMLX 係另一份 4-bit
+checkpoint（<code>Inkling-2-Mini-oQ4e-mtp</code>），訓練嗰陣固定 3
+轉。</p>
 <p><strong>每秒出幾多 token</strong>（越高越快）</p>
 <table>
 <thead>
@@ -603,7 +655,7 @@ MLX。</p>
 <td style="text-align: center;">200</td>
 <td style="text-align: center;">68</td>
 <td style="text-align: center;">117</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">218</td>
 </tr>
 <tr class="even">
 <td>2 轉</td>
@@ -611,7 +663,7 @@ MLX。</p>
 <td style="text-align: center;">140</td>
 <td style="text-align: center;">49</td>
 <td style="text-align: center;">67</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">142</td>
 </tr>
 <tr class="odd">
 <td>3 轉（Inkling 2 Mini）</td>
@@ -619,7 +671,7 @@ MLX。</p>
 <td style="text-align: center;">107</td>
 <td style="text-align: center;">38</td>
 <td style="text-align: center;">46</td>
-<td style="text-align: center;">124</td>
+<td style="text-align: center;">113</td>
 </tr>
 <tr class="even">
 <td>4 轉</td>
@@ -627,7 +679,7 @@ MLX。</p>
 <td style="text-align: center;">87</td>
 <td style="text-align: center;">31</td>
 <td style="text-align: center;">36</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">83</td>
 </tr>
 <tr class="odd">
 <td>5 轉</td>
@@ -635,11 +687,11 @@ MLX。</p>
 <td style="text-align: center;">73</td>
 <td style="text-align: center;">27</td>
 <td style="text-align: center;">29</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">69</td>
 </tr>
 </tbody>
 </table>
-<p><strong>跟箭嘴題答啱 %</strong>（亂估大約 8%）</p>
+<p><strong>答啱率</strong>（亂估大約 8%）</p>
 <table>
 <thead>
 <tr class="header">
@@ -658,7 +710,7 @@ MLX。</p>
 <td style="text-align: center;">16%</td>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">16%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">6%</td>
 </tr>
 <tr class="even">
 <td>2 轉</td>
@@ -666,7 +718,7 @@ MLX。</p>
 <td style="text-align: center;">16%</td>
 <td style="text-align: center;">19%</td>
 <td style="text-align: center;">20%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">7%</td>
 </tr>
 <tr class="odd">
 <td>3 轉（Inkling 2 Mini）</td>
@@ -682,7 +734,7 @@ MLX。</p>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">22%</td>
 <td style="text-align: center;">27%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">6%</td>
 </tr>
 <tr class="odd">
 <td>5 轉</td>
@@ -690,12 +742,13 @@ MLX。</p>
 <td style="text-align: center;">20%</td>
 <td style="text-align: center;">23%</td>
 <td style="text-align: center;">28%</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">1%</td>
 </tr>
 </tbody>
 </table>
-<p>oMLX 嗰欄得 3 轉有數，因為嗰份 checkpoint 固定行 3 轉。
-<video src="mp4/zh/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 喺四部機行 1 至 5 轉"></video></p>
+<p>oMLX 嗰欄係改 config 逐個轉數行出嚟。佢快過純 MLX，但嗰份 checkpoint
+訓練嗰陣固定 3 轉，所以得 3 轉答得啱，其餘轉數跌到亂估水平。</p>
+<p><video src="mp4/zh/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 喺四部機行 1 至 5 轉"></video></p>
 <ul>
 <li><strong>「答啱」即係跟箭嘴題嘅答啱率。</strong> 題目畀一串「Amy 指住
 Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會去到邊個。Model
@@ -713,7 +766,7 @@ Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會�
 <th style="text-align: center;">機器</th>
 <th style="text-align: center;">引擎</th>
 <th style="text-align: center;">每秒 token</th>
-<th style="text-align: center;">答啱 %</th>
+<th style="text-align: center;">答啱率</th>
 </tr>
 </thead>
 <tbody>
@@ -755,11 +808,12 @@ Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會�
 </tbody>
 </table>
 <p>用純 MLX，Mac 只係快過 GB10；轉用 oMLX 就快過 L20，僅次於
-5090。圖入面個菱形就係 oMLX 嗰個結果。</p>
+5090。圖入面斜紋嗰組柱就係 oMLX。排名表用嘅 124 係之前單獨跑 3
+轉嗰次，逐個轉數跑嗰次係 113，兩個數都快過 L20。</p>
 <ul>
 <li><strong>唔好當硬件 benchmark。</strong> Mac 用嘅引擎唔同（MLX 對
-vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，轉數固定係
-3，所以佢快咗幾多係引擎、幾多係量化，分唔到。</li>
+vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，訓練嗰陣固定
+3 轉，所以佢快咗幾多係引擎、幾多係量化，分唔到。</li>
 </ul>
 <h2 id="引擎調校同一部機可以快好多">引擎調校：同一部機可以快好多</h2>
 <p>上面個排名唔係硬件嘅極限。同一部 M5 Ultra，由純 MLX 轉去 oMLX，3
@@ -857,10 +911,11 @@ RAM，畀嘅係時間。我個 34 萬 parameters 嘅細 model，訓練只見過 
 <ul>
 <li>Code：<code>code/looped_torch.py</code>（Nvidia）、<code>code/looped_mlx.py</code>（Mac）、<code>code/inkling_passes_mlx.py</code>（純
 MLX，Inkling 行 1 至 5 轉）、<code>code/inkling_omlx.py</code>（經 oMLX
-測 Inkling）、<code>code/inkling_vllm.py</code>（Nvidia 經 vLLM，Inkling
-行 1 至 5 轉）</li>
+測 Inkling）、<code>code/omlx_passes.sh</code>（喺 oMLX 改 config 行 1
+至 5 轉）、<code>code/inkling_vllm.py</code>（Nvidia 經 vLLM，Inkling 行
+1 至 5 轉）</li>
 <li>我嘅 run 結果同
-log：<code>source/result_5090.json</code>、<code>source/result_l20.json</code>、<code>source/result_gb10.json</code>、<code>source/result_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_omlx.json</code>、<code>source/result_inkling_5090_vllm.json</code>、<code>source/result_inkling_l20_vllm.json</code>、<code>source/result_inkling_gb10_vllm.json</code>、<code>source/run_*.log</code></li>
+log：<code>source/result_5090.json</code>、<code>source/result_l20.json</code>、<code>source/result_gb10.json</code>、<code>source/result_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_omlx.json</code>、<code>source/result_inkling_m5ultra_omlx_passes.json</code>、<code>source/result_inkling_5090_vllm.json</code>、<code>source/result_inkling_l20_vllm.json</code>、<code>source/result_inkling_gb10_vllm.json</code>、<code>source/run_*.log</code></li>
 <li>個 idea、chain 題目同「死記 fact」實驗嘅數字出自 David Louapre, <a
 href="https://huggingface.co/spaces/dlouapre/looped-transformers">Looped
 Transformers: Thinking twice with the same weights</a>（Hugging

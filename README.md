@@ -143,7 +143,7 @@ Results (same checkpoint, only the pass count changes):
 | 4 | 147 | 87 | 31 |
 | 5 | 124 | 73 | 27 |
 
-**Pointer task, correct %** (random guessing is about 8%)
+**Accuracy** (random guessing is about 8%)
 
 | Passes | RTX 5090 | L20 | GB10 |
 | --- | :---: | :---: | :---: |
@@ -193,7 +193,7 @@ The MLX version is the same model and the same task as the PyTorch one, and the 
 | Good for | Using it now, and speed | Changing the pass count yourself |
 | Install | One app, download the model inside it | An unmerged mlx-lm branch |
 | Checkpoint | `Inkling-2-Mini-oQ4e-mtp` (4-bit, 16 GB) | `TML-d24-varloop-research` (original, 20 GB) |
-| Passes | Fixed at 3 | Any of 1 to 5 |
+| Passes | 3 by default; editing the config runs 1 to 5, but only 3 gives right answers | Any of 1 to 5 |
 | Speed at 3 passes | 124 tokens per second | 46 tokens per second |
 
 ![Two routes for running Inkling on a Mac](img/en/04-mac-two-routes.png)
@@ -220,7 +220,7 @@ Once downloaded, oMLX recognises the model as `inkling2_loop`. Its config says l
 
 Results (all at 3 passes, M5 Ultra):
 
-| Setting | Tokens per second | Memory | Pointer task correct % |
+| Setting | Tokens per second | Memory | Accuracy |
 | --- | :---: | :---: | :---: |
 | Plain MLX (route 2, 20 GB original checkpoint) | 46 | 20.3 GB | 28% |
 | oMLX 0.8.4, MTP off | 106 | 17.7 GB | 24% |
@@ -235,7 +235,17 @@ Results (all at 3 passes, M5 Ultra):
 - **LoopCD made no visible difference on this task.** LoopCD compares the last pass with the first when picking each token. With it on, 69 of 280 were correct; with it off, 66. Three questions is no difference. It cost about a tenth of the speed (106 down to 94). The three timings for LoopCD with MTP were 83, 104 and 120, so treat that 104 as rough.
 - **The two routes are not a like-for-like comparison.** The checkpoints differ (4-bit 16 GB versus the original 20 GB), so I cannot say how much of the speed-up comes from oMLX's kernels and how much from quantisation. The accuracy test also differs slightly in method and questions, so 24% versus 28% does not mean the oMLX build is worse.
 - **I could not switch thinking off in oMLX.** Sending `reasoning_effort: "none"` to the chat API still produced a block of thinking. For the no-scratch-paper test I used `/v1/completions` with a hand-built prompt that forces the answer to start right after "Answer:".
-- **I could not change the pass count in oMLX.** This checkpoint is fixed at 3 passes (`is_varloop: false` in its config). The source code reads `loop_num_passes` from the config, but there is no setting for it in the UI and I did not try editing it. To sweep pass counts, use route 2.
+- **You can change the pass count in oMLX, but only 3 is useful.** There is no setting for it in the UI, but oMLX reads `loop_config.num_passes` from `config.json` in the model folder. I backed up the config, set it to 1 through 5 in turn, unloaded and reloaded the model each time, then restored it (`code/omlx_passes.sh`):
+
+| Passes | Tokens per second | Memory | Accuracy |
+| --- | :---: | :---: | :---: |
+| 1 | 218 | 17.7 GB | 6% |
+| 2 | 142 | 17.7 GB | 7% |
+| 3 (shipped setting) | 113 | 18.4 GB | 24% |
+| 4 | 83 | 17.7 GB | 6% |
+| 5 | 69 | 17.7 GB | 1% |
+
+Speed still falls with every pass, but accuracy drops to random guessing (about 8%) or worse as soon as you leave 3. This checkpoint was trained at a fixed 3 passes (`is_varloop: false` in its config), unlike the research checkpoint in route 2, which was trained to work from 1 to 5. So changing the pass count in oMLX buys speed and no usable answers; to sweep pass counts, still use route 2. The three timings at 3 passes this time were 97, 113 and 126 (median 113), against 124 in the table above, so that number moves by roughly a tenth between runs. Memory was 18.4 GB only at 3 passes and 17.7 GB elsewhere, the same as with MTP off, which suggests MTP did not engage at the other pass counts; I did not look into that further.
 
 ### Route 2: plain MLX (choose the pass count)
 
@@ -259,7 +269,7 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 Results (same checkpoint, only the pass count changes):
 
-| Passes through the 12 core layers | Tokens per second | Memory | Pointer task correct % |
+| Passes through the 12 core layers | Tokens per second | Memory | Accuracy |
 | --- | :---: | :---: | :---: |
 | 1 | 117 | 20.3 GB | 16% |
 | 2 | 67 | 20.3 GB | 20% |
@@ -277,36 +287,37 @@ MLX is for Apple Silicon. I tried it on Linux: the CPU build was too slow to fin
 
 ## All four machines side by side
 
-The Nvidia and Mac sections above are separate, so here are all four machines in one table. Every run uses the same research checkpoint and changes only the pass count. The three Nvidia machines run vLLM and the Mac runs plain MLX.
+The Nvidia and Mac sections above are separate, so here are all four machines in one table. Every run uses the same research checkpoint and changes only the pass count. The three Nvidia machines run vLLM and the Mac runs plain MLX. The last column, oMLX, is a different 4-bit checkpoint (`Inkling-2-Mini-oQ4e-mtp`) trained at a fixed 3 passes.
 
 **Tokens per second** (higher is faster)
 
 | Passes | RTX 5090 | L20 | GB10 | M5 Ultra (plain MLX) | M5 Ultra (oMLX) |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| 1 | 349 | 200 | 68 | 117 | — |
-| 2 | 240 | 140 | 49 | 67 | — |
-| 3 (Inkling 2 Mini) | 183 | 107 | 38 | 46 | 124 |
-| 4 | 147 | 87 | 31 | 36 | — |
-| 5 | 124 | 73 | 27 | 29 | — |
+| 1 | 349 | 200 | 68 | 117 | 218 |
+| 2 | 240 | 140 | 49 | 67 | 142 |
+| 3 (Inkling 2 Mini) | 183 | 107 | 38 | 46 | 113 |
+| 4 | 147 | 87 | 31 | 36 | 83 |
+| 5 | 124 | 73 | 27 | 29 | 69 |
 
-**Pointer task, correct %** (random guessing is about 8%)
+**Accuracy** (random guessing is about 8%)
 
 | Passes | RTX 5090 | L20 | GB10 | M5 Ultra (plain MLX) | M5 Ultra (oMLX) |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| 1 | 17% | 16% | 20% | 16% | — |
-| 2 | 17% | 16% | 19% | 20% | — |
+| 1 | 17% | 16% | 20% | 16% | 6% |
+| 2 | 17% | 16% | 19% | 20% | 7% |
 | 3 (Inkling 2 Mini) | 24% | 24% | 24% | 28% | 24% |
-| 4 | 21% | 20% | 22% | 27% | — |
-| 5 | 22% | 20% | 23% | 28% | — |
+| 4 | 21% | 20% | 22% | 27% | 6% |
+| 5 | 22% | 20% | 23% | 28% | 1% |
 
-The oMLX column has a number only at 3 passes because that checkpoint is fixed at 3.
+The oMLX column comes from editing the config for each pass count. It is faster than plain MLX, but that checkpoint was trained at a fixed 3 passes, so only 3 answers correctly and the other pass counts fall to random guessing.
+
 ![Inkling at 1 to 5 passes on four machines](gif/en/14-inkling-passes-four-machines.gif)
 
 - **"Correct" is the score on the pointer task.** The prompt lists a chain such as "Amy points to Ben. Ben points to Carl." and asks who you reach after following the arrows a given number of steps from one person. The model gets no scratch paper and I read only its first answer, so it can only work the chain out by looping internally. The number is the share of 280 questions it got right; random guessing scores about 8%.
 - **All four machines show the same shape.** More passes means slower output, and accuracy steps up at 3 passes and then stays flat.
 - **The Mac is not the slowest; it depends on the engine.** At 3 passes (the Inkling 2 Mini setting), fastest first:
 
-| Rank at 3 passes | Machine | Engine | Tokens/s | Correct % |
+| Rank at 3 passes | Machine | Engine | Tokens/s | Accuracy |
 | --- | :---: | :---: | :---: | :---: |
 | 1 | RTX 5090 | vLLM | 183 | 24% |
 | 2 | M5 Ultra | oMLX 0.8.4 (4-bit checkpoint) | 124 | 24% |
@@ -314,9 +325,9 @@ The oMLX column has a number only at 3 passes because that checkpoint is fixed a
 | 4 | M5 Ultra | plain MLX | 46 | 28% |
 | 5 | GB10 | vLLM | 38 | 24% |
 
-With plain MLX the Mac only beats the GB10. With oMLX it beats the L20 and is second to the 5090. The diamond in the chart is the oMLX result.
+With plain MLX the Mac only beats the GB10. With oMLX it beats the L20 and is second to the 5090. The hatched bars in the chart are oMLX. The 124 in the ranking comes from the earlier 3-pass-only run; the pass sweep measured 113, and both are faster than the L20.
 
-- **Do not read this as a hardware benchmark.** The Mac uses a different engine (MLX against vLLM) and every cell was run once. oMLX uses a different, 4-bit checkpoint fixed at 3 passes, so I cannot say how much of its speed comes from the engine and how much from quantisation.
+- **Do not read this as a hardware benchmark.** The Mac uses a different engine (MLX against vLLM) and every cell was run once. oMLX uses a different, 4-bit checkpoint trained at a fixed 3 passes, so I cannot say how much of its speed comes from the engine and how much from quantisation.
 
 ## Tuning the engine: the same machine can go much faster
 
@@ -361,8 +372,8 @@ An agent loops outside the model and has to write on every trip. A looped transf
 
 ## Files and sources
 
-- Code: `code/looped_torch.py` (Nvidia), `code/looped_mlx.py` (Mac), `code/inkling_passes_mlx.py` (plain MLX, Inkling at 1 to 5 passes), `code/inkling_omlx.py` (Inkling through oMLX), `code/inkling_vllm.py` (Inkling on Nvidia through vLLM, 1 to 5 passes)
-- My run results and logs: `source/result_5090.json`, `source/result_l20.json`, `source/result_gb10.json`, `source/result_m5ultra_mlx.json`, `source/result_inkling_m5ultra_mlx.json`, `source/result_inkling_m5ultra_omlx.json`, `source/result_inkling_5090_vllm.json`, `source/result_inkling_l20_vllm.json`, `source/result_inkling_gb10_vllm.json`, `source/run_*.log`
+- Code: `code/looped_torch.py` (Nvidia), `code/looped_mlx.py` (Mac), `code/inkling_passes_mlx.py` (plain MLX, Inkling at 1 to 5 passes), `code/inkling_omlx.py` (Inkling through oMLX), `code/omlx_passes.sh` (1 to 5 passes in oMLX by editing the config), `code/inkling_vllm.py` (Inkling on Nvidia through vLLM, 1 to 5 passes)
+- My run results and logs: `source/result_5090.json`, `source/result_l20.json`, `source/result_gb10.json`, `source/result_m5ultra_mlx.json`, `source/result_inkling_m5ultra_mlx.json`, `source/result_inkling_m5ultra_omlx.json`, `source/result_inkling_m5ultra_omlx_passes.json`, `source/result_inkling_5090_vllm.json`, `source/result_inkling_l20_vllm.json`, `source/result_inkling_gb10_vllm.json`, `source/run_*.log`
 - The idea, the chain task and the numbers for the fact-memorising experiment come from David Louapre, [Looped Transformers: Thinking twice with the same weights](https://huggingface.co/spaces/dlouapre/looped-transformers) (Hugging Face, 2026-11-25, CC BY 4.0). GIFs 01, 02 and 08 are illustrations I redrew.
 - Inkling 2 Mini usage and hardware requirements: [Hugging Face blog](https://hf.co/blog/inkling2mini), [TML-d24-varloop-research model card](https://huggingface.co/thinkingmachines/TML-d24-varloop-research)
 - GLM-5.4: [Z.ai overview](https://docs.z.ai/guides/llm/glm-5.4)

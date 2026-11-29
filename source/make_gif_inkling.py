@@ -17,7 +17,7 @@ tps = [r["gen_tps"] for r in runs]; mem = [r["peak_gb"] for r in runs]
 acc = [100 * np.mean(list(r["acc"].values())) for r in runs]
 panels = [("每秒出幾多 token", tps, "{:.0f}", max(tps) * 1.2),
           ("記憶體 (GB)", mem, "{:.1f}", max(mem) * 1.2),
-          ("跟箭嘴題答啱 %（唔畀寫草稿）", acc, "{:.0f}", max(acc) * 1.35)]
+          ("答啱率 %（唔畀寫草稿）", acc, "{:.0f}", max(acc) * 1.35)]
 frames, durs = [], []
 for k in range(1, len(P) + 1):
     fig, axs = plt.subplots(1, 3, figsize=(9, 5), dpi=100, facecolor="white")

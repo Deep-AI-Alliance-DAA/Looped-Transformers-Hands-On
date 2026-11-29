@@ -18,13 +18,13 @@ plt.rcParams["axes.spines.top"] = False
 plt.rcParams["axes.spines.right"] = False
 C5090, CL20, CGB10, GREY, INK, SOFT = "#E8590C", "#1971C2", "#2F9E44", "#868E96", "#212529", "#DEE2E6"
 T = {
-    "yue": dict(tps="每秒出幾多 token", acc="跟箭嘴題答啱 %（唔畀寫草稿）", x="中間 12 層行幾多轉",
+    "yue": dict(tps="每秒出幾多 token", acc="答啱率 %（唔畀寫草稿）", x="中間 12 層行幾多轉",
                 head="Inkling varloop 喺 Nvidia：行 {} 轉", sub="同一份 checkpoint，vLLM。三部機都係轉數越多越慢；weights 一直係 17.6 GiB。",
                 guess="亂估大約 8%"),
-    "en": dict(tps="tokens per second", acc="pointer-task accuracy % (no scratchpad)", x="passes through the 12 core layers",
+    "en": dict(tps="tokens per second", acc="accuracy % (no scratchpad)", x="passes through the 12 core layers",
                head="Inkling varloop on Nvidia: passes = {}", sub="Same checkpoint, vLLM. All three machines slow down with every pass; weights stay at 17.6 GiB.",
                guess="random guess ≈ 8%"),
-    "zh": dict(tps="每秒輸出多少 token", acc="追箭頭題答對 %（不准寫草稿）", x="中間 12 層跑多少輪",
+    "zh": dict(tps="每秒輸出多少 token", acc="答對率 %（不准寫草稿）", x="中間 12 層跑多少輪",
                head="Inkling varloop 在 Nvidia：跑 {} 輪", sub="同一份 checkpoint，vLLM。三台機器都是輪數越多越慢；權重一直是 17.6 GiB。",
                guess="隨機猜約 8%"),
 }["zh" if LANG == "zh-CN" else LANG]

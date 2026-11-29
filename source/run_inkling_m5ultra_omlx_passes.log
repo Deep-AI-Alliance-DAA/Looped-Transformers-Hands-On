@@ -1,0 +1,60 @@
+748bb4b83536f53a6088efa7c227a0ff33a0177214b306d46e6659d0ffa058a4  config.orig.inkling.json
+== passes 1
+{"error":{"message":"Model not loaded: Inkling-2-Mini-oQ4e-mtp","type":"invalid_request_error","param":null,"code":null}}
+69:      "num_passes": 1,
+passes1 hops= 1 acc=0.15 chance=0.17
+passes1 hops= 2 acc=0.12 chance=0.11
+passes1 hops= 3 acc=0.07 chance=0.08
+passes1 hops= 4 acc=0.05 chance=0.07
+passes1 hops= 6 acc=0.03 chance=0.05
+passes1 hops= 8 acc=0.00 chance=0.04
+passes1 hops=12 acc=0.00 chance=0.03
+{"label": "passes1", "gen_tps": 218.1, "model_memory_gb": 17.7, "acc_mean": 0.061, "speed_runs": [{"completion_tokens": 300, "ttft_s": 0.07, "tps": 218.1}, {"completion_tokens": 300, "ttft_s": 0.08, "tps": 217.6}, {"completion_tokens": 300, "ttft_s": 0.02, "tps": 220.4}]}
+== passes 2
+{"status":"unloading","model_id":"Inkling-2-Mini-oQ4e-mtp","message":"Aborting active requests before unloading Inkling-2-Mini-oQ4e-mtp"}
+69:      "num_passes": 2,
+passes2 hops= 1 acc=0.17 chance=0.17
+passes2 hops= 2 acc=0.12 chance=0.11
+passes2 hops= 3 acc=0.07 chance=0.08
+passes2 hops= 4 acc=0.10 chance=0.07
+passes2 hops= 6 acc=0.03 chance=0.05
+passes2 hops= 8 acc=0.00 chance=0.04
+passes2 hops=12 acc=0.00 chance=0.03
+{"label": "passes2", "gen_tps": 142.1, "model_memory_gb": 17.7, "acc_mean": 0.071, "speed_runs": [{"completion_tokens": 300, "ttft_s": 0.09, "tps": 142.1}, {"completion_tokens": 300, "ttft_s": 0.09, "tps": 141.5}, {"completion_tokens": 300, "ttft_s": 0.03, "tps": 142.8}]}
+== passes 3
+{"status":"unloading","model_id":"Inkling-2-Mini-oQ4e-mtp","message":"Aborting active requests before unloading Inkling-2-Mini-oQ4e-mtp"}
+69:      "num_passes": 3,
+passes3 hops= 1 acc=0.17 chance=0.17
+passes3 hops= 2 acc=0.28 chance=0.11
+passes3 hops= 3 acc=0.28 chance=0.08
+passes3 hops= 4 acc=0.33 chance=0.07
+passes3 hops= 6 acc=0.17 chance=0.05
+passes3 hops= 8 acc=0.17 chance=0.04
+passes3 hops=12 acc=0.25 chance=0.03
+{"label": "passes3", "gen_tps": 113.1, "model_memory_gb": 18.4, "acc_mean": 0.236, "speed_runs": [{"completion_tokens": 300, "ttft_s": 0.14, "tps": 96.8}, {"completion_tokens": 300, "ttft_s": 0.11, "tps": 113.1}, {"completion_tokens": 300, "ttft_s": 0.05, "tps": 125.8}]}
+== passes 4
+{"status":"unloading","model_id":"Inkling-2-Mini-oQ4e-mtp","message":"Aborting active requests before unloading Inkling-2-Mini-oQ4e-mtp"}
+69:      "num_passes": 4,
+passes4 hops= 1 acc=0.20 chance=0.17
+passes4 hops= 2 acc=0.12 chance=0.11
+passes4 hops= 3 acc=0.07 chance=0.08
+passes4 hops= 4 acc=0.05 chance=0.07
+passes4 hops= 6 acc=0.00 chance=0.05
+passes4 hops= 8 acc=0.00 chance=0.04
+passes4 hops=12 acc=0.00 chance=0.03
+{"label": "passes4", "gen_tps": 83.1, "model_memory_gb": 17.7, "acc_mean": 0.064, "speed_runs": [{"completion_tokens": 300, "ttft_s": 0.16, "tps": 83.1}, {"completion_tokens": 300, "ttft_s": 0.11, "tps": 83.6}, {"completion_tokens": 300, "ttft_s": 0.05, "tps": 82.9}]}
+== passes 5
+{"status":"unloading","model_id":"Inkling-2-Mini-oQ4e-mtp","message":"Aborting active requests before unloading Inkling-2-Mini-oQ4e-mtp"}
+69:      "num_passes": 5,
+passes5 hops= 1 acc=0.03 chance=0.17
+passes5 hops= 2 acc=0.00 chance=0.11
+passes5 hops= 3 acc=0.05 chance=0.08
+passes5 hops= 4 acc=0.03 chance=0.07
+passes5 hops= 6 acc=0.00 chance=0.05
+passes5 hops= 8 acc=0.00 chance=0.04
+passes5 hops=12 acc=0.00 chance=0.03
+{"label": "passes5", "gen_tps": 69.1, "model_memory_gb": 17.7, "acc_mean": 0.014, "speed_runs": [{"completion_tokens": 300, "ttft_s": 0.19, "tps": 69.1}, {"completion_tokens": 300, "ttft_s": 0.12, "tps": 69.1}, {"completion_tokens": 300, "ttft_s": 0.06, "tps": 69.1}]}
+== restore
+{"status":"unloading","model_id":"Inkling-2-Mini-oQ4e-mtp","message":"Aborting active requests before unloading Inkling-2-Mini-oQ4e-mtp"}
+748bb4b83536f53a6088efa7c227a0ff33a0177214b306d46e6659d0ffa058a4  ~/.omlx/models/mlx-community/Inkling-2-Mini-oQ4e-mtp/config.json
+ALLDONE
