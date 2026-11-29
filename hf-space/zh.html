@@ -206,9 +206,9 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 <th>RTX 5090 每秒 token</th>
 <th>L20 每秒 token</th>
 <th>GB10 每秒 token</th>
-<th>RTX 5090 追箭頭題</th>
-<th>L20 追箭頭題</th>
-<th>GB10 追箭頭題</th>
+<th>RTX 5090 追箭頭題答對 %</th>
+<th>L20 追箭頭題答對 %</th>
+<th>GB10 追箭頭題答對 %</th>
 <th>每 1,000 token 的 KV cache（5090、L20）</th>
 </tr>
 </thead>
@@ -389,7 +389,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 <th>設定</th>
 <th>每秒輸出多少 token</th>
 <th>記憶體</th>
-<th>追箭頭題答對</th>
+<th>追箭頭題答對 %</th>
 </tr>
 </thead>
 <tbody>
@@ -473,7 +473,7 @@ model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</code></pre
 <th>中間 12 層跑多少輪</th>
 <th>每秒輸出多少 token</th>
 <th>記憶體</th>
-<th>追箭頭題答對</th>
+<th>追箭頭題答對 %</th>
 </tr>
 </thead>
 <tbody>
@@ -538,10 +538,10 @@ checkpoint，只改輪數；三台 Nvidia 機器用 vLLM，Mac 用純 MLX。</p>
 <th>L20 每秒 token</th>
 <th>GB10 每秒 token</th>
 <th>M5 Ultra（MLX）每秒 token</th>
-<th>RTX 5090 答對</th>
-<th>L20 答對</th>
-<th>GB10 答對</th>
-<th>M5 Ultra 答對</th>
+<th>RTX 5090 答對 %</th>
+<th>L20 答對 %</th>
+<th>GB10 答對 %</th>
+<th>M5 Ultra 答對 %</th>
 </tr>
 </thead>
 <tbody>
@@ -620,7 +620,7 @@ checkpoint，只改輪數；三台 Nvidia 機器用 vLLM，Mac 用純 MLX。</p>
 <th>機器</th>
 <th>引擎</th>
 <th>每秒 token</th>
-<th>答對</th>
+<th>答對 %</th>
 </tr>
 </thead>
 <tbody>
@@ -678,7 +678,7 @@ id="引擎調校同一台機器可以快很多">引擎調校：同一台機器�
 <thead>
 <tr class="header">
 <th>調校</th>
-<th>在哪台機器量</th>
+<th>機器</th>
 <th>結果</th>
 </tr>
 </thead>

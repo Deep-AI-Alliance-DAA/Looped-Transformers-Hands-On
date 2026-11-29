@@ -169,7 +169,7 @@ the same questions as the Mac scripts, then stops that server.</p>
 <p>Results (same checkpoint, only the pass count changes):</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-03.png"
-alt="Passes through the 12 core layers / RTX 5090 tokens/s / L20 tokens/s / GB10 tokens/s / RTX 5090 pointer task / L20 pointer task / GB10 pointer task / KV cache per 1,000 tokens (5090, L20)" /></p>
+alt="Passes through the 12 core layers / RTX 5090 tokens/s / L20 tokens/s / GB10 tokens/s / RTX 5090 pointer task correct % / L20 pointer task correct % / GB10 pointer task correct % / KV cache per 1,000 tokens (5090, L20)" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/13-inkling-passes-nvidia-vllm.gif"
 alt="Inkling on the RTX 5090, L20 and GB10 through vLLM: speed and accuracy by pass count" /></p>
@@ -275,7 +275,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # my t
 <p>Results (all at 3 passes, M5 Ultra):</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-05.png"
-alt="Setting / Tokens per second / Memory / Pointer task correct" /></p>
+alt="Setting / Tokens per second / Memory / Pointer task correct %" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/12-inkling-omlx-speed-m5ultra.gif"
 alt="Same 3 passes, how much faster is oMLX 0.8.4" /></p>
@@ -331,7 +331,7 @@ model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</pre>
 <p>Results (same checkpoint, only the pass count changes):</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-06.png"
-alt="Passes through the 12 core layers / Tokens per second / Memory / Pointer task correct" /></p>
+alt="Passes through the 12 core layers / Tokens per second / Memory / Pointer task correct %" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/11-inkling-passes-m5ultra-mlx.gif"
 alt="Inkling on the M5 Ultra: speed, memory and accuracy by pass count" /></p>
@@ -362,7 +362,7 @@ changes only the pass count. The three Nvidia machines run vLLM and the
 Mac runs plain MLX.</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-07.png"
-alt="Passes through the 12 core layers / RTX 5090 tokens/s / L20 tokens/s / GB10 tokens/s / M5 Ultra (MLX) tokens/s / RTX 5090 correct / L20 correct / GB10 correct / M5 Ultra correct" /></p>
+alt="Passes through the 12 core layers / RTX 5090 tokens/s / L20 tokens/s / GB10 tokens/s / M5 Ultra (MLX) tokens/s / RTX 5090 correct % / L20 correct % / GB10 correct % / M5 Ultra correct %" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/14-inkling-passes-four-machines.gif"
 alt="Inkling at 1 to 5 passes on four machines" /></p>
@@ -383,7 +383,7 @@ first:</li>
 </ul>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-08.png"
-alt="Rank at 3 passes / Machine / Engine / Tokens/s / Correct" /></p>
+alt="Rank at 3 passes / Machine / Engine / Tokens/s / Correct %" /></p>
 <p>With plain MLX the Mac only beats the GB10. With oMLX it beats the
 L20 and is second to the 5090. The diamond in the chart is the oMLX
 result.</p>
@@ -404,7 +404,7 @@ the engine was tuned.</p>
 <p>Tuning I actually measured:</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-09.png"
-alt="Tuning / Measured on / Result" /></p>
+alt="Tuning / Machine / Result" /></p>
 <p>Things I did <strong>not</strong> test that would probably help:</p>
 <ul>
 <li><strong>A quantised checkpoint on Nvidia.</strong> The three Nvidia

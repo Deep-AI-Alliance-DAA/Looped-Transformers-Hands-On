@@ -133,7 +133,7 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 
 Results (same checkpoint, only the pass count changes):
 
-| Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | RTX 5090 pointer task | L20 pointer task | GB10 pointer task | KV cache per 1,000 tokens (5090, L20) |
+| Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | RTX 5090 pointer task correct % | L20 pointer task correct % | GB10 pointer task correct % | KV cache per 1,000 tokens (5090, L20) |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | 349 | 200 | 68 | 17% | 16% | 20% | 0.46 GiB |
 | 2 | 240 | 140 | 49 | 17% | 16% | 19% | 0.69 GiB |
@@ -199,7 +199,7 @@ Once downloaded, oMLX recognises the model as `inkling2_loop`. Its config says l
 
 Results (all at 3 passes, M5 Ultra):
 
-| Setting | Tokens per second | Memory | Pointer task correct |
+| Setting | Tokens per second | Memory | Pointer task correct % |
 | --- | :---: | :---: | :---: |
 | Plain MLX (route 2, 20 GB original checkpoint) | 46 | 20.3 GB | 28% |
 | oMLX 0.8.4, MTP off | 106 | 17.7 GB | 24% |
@@ -238,7 +238,7 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 Results (same checkpoint, only the pass count changes):
 
-| Passes through the 12 core layers | Tokens per second | Memory | Pointer task correct |
+| Passes through the 12 core layers | Tokens per second | Memory | Pointer task correct % |
 | --- | :---: | :---: | :---: |
 | 1 | 117 | 20.3 GB | 16% |
 | 2 | 67 | 20.3 GB | 20% |
@@ -258,7 +258,7 @@ MLX is for Apple Silicon. I tried it on Linux: the CPU build was too slow to fin
 
 The Nvidia and Mac sections above are separate, so here are all four machines in one table. Every run uses the same research checkpoint and changes only the pass count. The three Nvidia machines run vLLM and the Mac runs plain MLX.
 
-| Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | M5 Ultra (MLX) tokens/s | RTX 5090 correct | L20 correct | GB10 correct | M5 Ultra correct |
+| Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | M5 Ultra (MLX) tokens/s | RTX 5090 correct % | L20 correct % | GB10 correct % | M5 Ultra correct % |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | 349 | 200 | 68 | 117 | 17% | 16% | 20% | 16% |
 | 2 | 240 | 140 | 49 | 67 | 17% | 16% | 19% | 20% |
@@ -272,7 +272,7 @@ The Nvidia and Mac sections above are separate, so here are all four machines in
 - **All four machines show the same shape.** More passes means slower output, and accuracy steps up at 3 passes and then stays flat.
 - **The Mac is not the slowest; it depends on the engine.** At 3 passes (the Inkling 2 Mini setting), fastest first:
 
-| Rank at 3 passes | Machine | Engine | Tokens/s | Correct |
+| Rank at 3 passes | Machine | Engine | Tokens/s | Correct % |
 | --- | :---: | :---: | :---: | :---: |
 | 1 | RTX 5090 | vLLM | 183 | 24% |
 | 2 | M5 Ultra | oMLX 0.8.4 (4-bit checkpoint) | 124 | 24% |
@@ -290,7 +290,7 @@ The ranking above is not the limit of the hardware. On the same M5 Ultra, switch
 
 Tuning I actually measured:
 
-| Tuning | Measured on | Result |
+| Tuning | Machine | Result |
 | --- | --- | --- |
 | Pass count | all four machines | Going from 3 passes to 1 nearly doubles the speed, but pointer-task accuracy falls from about 24% back to 16–20%. This is the biggest single setting |
 | An engine written for loops, plus 4-bit quantisation | M5 Ultra | 46 tokens/s on plain MLX, 106 on oMLX 0.8.4 (MTP off). Both changed at once, so I cannot split the credit |

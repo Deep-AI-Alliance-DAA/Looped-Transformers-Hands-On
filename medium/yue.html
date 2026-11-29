@@ -151,7 +151,7 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 <p>結果（同一份 checkpoint，淨係改轉數）：</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-03.png"
-alt="中間 12 層行幾多轉 / RTX 5090 每秒 token / L20 每秒 token / GB10 每秒 token / RTX 5090 跟箭嘴題 / L20 跟箭嘴題 / GB10 跟箭嘴題 / 每 1,000 個 token 嘅 KV cache（5090、L20）" /></p>
+alt="中間 12 層行幾多轉 / RTX 5090 每秒 token / L20 每秒 token / GB10 每秒 token / RTX 5090 跟箭嘴題答啱 % / L20 跟箭嘴題答啱 % / GB10 跟箭嘴題答啱 % / 每 1,000 個 token 嘅 KV cache（5090、L20）" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/13-inkling-passes-nvidia-vllm.gif"
 alt="Inkling 喺 RTX 5090、L20 同 GB10 經 vLLM 行 1 至 5 轉" /></p>
@@ -242,7 +242,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 <p>結果（全部都係 3 轉，M5 Ultra）：</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-05.png"
-alt="設定 / 每秒出幾多 token / 記憶體 / 跟箭嘴題答啱" /></p>
+alt="設定 / 每秒出幾多 token / 記憶體 / 跟箭嘴題答啱 %" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/12-inkling-omlx-speed-m5ultra.gif"
 alt="同樣行 3 轉，oMLX 0.8.4 快幾多" /></p>
@@ -289,7 +289,7 @@ model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</pre>
 <p>結果（同一份 checkpoint，淨係改轉數）：</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-06.png"
-alt="中間 12 層行幾多轉 / 每秒出幾多 token / 記憶體 / 跟箭嘴題答啱" /></p>
+alt="中間 12 層行幾多轉 / 每秒出幾多 token / 記憶體 / 跟箭嘴題答啱 %" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/11-inkling-passes-m5ultra-mlx.gif"
 alt="Inkling varloop 喺 M5 Ultra 行 1 至 5 轉" /></p>
@@ -316,7 +316,7 @@ research checkpoint，淨係改轉數；三部 Nvidia 機用 vLLM，Mac 用純
 MLX。</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-07.png"
-alt="中間 12 層行幾多轉 / RTX 5090 每秒 token / L20 每秒 token / GB10 每秒 token / M5 Ultra（MLX）每秒 token / RTX 5090 答啱 / L20 答啱 / GB10 答啱 / M5 Ultra 答啱" /></p>
+alt="中間 12 層行幾多轉 / RTX 5090 每秒 token / L20 每秒 token / GB10 每秒 token / M5 Ultra（MLX）每秒 token / RTX 5090 答啱 % / L20 答啱 % / GB10 答啱 % / M5 Ultra 答啱 %" /></p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/14-inkling-passes-four-machines.gif"
 alt="Inkling 喺四部機行 1 至 5 轉" /></p>
@@ -332,7 +332,7 @@ Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會�
 </ul>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-08.png"
-alt="3 轉排名 / 機 / 引擎 / 每秒 token / 答啱" /></p>
+alt="3 轉排名 / 機器 / 引擎 / 每秒 token / 答啱 %" /></p>
 <p>用純 MLX，Mac 只係快過 GB10；轉用 oMLX 就快過 L20，僅次於
 5090。圖入面個菱形就係 oMLX 嗰個結果。</p>
 <ul>
@@ -347,7 +347,7 @@ vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，轉
 <p>我實際量到嘅調校：</p>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-09.png"
-alt="調校 / 喺邊部機量 / 結果" /></p>
+alt="調校 / 機器 / 結果" /></p>
 <p>仲有幾樣我<strong>冇試</strong>，但好可能有幫助：</p>
 <ul>
 <li><strong>Nvidia 用量化 checkpoint。</strong> 三部 Nvidia 機行嘅係原裝

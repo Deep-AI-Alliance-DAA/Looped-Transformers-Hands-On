@@ -131,7 +131,7 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 
 结果（同一份 checkpoint，只改轮数）：
 
-| 中间 12 层跑多少轮 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | RTX 5090 追箭头题 | L20 追箭头题 | GB10 追箭头题 | 每 1,000 token 的 KV cache（5090、L20） |
+| 中间 12 层跑多少轮 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | RTX 5090 追箭头题答对 % | L20 追箭头题答对 % | GB10 追箭头题答对 % | 每 1,000 token 的 KV cache（5090、L20） |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 轮 | 349 | 200 | 68 | 17% | 16% | 20% | 0.46 GiB |
 | 2 轮 | 240 | 140 | 49 | 17% | 16% | 19% | 0.69 GiB |
@@ -197,7 +197,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 
 结果（全部都是 3 轮，M5 Ultra）：
 
-| 设置 | 每秒输出多少 token | 内存 | 追箭头题答对 |
+| 设置 | 每秒输出多少 token | 内存 | 追箭头题答对 % |
 | --- | --- | --- | --- |
 | 纯 MLX（路线二，20 GB 原版 checkpoint） | 46 | 20.3 GB | 28% |
 | oMLX 0.8.4，关闭 MTP | 106 | 17.7 GB | 24% |
@@ -236,7 +236,7 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 结果（同一份 checkpoint，只改轮数）：
 
-| 中间 12 层跑多少轮 | 每秒输出多少 token | 内存 | 追箭头题答对 |
+| 中间 12 层跑多少轮 | 每秒输出多少 token | 内存 | 追箭头题答对 % |
 | --- | --- | --- | --- |
 | 1 轮 | 117 | 20.3 GB | 16% |
 | 2 轮 | 67 | 20.3 GB | 20% |
@@ -256,7 +256,7 @@ MLX 是 Apple Silicon 专用的。我试过在 Linux 上跑：CPU 版慢到跑�
 
 上面 Nvidia 和 Mac 是分开讲的，这里把四台机器放进同一个表。全部用同一份 research checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。
 
-| 中间 12 层跑多少轮 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | M5 Ultra（MLX）每秒 token | RTX 5090 答对 | L20 答对 | GB10 答对 | M5 Ultra 答对 |
+| 中间 12 层跑多少轮 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | M5 Ultra（MLX）每秒 token | RTX 5090 答对 % | L20 答对 % | GB10 答对 % | M5 Ultra 答对 % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 轮 | 349 | 200 | 68 | 117 | 17% | 16% | 20% | 16% |
 | 2 轮 | 240 | 140 | 49 | 67 | 17% | 16% | 19% | 20% |
@@ -270,7 +270,7 @@ MLX 是 Apple Silicon 专用的。我试过在 Linux 上跑：CPU 版慢到跑�
 - **四台机器走势一样。** 轮数越多越慢；答对率在 3 轮上一级，之后没有再升。
 - **Mac 不是最慢的，要看用哪个引擎。** 只看 3 轮（Inkling 2 Mini 的设置），由快到慢排列：
 
-| 3 轮排名 | 机器 | 引擎 | 每秒 token | 答对 |
+| 3 轮排名 | 机器 | 引擎 | 每秒 token | 答对 % |
 | --- | --- | --- | --- | --- |
 | 1 | RTX 5090 | vLLM | 183 | 24% |
 | 2 | M5 Ultra | oMLX 0.8.4（4-bit checkpoint） | 124 | 24% |
@@ -288,7 +288,7 @@ MLX 是 Apple Silicon 专用的。我试过在 Linux 上跑：CPU 版慢到跑�
 
 我实际量到的调校：
 
-| 调校 | 在哪台机器量 | 结果 |
+| 调校 | 机器 | 结果 |
 | --- | --- | --- |
 | 选轮数 | 四台机器 | 3 轮改为 1 轮，速度快将近一倍，但追箭头题答对率由约 24% 跌回 16% 至 20%。轮数是影响最大的设置 |
 | 专为 loop 写的引擎，加上 4-bit 量化 | M5 Ultra | 纯 MLX 每秒 46 个，oMLX 0.8.4 是 106 个（关闭 MTP）。两项同时改变，分不出各自的贡献 |

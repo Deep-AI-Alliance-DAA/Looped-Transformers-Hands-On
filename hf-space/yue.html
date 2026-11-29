@@ -207,9 +207,9 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 <th style="text-align: center;">RTX 5090 每秒 token</th>
 <th style="text-align: center;">L20 每秒 token</th>
 <th style="text-align: center;">GB10 每秒 token</th>
-<th style="text-align: center;">RTX 5090 跟箭嘴題</th>
-<th style="text-align: center;">L20 跟箭嘴題</th>
-<th style="text-align: center;">GB10 跟箭嘴題</th>
+<th style="text-align: center;">RTX 5090 跟箭嘴題答啱 %</th>
+<th style="text-align: center;">L20 跟箭嘴題答啱 %</th>
+<th style="text-align: center;">GB10 跟箭嘴題答啱 %</th>
 <th style="text-align: center;">每 1,000 個 token 嘅 KV
 cache（5090、L20）</th>
 </tr>
@@ -391,7 +391,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 <th>設定</th>
 <th style="text-align: center;">每秒出幾多 token</th>
 <th style="text-align: center;">記憶體</th>
-<th style="text-align: center;">跟箭嘴題答啱</th>
+<th style="text-align: center;">跟箭嘴題答啱 %</th>
 </tr>
 </thead>
 <tbody>
@@ -475,7 +475,7 @@ model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</code></pre
 <th>中間 12 層行幾多轉</th>
 <th style="text-align: center;">每秒出幾多 token</th>
 <th style="text-align: center;">記憶體</th>
-<th style="text-align: center;">跟箭嘴題答啱</th>
+<th style="text-align: center;">跟箭嘴題答啱 %</th>
 </tr>
 </thead>
 <tbody>
@@ -541,10 +541,10 @@ MLX。</p>
 <th style="text-align: center;">L20 每秒 token</th>
 <th style="text-align: center;">GB10 每秒 token</th>
 <th style="text-align: center;">M5 Ultra（MLX）每秒 token</th>
-<th style="text-align: center;">RTX 5090 答啱</th>
-<th style="text-align: center;">L20 答啱</th>
-<th style="text-align: center;">GB10 答啱</th>
-<th style="text-align: center;">M5 Ultra 答啱</th>
+<th style="text-align: center;">RTX 5090 答啱 %</th>
+<th style="text-align: center;">L20 答啱 %</th>
+<th style="text-align: center;">GB10 答啱 %</th>
+<th style="text-align: center;">M5 Ultra 答啱 %</th>
 </tr>
 </thead>
 <tbody>
@@ -620,10 +620,10 @@ Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會�
 <thead>
 <tr class="header">
 <th>3 轉排名</th>
-<th style="text-align: center;">機</th>
+<th style="text-align: center;">機器</th>
 <th style="text-align: center;">引擎</th>
 <th style="text-align: center;">每秒 token</th>
-<th style="text-align: center;">答啱</th>
+<th style="text-align: center;">答啱 %</th>
 </tr>
 </thead>
 <tbody>
@@ -680,7 +680,7 @@ vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，轉
 <thead>
 <tr class="header">
 <th>調校</th>
-<th>喺邊部機量</th>
+<th>機器</th>
 <th>結果</th>
 </tr>
 </thead>

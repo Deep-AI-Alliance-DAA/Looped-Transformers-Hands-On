@@ -225,9 +225,9 @@ the same questions as the Mac scripts, then stops that server.</p>
 <th style="text-align: center;">RTX 5090 tokens/s</th>
 <th style="text-align: center;">L20 tokens/s</th>
 <th style="text-align: center;">GB10 tokens/s</th>
-<th style="text-align: center;">RTX 5090 pointer task</th>
-<th style="text-align: center;">L20 pointer task</th>
-<th style="text-align: center;">GB10 pointer task</th>
+<th style="text-align: center;">RTX 5090 pointer task correct %</th>
+<th style="text-align: center;">L20 pointer task correct %</th>
+<th style="text-align: center;">GB10 pointer task correct %</th>
 <th style="text-align: center;">KV cache per 1,000 tokens (5090,
 L20)</th>
 </tr>
@@ -424,7 +424,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # my t
 <th>Setting</th>
 <th style="text-align: center;">Tokens per second</th>
 <th style="text-align: center;">Memory</th>
-<th style="text-align: center;">Pointer task correct</th>
+<th style="text-align: center;">Pointer task correct %</th>
 </tr>
 </thead>
 <tbody>
@@ -517,7 +517,7 @@ model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</code></pre
 <th>Passes through the 12 core layers</th>
 <th style="text-align: center;">Tokens per second</th>
 <th style="text-align: center;">Memory</th>
-<th style="text-align: center;">Pointer task correct</th>
+<th style="text-align: center;">Pointer task correct %</th>
 </tr>
 </thead>
 <tbody>
@@ -587,10 +587,10 @@ Mac runs plain MLX.</p>
 <th style="text-align: center;">L20 tokens/s</th>
 <th style="text-align: center;">GB10 tokens/s</th>
 <th style="text-align: center;">M5 Ultra (MLX) tokens/s</th>
-<th style="text-align: center;">RTX 5090 correct</th>
-<th style="text-align: center;">L20 correct</th>
-<th style="text-align: center;">GB10 correct</th>
-<th style="text-align: center;">M5 Ultra correct</th>
+<th style="text-align: center;">RTX 5090 correct %</th>
+<th style="text-align: center;">L20 correct %</th>
+<th style="text-align: center;">GB10 correct %</th>
+<th style="text-align: center;">M5 Ultra correct %</th>
 </tr>
 </thead>
 <tbody>
@@ -674,7 +674,7 @@ first:</li>
 <th style="text-align: center;">Machine</th>
 <th style="text-align: center;">Engine</th>
 <th style="text-align: center;">Tokens/s</th>
-<th style="text-align: center;">Correct</th>
+<th style="text-align: center;">Correct %</th>
 </tr>
 </thead>
 <tbody>
@@ -737,7 +737,7 @@ the engine was tuned.</p>
 <thead>
 <tr class="header">
 <th>Tuning</th>
-<th>Measured on</th>
+<th>Machine</th>
 <th>Result</th>
 </tr>
 </thead>

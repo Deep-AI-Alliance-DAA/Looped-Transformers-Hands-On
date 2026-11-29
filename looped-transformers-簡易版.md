@@ -131,7 +131,7 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 
 結果（同一份 checkpoint，淨係改轉數）：
 
-| 中間 12 層行幾多轉 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | RTX 5090 跟箭嘴題 | L20 跟箭嘴題 | GB10 跟箭嘴題 | 每 1,000 個 token 嘅 KV cache（5090、L20） |
+| 中間 12 層行幾多轉 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | RTX 5090 跟箭嘴題答啱 % | L20 跟箭嘴題答啱 % | GB10 跟箭嘴題答啱 % | 每 1,000 個 token 嘅 KV cache（5090、L20） |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 轉 | 349 | 200 | 68 | 17% | 16% | 20% | 0.46 GiB |
 | 2 轉 | 240 | 140 | 49 | 17% | 16% | 19% | 0.69 GiB |
@@ -197,7 +197,7 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我�
 
 結果（全部都係 3 轉，M5 Ultra）：
 
-| 設定 | 每秒出幾多 token | 記憶體 | 跟箭嘴題答啱 |
+| 設定 | 每秒出幾多 token | 記憶體 | 跟箭嘴題答啱 % |
 | --- | :---: | :---: | :---: |
 | 純 MLX（路線二，20 GB 原裝 checkpoint） | 46 | 20.3 GB | 28% |
 | oMLX 0.8.4，熄咗 MTP | 106 | 17.7 GB | 24% |
@@ -236,7 +236,7 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 結果（同一份 checkpoint，淨係改轉數）：
 
-| 中間 12 層行幾多轉 | 每秒出幾多 token | 記憶體 | 跟箭嘴題答啱 |
+| 中間 12 層行幾多轉 | 每秒出幾多 token | 記憶體 | 跟箭嘴題答啱 % |
 | --- | :---: | :---: | :---: |
 | 1 轉 | 117 | 20.3 GB | 16% |
 | 2 轉 | 67 | 20.3 GB | 20% |
@@ -256,7 +256,7 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 上面 Nvidia 同 Mac 分開講，呢度將四部機放埋同一個表。全部用同一份 research checkpoint，淨係改轉數；三部 Nvidia 機用 vLLM，Mac 用純 MLX。
 
-| 中間 12 層行幾多轉 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | M5 Ultra（MLX）每秒 token | RTX 5090 答啱 | L20 答啱 | GB10 答啱 | M5 Ultra 答啱 |
+| 中間 12 層行幾多轉 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | M5 Ultra（MLX）每秒 token | RTX 5090 答啱 % | L20 答啱 % | GB10 答啱 % | M5 Ultra 答啱 % |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 轉 | 349 | 200 | 68 | 117 | 17% | 16% | 20% | 16% |
 | 2 轉 | 240 | 140 | 49 | 67 | 17% | 16% | 19% | 20% |
@@ -270,7 +270,7 @@ model, tok = load(path, model_config={"text_config": cfg})
 - **四部機走勢一樣。** 轉數越多越慢；答啱率喺 3 轉上一級，之後冇再升。
 - **Mac 唔係最差，要睇用邊個引擎。** 淨係睇 3 轉（Inkling 2 Mini 嘅設定），由快到慢排：
 
-| 3 轉排名 | 機 | 引擎 | 每秒 token | 答啱 |
+| 3 轉排名 | 機器 | 引擎 | 每秒 token | 答啱 % |
 | --- | :---: | :---: | :---: | :---: |
 | 1 | RTX 5090 | vLLM | 183 | 24% |
 | 2 | M5 Ultra | oMLX 0.8.4（4-bit checkpoint） | 124 | 24% |
@@ -288,7 +288,7 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 我實際量到嘅調校：
 
-| 調校 | 喺邊部機量 | 結果 |
+| 調校 | 機器 | 結果 |
 | --- | --- | --- |
 | 揀轉數 | 四部機 | 3 轉去 1 轉，速度快差唔多一倍，但跟箭嘴題答啱率由約 24% 跌返去 16% 至 20%。轉數係最大粒嘅掣 |
 | 專為 loop 寫嘅引擎，加 4-bit 量化 | M5 Ultra | 純 MLX 每秒 46 個，oMLX 0.8.4 係 106 個（熄 MTP）。兩樣一齊轉，分唔到各自嘅功勞 |
