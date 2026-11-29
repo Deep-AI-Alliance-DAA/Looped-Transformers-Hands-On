@@ -77,7 +77,7 @@ The task is a simplified version of the treasure hunt in the original article. T
 Results on four machines (longest chain answered with at least 90% accuracy):
 
 | Core passes | RTX 5090 (PyTorch) | L20 (PyTorch) | GB10 (PyTorch) | M5 Ultra (MLX) |
-| --- | --- | --- | --- | --- |
+| --- | :---: | :---: | :---: | :---: |
 | 1 | 8 hops | 8 hops | 8 hops | 8 hops |
 | 2 | 15 hops | 15 hops | 15 hops | 9 hops |
 | 3 | 16 hops | 16 hops | 16 hops | 16 hops |
@@ -132,7 +132,7 @@ python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx
 Results (same checkpoint, only the pass count changes):
 
 | Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | RTX 5090 pointer task | L20 pointer task | GB10 pointer task | KV cache per 1,000 tokens (5090, L20) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | 349 | 200 | 68 | 17% | 16% | 20% | 0.46 GiB |
 | 2 | 240 | 140 | 49 | 17% | 16% | 19% | 0.69 GiB |
 | 3 (the Inkling 2 Mini setting) | 183 | 107 | 38 | 24% | 24% | 24% | 0.92 GiB |
@@ -198,7 +198,7 @@ Once downloaded, oMLX recognises the model as `inkling2_loop`. Its config says l
 Results (all at 3 passes, M5 Ultra):
 
 | Setting | Tokens per second | Memory | Pointer task correct |
-| --- | --- | --- | --- |
+| --- | :---: | :---: | :---: |
 | Plain MLX (route 2, 20 GB original checkpoint) | 46 | 20.3 GB | 28% |
 | oMLX 0.8.4, MTP off | 106 | 17.7 GB | 24% |
 | oMLX 0.8.4, default (MTP on) | 124 | 18.4 GB | 24% |
@@ -237,7 +237,7 @@ model, tok = load(path, model_config={"text_config": cfg})
 Results (same checkpoint, only the pass count changes):
 
 | Passes through the 12 core layers | Tokens per second | Memory | Pointer task correct |
-| --- | --- | --- | --- |
+| --- | :---: | :---: | :---: |
 | 1 | 117 | 20.3 GB | 16% |
 | 2 | 67 | 20.3 GB | 20% |
 | 3 (the Inkling 2 Mini setting) | 46 | 20.3 GB | 28% |
@@ -257,7 +257,7 @@ MLX is for Apple Silicon. I tried it on Linux: the CPU build was too slow to fin
 The Nvidia and Mac sections above are separate, so here are all four machines in one table. Every run uses the same research checkpoint and changes only the pass count. The three Nvidia machines run vLLM and the Mac runs plain MLX.
 
 | Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | M5 Ultra (MLX) tokens/s | RTX 5090 correct | L20 correct | GB10 correct | M5 Ultra correct |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | 349 | 200 | 68 | 117 | 17% | 16% | 20% | 16% |
 | 2 | 240 | 140 | 49 | 67 | 17% | 16% | 19% | 20% |
 | 3 (the Inkling 2 Mini setting) | 183 | 107 | 38 | 46 | 24% | 24% | 24% | 28% |
@@ -271,7 +271,7 @@ The Nvidia and Mac sections above are separate, so here are all four machines in
 - **The Mac is not the slowest; it depends on the engine.** At 3 passes (the Inkling 2 Mini setting), fastest first:
 
 | Rank at 3 passes | Machine | Engine | Tokens/s | Correct |
-| --- | --- | --- | --- | --- |
+| --- | :---: | :---: | :---: | :---: |
 | 1 | RTX 5090 | vLLM | 183 | 24% |
 | 2 | M5 Ultra | oMLX 0.8.4 (4-bit checkpoint) | 124 | 24% |
 | 3 | L20 | vLLM | 107 | 24% |

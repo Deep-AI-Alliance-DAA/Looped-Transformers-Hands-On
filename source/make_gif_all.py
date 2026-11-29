@@ -40,7 +40,7 @@ for _, _, runs in cards:
         r.setdefault("acc_mean", sum(r["acc"].values()) / len(r["acc"]))
 P = [r["passes"] for r in cards[0][2]]
 x = np.arange(len(P))
-W = 0.205
+W = 0.17
 frames, durs = [], []
 for k in range(1, len(P) + 1):
     fig, axs = plt.subplots(1, 2, figsize=(10, 5), dpi=100, facecolor="white")
@@ -54,8 +54,8 @@ for k in range(1, len(P) + 1):
             ax.bar(x + off, v, color=SOFT, width=W * 0.94, zorder=1)
             ax.bar(x[:k] + off, v[:k], color=col, width=W * 0.94, zorder=2, label=name)
             for xx, y in zip(x[:k], v[:k]):
-                ax.text(xx + off, y + max(v) * 0.02, fmt.format(y), ha="center", fontsize=7.5, color=INK)
-        ax.set_ylim(0, top * 1.22)
+                ax.text(xx + off, y + top * 0.02, fmt.format(y), ha="center", fontsize=7.5, color=INK)
+        ax.set_ylim(0, top * (1.45 if key == 'gen_tps' else 1.22))
         ax.set_xticks(x)
         ax.set_xticklabels(P)
         ax.set_yticks([])
@@ -64,10 +64,10 @@ for k in range(1, len(P) + 1):
         ax.set_xlabel(T["x"], fontsize=10.5, color=GREY)
         if k >= 3:
             ov = OMLX[key] * (100 if key == "acc_mean" else 1)
-            ax.plot([x[2] + 1.5 * W], [ov], marker="D", ms=7, color=CMAC, mec=INK, mew=1.2, ls="none", zorder=5,
-                    label=T["omlx"])
-            if key == "gen_tps":
-                ax.text(x[2] + 1.5 * W + 0.09, ov, fmt.format(ov), va="center", fontsize=7.5, color=INK)
+            top = max(top, ov)
+            ax.bar([x[2] + 2.5 * W], [ov], color="#D0BFFF", edgecolor=CMAC, hatch="///", lw=0.8, width=W * 0.94, zorder=2,
+                   label=T["omlx"])
+            ax.text(x[2] + 2.5 * W, ov + top * 0.02, fmt.format(ov), ha="center", fontsize=7.5, color=INK)
         if key == "acc_mean":
             ax.axhline(8, color=INK, lw=1, ls=(0, (4, 3)), zorder=3)
             ax.text(1.0, 0.97, "- - -  " + T["guess"], ha="right", va="top", fontsize=9.5, color=GREY, transform=ax.transAxes)

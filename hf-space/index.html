@@ -127,47 +127,47 @@ accuracy):</p>
 <thead>
 <tr class="header">
 <th>Core passes</th>
-<th>RTX 5090 (PyTorch)</th>
-<th>L20 (PyTorch)</th>
-<th>GB10 (PyTorch)</th>
-<th>M5 Ultra (MLX)</th>
+<th style="text-align: center;">RTX 5090 (PyTorch)</th>
+<th style="text-align: center;">L20 (PyTorch)</th>
+<th style="text-align: center;">GB10 (PyTorch)</th>
+<th style="text-align: center;">M5 Ultra (MLX)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>8 hops</td>
-<td>8 hops</td>
-<td>8 hops</td>
-<td>8 hops</td>
+<td style="text-align: center;">8 hops</td>
+<td style="text-align: center;">8 hops</td>
+<td style="text-align: center;">8 hops</td>
+<td style="text-align: center;">8 hops</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>15 hops</td>
-<td>15 hops</td>
-<td>15 hops</td>
-<td>9 hops</td>
+<td style="text-align: center;">15 hops</td>
+<td style="text-align: center;">15 hops</td>
+<td style="text-align: center;">15 hops</td>
+<td style="text-align: center;">9 hops</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>16 hops</td>
-<td>16 hops</td>
-<td>16 hops</td>
-<td>16 hops</td>
+<td style="text-align: center;">16 hops</td>
+<td style="text-align: center;">16 hops</td>
+<td style="text-align: center;">16 hops</td>
+<td style="text-align: center;">16 hops</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>16 hops</td>
-<td>16 hops</td>
-<td>16 hops</td>
-<td>16 hops</td>
+<td style="text-align: center;">16 hops</td>
+<td style="text-align: center;">16 hops</td>
+<td style="text-align: center;">16 hops</td>
+<td style="text-align: center;">16 hops</td>
 </tr>
 <tr class="odd">
 <td>Training time (4,000 steps)</td>
-<td>16 s</td>
-<td>18 s</td>
-<td>23 s</td>
-<td>30 s</td>
+<td style="text-align: center;">16 s</td>
+<td style="text-align: center;">18 s</td>
+<td style="text-align: center;">23 s</td>
+<td style="text-align: center;">30 s</td>
 </tr>
 </tbody>
 </table>
@@ -222,65 +222,66 @@ the same questions as the Mac scripts, then stops that server.</p>
 <thead>
 <tr class="header">
 <th>Passes through the 12 core layers</th>
-<th>RTX 5090 tokens/s</th>
-<th>L20 tokens/s</th>
-<th>GB10 tokens/s</th>
-<th>RTX 5090 pointer task</th>
-<th>L20 pointer task</th>
-<th>GB10 pointer task</th>
-<th>KV cache per 1,000 tokens (5090, L20)</th>
+<th style="text-align: center;">RTX 5090 tokens/s</th>
+<th style="text-align: center;">L20 tokens/s</th>
+<th style="text-align: center;">GB10 tokens/s</th>
+<th style="text-align: center;">RTX 5090 pointer task</th>
+<th style="text-align: center;">L20 pointer task</th>
+<th style="text-align: center;">GB10 pointer task</th>
+<th style="text-align: center;">KV cache per 1,000 tokens (5090,
+L20)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>349</td>
-<td>200</td>
-<td>68</td>
-<td>17%</td>
-<td>16%</td>
-<td>20%</td>
-<td>0.46 GiB</td>
+<td style="text-align: center;">349</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">68</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">0.46 GiB</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>240</td>
-<td>140</td>
-<td>49</td>
-<td>17%</td>
-<td>16%</td>
-<td>19%</td>
-<td>0.69 GiB</td>
+<td style="text-align: center;">240</td>
+<td style="text-align: center;">140</td>
+<td style="text-align: center;">49</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">19%</td>
+<td style="text-align: center;">0.69 GiB</td>
 </tr>
 <tr class="odd">
 <td>3 (the Inkling 2 Mini setting)</td>
-<td>183</td>
-<td>107</td>
-<td>38</td>
-<td>24%</td>
-<td>24%</td>
-<td>24%</td>
-<td>0.92 GiB</td>
+<td style="text-align: center;">183</td>
+<td style="text-align: center;">107</td>
+<td style="text-align: center;">38</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">0.92 GiB</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>147</td>
-<td>87</td>
-<td>31</td>
-<td>21%</td>
-<td>20%</td>
-<td>22%</td>
-<td>1.16 GiB</td>
+<td style="text-align: center;">147</td>
+<td style="text-align: center;">87</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">21%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">22%</td>
+<td style="text-align: center;">1.16 GiB</td>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td>124</td>
-<td>73</td>
-<td>27</td>
-<td>22%</td>
-<td>20%</td>
-<td>23%</td>
-<td>1.39 GiB</td>
+<td style="text-align: center;">124</td>
+<td style="text-align: center;">73</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">22%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">23%</td>
+<td style="text-align: center;">1.39 GiB</td>
 </tr>
 </tbody>
 </table>
@@ -421,41 +422,41 @@ python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # my t
 <thead>
 <tr class="header">
 <th>Setting</th>
-<th>Tokens per second</th>
-<th>Memory</th>
-<th>Pointer task correct</th>
+<th style="text-align: center;">Tokens per second</th>
+<th style="text-align: center;">Memory</th>
+<th style="text-align: center;">Pointer task correct</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Plain MLX (route 2, 20 GB original checkpoint)</td>
-<td>46</td>
-<td>20.3 GB</td>
-<td>28%</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">20.3 GB</td>
+<td style="text-align: center;">28%</td>
 </tr>
 <tr class="even">
 <td>oMLX 0.8.4, MTP off</td>
-<td>106</td>
-<td>17.7 GB</td>
-<td>24%</td>
+<td style="text-align: center;">106</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">24%</td>
 </tr>
 <tr class="odd">
 <td>oMLX 0.8.4, default (MTP on)</td>
-<td>124</td>
-<td>18.4 GB</td>
-<td>24%</td>
+<td style="text-align: center;">124</td>
+<td style="text-align: center;">18.4 GB</td>
+<td style="text-align: center;">24%</td>
 </tr>
 <tr class="even">
 <td>oMLX 0.8.4, default + LoopCD</td>
-<td>104</td>
-<td>18.4 GB</td>
-<td>25%</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">18.4 GB</td>
+<td style="text-align: center;">25%</td>
 </tr>
 <tr class="odd">
 <td>oMLX 0.8.4, LoopCD, MTP off</td>
-<td>94</td>
-<td>17.7 GB</td>
-<td>25%</td>
+<td style="text-align: center;">94</td>
+<td style="text-align: center;">17.7 GB</td>
+<td style="text-align: center;">25%</td>
 </tr>
 </tbody>
 </table>
@@ -514,41 +515,41 @@ model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</code></pre
 <thead>
 <tr class="header">
 <th>Passes through the 12 core layers</th>
-<th>Tokens per second</th>
-<th>Memory</th>
-<th>Pointer task correct</th>
+<th style="text-align: center;">Tokens per second</th>
+<th style="text-align: center;">Memory</th>
+<th style="text-align: center;">Pointer task correct</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>117</td>
-<td>20.3 GB</td>
-<td>16%</td>
+<td style="text-align: center;">117</td>
+<td style="text-align: center;">20.3 GB</td>
+<td style="text-align: center;">16%</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>67</td>
-<td>20.3 GB</td>
-<td>20%</td>
+<td style="text-align: center;">67</td>
+<td style="text-align: center;">20.3 GB</td>
+<td style="text-align: center;">20%</td>
 </tr>
 <tr class="odd">
 <td>3 (the Inkling 2 Mini setting)</td>
-<td>46</td>
-<td>20.3 GB</td>
-<td>28%</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">20.3 GB</td>
+<td style="text-align: center;">28%</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>36</td>
-<td>20.3 GB</td>
-<td>27%</td>
+<td style="text-align: center;">36</td>
+<td style="text-align: center;">20.3 GB</td>
+<td style="text-align: center;">27%</td>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td>29</td>
-<td>20.3 GB</td>
-<td>28%</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">20.3 GB</td>
+<td style="text-align: center;">28%</td>
 </tr>
 </tbody>
 </table>
@@ -582,71 +583,71 @@ Mac runs plain MLX.</p>
 <thead>
 <tr class="header">
 <th>Passes through the 12 core layers</th>
-<th>RTX 5090 tokens/s</th>
-<th>L20 tokens/s</th>
-<th>GB10 tokens/s</th>
-<th>M5 Ultra (MLX) tokens/s</th>
-<th>RTX 5090 correct</th>
-<th>L20 correct</th>
-<th>GB10 correct</th>
-<th>M5 Ultra correct</th>
+<th style="text-align: center;">RTX 5090 tokens/s</th>
+<th style="text-align: center;">L20 tokens/s</th>
+<th style="text-align: center;">GB10 tokens/s</th>
+<th style="text-align: center;">M5 Ultra (MLX) tokens/s</th>
+<th style="text-align: center;">RTX 5090 correct</th>
+<th style="text-align: center;">L20 correct</th>
+<th style="text-align: center;">GB10 correct</th>
+<th style="text-align: center;">M5 Ultra correct</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>349</td>
-<td>200</td>
-<td>68</td>
-<td>117</td>
-<td>17%</td>
-<td>16%</td>
-<td>20%</td>
-<td>16%</td>
+<td style="text-align: center;">349</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">68</td>
+<td style="text-align: center;">117</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">16%</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>240</td>
-<td>140</td>
-<td>49</td>
-<td>67</td>
-<td>17%</td>
-<td>16%</td>
-<td>19%</td>
-<td>20%</td>
+<td style="text-align: center;">240</td>
+<td style="text-align: center;">140</td>
+<td style="text-align: center;">49</td>
+<td style="text-align: center;">67</td>
+<td style="text-align: center;">17%</td>
+<td style="text-align: center;">16%</td>
+<td style="text-align: center;">19%</td>
+<td style="text-align: center;">20%</td>
 </tr>
 <tr class="odd">
 <td>3 (the Inkling 2 Mini setting)</td>
-<td>183</td>
-<td>107</td>
-<td>38</td>
-<td>46</td>
-<td>24%</td>
-<td>24%</td>
-<td>24%</td>
-<td>28%</td>
+<td style="text-align: center;">183</td>
+<td style="text-align: center;">107</td>
+<td style="text-align: center;">38</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">24%</td>
+<td style="text-align: center;">28%</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>147</td>
-<td>87</td>
-<td>31</td>
-<td>36</td>
-<td>21%</td>
-<td>20%</td>
-<td>22%</td>
-<td>27%</td>
+<td style="text-align: center;">147</td>
+<td style="text-align: center;">87</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;">36</td>
+<td style="text-align: center;">21%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">22%</td>
+<td style="text-align: center;">27%</td>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td>124</td>
-<td>73</td>
-<td>27</td>
-<td>29</td>
-<td>22%</td>
-<td>20%</td>
-<td>23%</td>
-<td>28%</td>
+<td style="text-align: center;">124</td>
+<td style="text-align: center;">73</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">22%</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">23%</td>
+<td style="text-align: center;">28%</td>
 </tr>
 </tbody>
 </table>
@@ -670,47 +671,47 @@ first:</li>
 <thead>
 <tr class="header">
 <th>Rank at 3 passes</th>
-<th>Machine</th>
-<th>Engine</th>
-<th>Tokens/s</th>
-<th>Correct</th>
+<th style="text-align: center;">Machine</th>
+<th style="text-align: center;">Engine</th>
+<th style="text-align: center;">Tokens/s</th>
+<th style="text-align: center;">Correct</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>RTX 5090</td>
-<td>vLLM</td>
-<td>183</td>
-<td>24%</td>
+<td style="text-align: center;">RTX 5090</td>
+<td style="text-align: center;">vLLM</td>
+<td style="text-align: center;">183</td>
+<td style="text-align: center;">24%</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>M5 Ultra</td>
-<td>oMLX 0.8.4 (4-bit checkpoint)</td>
-<td>124</td>
-<td>24%</td>
+<td style="text-align: center;">M5 Ultra</td>
+<td style="text-align: center;">oMLX 0.8.4 (4-bit checkpoint)</td>
+<td style="text-align: center;">124</td>
+<td style="text-align: center;">24%</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>L20</td>
-<td>vLLM</td>
-<td>107</td>
-<td>24%</td>
+<td style="text-align: center;">L20</td>
+<td style="text-align: center;">vLLM</td>
+<td style="text-align: center;">107</td>
+<td style="text-align: center;">24%</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>M5 Ultra</td>
-<td>plain MLX</td>
-<td>46</td>
-<td>28%</td>
+<td style="text-align: center;">M5 Ultra</td>
+<td style="text-align: center;">plain MLX</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">28%</td>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td>GB10</td>
-<td>vLLM</td>
-<td>38</td>
-<td>24%</td>
+<td style="text-align: center;">GB10</td>
+<td style="text-align: center;">vLLM</td>
+<td style="text-align: center;">38</td>
+<td style="text-align: center;">24%</td>
 </tr>
 </tbody>
 </table>
