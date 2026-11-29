@@ -1,0 +1,53 @@
+69 single-token names
+passes=1 hops= 1 acc=0.30 chance=0.17
+passes=1 hops= 2 acc=0.33 chance=0.11
+passes=1 hops= 3 acc=0.23 chance=0.08
+passes=1 hops= 4 acc=0.07 chance=0.07
+passes=1 hops= 6 acc=0.07 chance=0.05
+passes=1 hops= 8 acc=0.07 chance=0.04
+passes=1 hops=12 acc=0.03 chance=0.03
+{"passes": 1, "load_s": 1.3, "chain_s": 12.9, "gen_tps": 116.9, "peak_gb": 20.3}
+<|message_model|><|content_thinking|>The user asks in Cantonese: explain why the sky is blue in three sentences. Need answer in Cantonese, within three sentences. Need be accurate: sunlight contains colors, shorter wavelengths blue scatter more by air molecules (Rayleigh scattering), so sky appears blue. Keep exactly three sentences maybe. Ensure Cantonese. No need extra. Need final only.<|end_message|><|message_model|><|content_text|>天係藍色，主要係因為陽光入射到大氣層時，藍色光波長較短，會被空氣分子散射得更多。散射到四面八方嘅藍光就喺我哋眼中變成天空嘅顏色。所以天空通常睇落係藍色。<|end_message|>
+passes=2 hops= 1 acc=0.33 chance=0.17
+passes=2 hops= 2 acc=0.38 chance=0.11
+passes=2 hops= 3 acc=0.20 chance=0.08
+passes=2 hops= 4 acc=0.23 chance=0.07
+passes=2 hops= 6 acc=0.15 chance=0.05
+passes=2 hops= 8 acc=0.12 chance=0.04
+passes=2 hops=12 acc=0.03 chance=0.03
+{"passes": 2, "load_s": 1.1, "chain_s": 19.7, "gen_tps": 67.1, "peak_gb": 20.3}
+<|message_model|><|content_thinking|>The user asks in Cantonese: explain why the sky is blue in three sentences. Need answer in Cantonese, within three sentences. Need be accurate: sunlight contains colors, atmosphere scatters shorter wavelengths (blue) more than red; from Earth we see scattered blue light. Keep exactly three sentences maybe. Ensure Cantonese. No need extra. Need final only.<|end_message|><|message_model|><|content_text|>天係藍色，主要係因為陽光入射大氣層時，藍色光波長較短，會被空氣分子散射得更多。  
+所以我哋望向天空，主要見到四面八方散射出嚟嘅藍光。  
+紅光波長較長，散射較少，所以天空唔係紅色。<|end_message|>
+passes=3 hops= 1 acc=0.25 chance=0.17
+passes=3 hops= 2 acc=0.47 chance=0.11
+passes=3 hops= 3 acc=0.35 chance=0.08
+passes=3 hops= 4 acc=0.33 chance=0.07
+passes=3 hops= 6 acc=0.23 chance=0.05
+passes=3 hops= 8 acc=0.20 chance=0.04
+passes=3 hops=12 acc=0.10 chance=0.03
+{"passes": 3, "load_s": 1.1, "chain_s": 26.4, "gen_tps": 46.4, "peak_gb": 20.3}
+<|message_model|><|content_thinking|>The user asks in Cantonese: explain in three sentences why the sky is blue. Need answer in Cantonese, within three sentences. Need be accurate: sunlight contains colors, air molecules scatter shorter wavelength blue more than red (Rayleigh scattering), so sky appears blue. Keep exactly three sentences maybe. Ensure Cantonese. No need extra. Need final only.<|end_message|><|message_model|><|content_text|>天空係藍色，主要係因為陽光入射大氣層時，藍色光波長較短，會被空氣分子散射得更多。  
+紅色光波長較長，散射較少，所以大部分藍光會散射到四面八方，進入我哋眼睛。  
+所以我哋睇到天空就呈現藍色。<|end_message|>
+passes=4 hops= 1 acc=0.28 chance=0.17
+passes=4 hops= 2 acc=0.42 chance=0.11
+passes=4 hops= 3 acc=0.38 chance=0.08
+passes=4 hops= 4 acc=0.33 chance=0.07
+passes=4 hops= 6 acc=0.23 chance=0.05
+passes=4 hops= 8 acc=0.20 chance=0.04
+passes=4 hops=12 acc=0.07 chance=0.03
+{"passes": 4, "load_s": 1.1, "chain_s": 33.4, "gen_tps": 35.5, "peak_gb": 20.3}
+<|message_model|><|content_thinking|>The user asks in Cantonese: explain in three sentences why the sky is blue. Need answer in Cantonese, within three sentences. Need be accurate: sunlight contains colors, air molecules scatter shorter wavelength blue more than red (Rayleigh scattering), so sky appears blue. Keep exactly three sentences maybe. Ensure Cantonese. No need extra. Need final only.<|end_message|><|message_model|><|content_text|>因為太陽光入面有好多顏色，空氣分子會將波長較短嘅藍色光散射得更多。  
+藍色光四面八方散開，所以我哋望天就見到藍色。  
+紅色波長較長，散射較少，所以天空唔係紅色。<|end_message|>
+passes=5 hops= 1 acc=0.35 chance=0.17
+passes=5 hops= 2 acc=0.42 chance=0.11
+passes=5 hops= 3 acc=0.35 chance=0.08
+passes=5 hops= 4 acc=0.33 chance=0.07
+passes=5 hops= 6 acc=0.20 chance=0.05
+passes=5 hops= 8 acc=0.20 chance=0.04
+passes=5 hops=12 acc=0.12 chance=0.03
+{"passes": 5, "load_s": 1.1, "chain_s": 40.3, "gen_tps": 28.8, "peak_gb": 20.3}
+<|message_model|><|content_thinking|>The user asks in Cantonese: explain in three sentences why the sky is blue. Need answer in Cantonese, within three sentences. Need be accurate: sunlight contains colors, air molecules scatter shorter wavelength blue more than red (Rayleigh scattering), so sky appears blue. Keep exactly three sentences maybe. Ensure Cantonese. No need extra. Need final only.<|end_message|><|message_model|><|content_text|>因為陽光入面有好多顏色，藍色波長較短。  
+空氣分子會較強烈地散射藍色光，所以天空看起來就係藍色。<|end_message|>

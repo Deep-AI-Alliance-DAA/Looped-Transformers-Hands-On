@@ -1,0 +1,41 @@
+l20 passes=1 hops= 1 acc=0.23 chance=0.17
+l20 passes=1 hops= 2 acc=0.23 chance=0.11
+l20 passes=1 hops= 3 acc=0.15 chance=0.08
+l20 passes=1 hops= 4 acc=0.25 chance=0.07
+l20 passes=1 hops= 6 acc=0.10 chance=0.05
+l20 passes=1 hops= 8 acc=0.10 chance=0.04
+l20 passes=1 hops=12 acc=0.10 chance=0.03
+{"passes": 1, "load_s": 24.0, "gen_tps": 200.1, "weights_gib": 17.64, "gpu_reserved_mib": 24783, "acc_mean": 0.164}
+l20 passes=2 hops= 1 acc=0.25 chance=0.17
+l20 passes=2 hops= 2 acc=0.23 chance=0.11
+l20 passes=2 hops= 3 acc=0.20 chance=0.08
+l20 passes=2 hops= 4 acc=0.17 chance=0.07
+l20 passes=2 hops= 6 acc=0.07 chance=0.05
+l20 passes=2 hops= 8 acc=0.12 chance=0.04
+l20 passes=2 hops=12 acc=0.05 chance=0.03
+{"passes": 2, "load_s": 24.0, "gen_tps": 139.9, "weights_gib": 17.64, "gpu_reserved_mib": 24669, "acc_mean": 0.157}
+l20 passes=3 hops= 1 acc=0.23 chance=0.17
+l20 passes=3 hops= 2 acc=0.25 chance=0.11
+l20 passes=3 hops= 3 acc=0.35 chance=0.08
+l20 passes=3 hops= 4 acc=0.33 chance=0.07
+l20 passes=3 hops= 6 acc=0.10 chance=0.05
+l20 passes=3 hops= 8 acc=0.20 chance=0.04
+l20 passes=3 hops=12 acc=0.20 chance=0.03
+{"passes": 3, "load_s": 27.0, "gen_tps": 107.2, "weights_gib": 17.64, "gpu_reserved_mib": 24675, "acc_mean": 0.236}
+# passes=4 did not start at this context length (KV cache too small); rerun below with a shorter --max-len
+l20 passes=4 hops= 1 acc=0.25 chance=0.17
+l20 passes=4 hops= 2 acc=0.23 chance=0.11
+l20 passes=4 hops= 3 acc=0.30 chance=0.08
+l20 passes=4 hops= 4 acc=0.25 chance=0.07
+l20 passes=4 hops= 6 acc=0.10 chance=0.05
+l20 passes=4 hops= 8 acc=0.15 chance=0.04
+l20 passes=4 hops=12 acc=0.15 chance=0.03
+{"passes": 4, "load_s": 27.0, "gen_tps": 86.8, "weights_gib": 17.64, "gpu_reserved_mib": 24543, "acc_mean": 0.204}
+l20 passes=5 hops= 1 acc=0.30 chance=0.17
+l20 passes=5 hops= 2 acc=0.20 chance=0.11
+l20 passes=5 hops= 3 acc=0.25 chance=0.08
+l20 passes=5 hops= 4 acc=0.30 chance=0.07
+l20 passes=5 hops= 6 acc=0.10 chance=0.05
+l20 passes=5 hops= 8 acc=0.15 chance=0.04
+l20 passes=5 hops=12 acc=0.07 chance=0.03
+{"passes": 5, "load_s": 27.0, "gen_tps": 73.1, "weights_gib": 17.64, "gpu_reserved_mib": 24537, "acc_mean": 0.196}

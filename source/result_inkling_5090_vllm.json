@@ -1,0 +1,965 @@
+{
+ "repo": "thinkingmachines/TML-d24-varloop-research",
+ "label": "rtx5090",
+ "engine": "vLLM",
+ "n_per_hop": 40,
+ "hops": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12
+ ],
+ "gpu_memory_utilization": 0.75,
+ "runs": [
+  {
+   "passes": 1,
+   "load_s": 24.0,
+   "speed_runs": [
+    {
+     "completion_tokens": 202,
+     "ttft_s": 0.02,
+     "tps": 349.3
+    },
+    {
+     "completion_tokens": 202,
+     "ttft_s": 0.02,
+     "tps": 349.6
+    },
+    {
+     "completion_tokens": 202,
+     "ttft_s": 0.02,
+     "tps": 349.2
+    }
+   ],
+   "gen_tps": 349.3,
+   "weights_gib": 17.64,
+   "gpu_reserved_mib": 21311,
+   "acc": {
+    "1": 0.2,
+    "2": 0.25,
+    "3": 0.2,
+    "4": 0.25,
+    "6": 0.1,
+    "8": 0.075,
+    "12": 0.1
+   },
+   "acc_mean": 0.168,
+   "chain_s": 6.2,
+   "long_answer": "The user asks in Cantonese: explain in three sentences why the sky is blue, in Cantonese. Need answer concise, three sentences. Need ensure factual: sunlight contains colors, atmosphere scatters shorter wavelengths (blue/violet) more, so sky appears blue. Mention violet scattered more but our eyes/atmosphere make blue dominant. Keep exactly three sentences maybe. Cantonese. Need no extra. Ensure not too long. Use 廣東話. Three sentences only.天係藍色，主要係因為陽光入射大氣層時，短波長嘅藍色同紫色光會被空氣分子散射得更多。散射得多嘅藍光就會四面八方散開，所以我哋望天就見到藍色。紫光散射得更多，但人眼對藍色比較敏感，所以天看起嚟係藍色。",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Rachel"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Gary"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "James"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "Jeffrey"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Alan"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Harry"
+    },
+    {
+     "hops": 1,
+     "want": "Paul",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Russell"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Eric"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Anthony",
+     "got": "Thomas"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "Bruce"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Roger"
+    },
+    {
+     "hops": 1,
+     "want": "Diana",
+     "got": "John"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Susan"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Victor"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Carl"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Ronald"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    }
+   ],
+   "max_model_len": 1024
+  },
+  {
+   "passes": 2,
+   "load_s": 30.0,
+   "speed_runs": [
+    {
+     "completion_tokens": 225,
+     "ttft_s": 0.02,
+     "tps": 239.6
+    },
+    {
+     "completion_tokens": 225,
+     "ttft_s": 0.03,
+     "tps": 239.8
+    },
+    {
+     "completion_tokens": 225,
+     "ttft_s": 0.03,
+     "tps": 239.7
+    }
+   ],
+   "gen_tps": 239.7,
+   "weights_gib": 17.64,
+   "gpu_reserved_mib": 21255,
+   "acc": {
+    "1": 0.325,
+    "2": 0.25,
+    "3": 0.225,
+    "4": 0.2,
+    "6": 0.075,
+    "8": 0.1,
+    "12": 0.025
+   },
+   "acc_mean": 0.171,
+   "chain_s": 8.7,
+   "long_answer": "The user asks in Cantonese: explain in three sentences why the sky is blue. Need answer in Cantonese, within three sentences. Need ensure accuracy: sunlight contains colors; air molecules scatter shorter wavelength blue more than red; thus sky appears blue. Keep three sentences max. Need maybe use Cantonese. Avoid too much. Ensure exactly three sentences. Could say: 太陽光入射地球大氣層時，藍色波長較短，容易被空氣分子散射。紅色波長較長，散射較少，所以天空主要反射/散射藍光。因此我哋睇到天係藍色。 That's three sentences. Need maybe '反射' wrong; say '散射'. Final only.太陽光入射地球大氣層時，藍色波長較短，容易被空氣分子散射。紅色波長較長，散射較少，所以天空主要呈現藍光。因此我哋睇到天係藍色。",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Gary"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "James"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Alan"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Harry"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Anthony",
+     "got": "Charles"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Elizabeth"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "Bruce"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Nancy"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Susan"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Andrew"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Karen"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Carl"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Sandra"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Jason"
+    },
+    {
+     "hops": 2,
+     "want": "Philip",
+     "got": "Patricia"
+    },
+    {
+     "hops": 2,
+     "want": "Louis",
+     "got": "George"
+    },
+    {
+     "hops": 2,
+     "want": "Anna",
+     "got": "Charles"
+    }
+   ],
+   "max_model_len": 1024
+  },
+  {
+   "passes": 3,
+   "load_s": 24.0,
+   "speed_runs": [
+    {
+     "completion_tokens": 184,
+     "ttft_s": 0.03,
+     "tps": 174.7
+    },
+    {
+     "completion_tokens": 184,
+     "ttft_s": 0.03,
+     "tps": 183.0
+    },
+    {
+     "completion_tokens": 184,
+     "ttft_s": 0.03,
+     "tps": 183.0
+    }
+   ],
+   "gen_tps": 183.0,
+   "weights_gib": 17.64,
+   "gpu_reserved_mib": 21261,
+   "acc": {
+    "1": 0.3,
+    "2": 0.3,
+    "3": 0.35,
+    "4": 0.3,
+    "6": 0.1,
+    "8": 0.175,
+    "12": 0.175
+   },
+   "acc_mean": 0.243,
+   "chain_s": 11.3,
+   "long_answer": "The user asks in Cantonese: explain in three sentences why the sky is blue. Need answer in Cantonese, max three sentences. Need ensure accuracy: sunlight contains colors; air molecules scatter shorter wavelength blue more than red (Rayleigh scattering), so sky appears blue. Keep three sentences. Need maybe use Traditional Chinese/Cantonese. Avoid too much. Ensure exactly three sentences.天空係藍色，主要係因為陽光入射到大氣層時，藍色光波長較短，會被空氣分子散射得更多。  \n紅色光波長較長，散射得少，所以我哋睇到嘅天空主要係散射咗嘅藍光。  \n所以，即使太陽係白色，天空都會因為藍光散射而呈現藍色。",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "James"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Peter"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Alan"
+    },
+    {
+     "hops": 1,
+     "want": "Paul",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Sarah"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Eric"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Anthony",
+     "got": "Charles"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Elizabeth"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "John"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Nancy"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Susan"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Andrew"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Karen"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Carl"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Jason"
+    },
+    {
+     "hops": 2,
+     "want": "Philip",
+     "got": "Patricia"
+    },
+    {
+     "hops": 2,
+     "want": "Louis",
+     "got": "Adam"
+    }
+   ],
+   "max_model_len": 1024
+  },
+  {
+   "passes": 4,
+   "load_s": 30.0,
+   "speed_runs": [
+    {
+     "completion_tokens": 231,
+     "ttft_s": 0.04,
+     "tps": 137.7
+    },
+    {
+     "completion_tokens": 231,
+     "ttft_s": 0.04,
+     "tps": 147.1
+    },
+    {
+     "completion_tokens": 231,
+     "ttft_s": 0.04,
+     "tps": 147.2
+    }
+   ],
+   "gen_tps": 147.1,
+   "weights_gib": 17.64,
+   "gpu_reserved_mib": 22371,
+   "acc": {
+    "1": 0.325,
+    "2": 0.175,
+    "3": 0.325,
+    "4": 0.325,
+    "6": 0.075,
+    "8": 0.125,
+    "12": 0.15
+   },
+   "acc_mean": 0.214,
+   "chain_s": 13.8,
+   "long_answer": "The user asks in Cantonese: explain in three sentences why the sky is blue. Need answer in Cantonese, within three sentences. Need ensure accuracy: sunlight contains colors; air molecules scatter shorter wavelength blue more than red (Rayleigh scattering), so sky appears blue. Keep three sentences max. Use Cantonese. Avoid overclaim? Say 因為陽光入射大氣層時，藍光波長較短，容易被空氣分子散射到四面八方。紅光波長較長，散射較少，所以天空主要反射/散射藍光。結果我哋睇到天係藍色。 That's three sentences. Need maybe '散射' not '反射'. Fine.因為陽光入射大氣層時，藍光波長較短，容易被空氣分子散射到四面八方。  \n紅光波長較長，散射較少，所以天空主要呈現藍色。  \n結果我哋睇到天係藍色。",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "James"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Peter"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Alan"
+    },
+    {
+     "hops": 1,
+     "want": "Paul",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Eric"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Anthony",
+     "got": "Charles"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Elizabeth"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "John"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Nancy"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Susan"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Andrew"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Jason"
+    },
+    {
+     "hops": 2,
+     "want": "Sharon",
+     "got": "Kevin"
+    },
+    {
+     "hops": 2,
+     "want": "Philip",
+     "got": "Patricia"
+    },
+    {
+     "hops": 2,
+     "want": "Louis",
+     "got": "Adam"
+    }
+   ],
+   "max_model_len": 512
+  },
+  {
+   "passes": 5,
+   "load_s": 27.0,
+   "speed_runs": [
+    {
+     "completion_tokens": 179,
+     "ttft_s": 0.04,
+     "tps": 121.1
+    },
+    {
+     "completion_tokens": 179,
+     "ttft_s": 0.05,
+     "tps": 123.9
+    },
+    {
+     "completion_tokens": 179,
+     "ttft_s": 0.05,
+     "tps": 123.9
+    }
+   ],
+   "gen_tps": 123.9,
+   "weights_gib": 17.64,
+   "gpu_reserved_mib": 22365,
+   "acc": {
+    "1": 0.35,
+    "2": 0.225,
+    "3": 0.275,
+    "4": 0.325,
+    "6": 0.075,
+    "8": 0.125,
+    "12": 0.15
+   },
+   "acc_mean": 0.218,
+   "chain_s": 16.3,
+   "long_answer": "用户用广东话问：用广东话，三句之内解释为什么天是蓝色。需要用粤语回答，三句以内。需要准确但简洁：阳光含多种颜色，空气分子对短波长蓝光散射得多，所以天空呈蓝色。可以提及瑞利散射。三句内。确保粤语口语。因為陽光係由好多顏色組成，而大氣層入面嘅空氣分子會將短波長嘅藍光散射得更多。  \n所以藍光四面八方散開，進入我哋眼中，天空就睇落係藍色。  \n其他顏色散射得少啲，所以日落時會偏紅橙。",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "James"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Peter"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Philip"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Alan"
+    },
+    {
+     "hops": 1,
+     "want": "Paul",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Eric"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Robert"
+    },
+    {
+     "hops": 1,
+     "want": "Anthony",
+     "got": "Charles"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Elizabeth"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "John"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Nancy"
+    },
+    {
+     "hops": 1,
+     "want": "Diana",
+     "got": "John"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Susan"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Andrew"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Karen"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Jason"
+    },
+    {
+     "hops": 2,
+     "want": "Sharon",
+     "got": "Kevin"
+    },
+    {
+     "hops": 2,
+     "want": "Philip",
+     "got": "Eugene"
+    },
+    {
+     "hops": 2,
+     "want": "Louis",
+     "got": "Adam"
+    },
+    {
+     "hops": 2,
+     "want": "Anna",
+     "got": "Charles"
+    }
+   ],
+   "max_model_len": 512
+  }
+ ],
+ "hardware": "NVIDIA GeForce RTX 5090 32 GB",
+ "note": "passes 4-5 were run separately with a shorter max_model_len because the KV cache grows with the pass count"
+}

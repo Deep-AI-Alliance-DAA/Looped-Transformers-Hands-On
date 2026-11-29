@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.last.png
+medium/_tables_*.html
+# earlier draft that follows the original article closely; not published
+looped-transformers-粵語版.md
+AGENTS.md

@@ -1,0 +1,765 @@
+{
+ "hops": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12
+ ],
+ "runs": [
+  {
+   "label": "passes3",
+   "model": "Inkling-2-Mini-oQ4e-mtp",
+   "n_per_hop": 40,
+   "speed_runs": [
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.17,
+     "tps": 114.7
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.11,
+     "tps": 125.5
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.05,
+     "tps": 124.5
+    }
+   ],
+   "gen_tps": 124.5,
+   "model_memory_gb": 18.4,
+   "acc": {
+    "1": 0.175,
+    "2": 0.275,
+    "3": 0.275,
+    "4": 0.325,
+    "6": 0.175,
+    "8": 0.175,
+    "12": 0.25
+   },
+   "acc_mean": 0.236,
+   "chain_s": 49.3,
+   "long_answer": "",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Rachel"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Kevin"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "Emma"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Harry"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Sarah"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Brian"
+    },
+    {
+     "hops": 1,
+     "want": "Steven",
+     "got": "Albert"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Carol",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "Bruce"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Diana",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Stephen"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Victor"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Jane"
+    }
+   ]
+  },
+  {
+   "label": "loopcd",
+   "model": "Inkling-2-Mini-oQ4e-mtp",
+   "n_per_hop": 40,
+   "speed_runs": [
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.16,
+     "tps": 83.0
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.12,
+     "tps": 104.4
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.06,
+     "tps": 120.1
+    }
+   ],
+   "gen_tps": 104.4,
+   "model_memory_gb": 18.4,
+   "acc": {
+    "1": 0.25,
+    "2": 0.3,
+    "3": 0.25,
+    "4": 0.35,
+    "6": 0.225,
+    "8": 0.175,
+    "12": 0.175
+   },
+   "acc_mean": 0.246,
+   "chain_s": 52.3,
+   "long_answer": "太陽光入嚟之後，會遇到空氣入面嘅微細分子。  \n藍光波長較短，會被散射得更強，所以四面",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Kevin"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "James"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Harry"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Russell"
+    },
+    {
+     "hops": 1,
+     "want": "Steven",
+     "got": "Albert"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Carol",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Ryan"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "John"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Nancy"
+    },
+    {
+     "hops": 1,
+     "want": "Diana",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Stephen"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Edward"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Sandra"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Anthony"
+    }
+   ]
+  },
+  {
+   "label": "loopcd_nospec",
+   "model": "Inkling-2-Mini-oQ4e-mtp",
+   "n_per_hop": 40,
+   "speed_runs": [
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.12,
+     "tps": 94.2
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.05,
+     "tps": 94.3
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.05,
+     "tps": 94.2
+    }
+   ],
+   "gen_tps": 94.2,
+   "model_memory_gb": 17.7,
+   "acc": {
+    "1": 0.25,
+    "2": 0.3,
+    "3": 0.25,
+    "4": 0.35,
+    "6": 0.225,
+    "8": 0.175,
+    "12": 0.175
+   },
+   "acc_mean": 0.246,
+   "chain_s": 40.6,
+   "long_answer": "太陽光入嚟之後，會遇到空氣入面嘅微細分子。  \n藍光波長較短，會被散射得更強，所以四面",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Kevin"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "James"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Harry"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Russell"
+    },
+    {
+     "hops": 1,
+     "want": "Steven",
+     "got": "Albert"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Carol",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Ryan"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "John"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Nancy"
+    },
+    {
+     "hops": 1,
+     "want": "Diana",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Stephen"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Stephen",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Edward"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Sandra"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Anthony"
+    }
+   ]
+  },
+  {
+   "label": "nospec",
+   "model": "Inkling-2-Mini-oQ4e-mtp",
+   "n_per_hop": 40,
+   "speed_runs": [
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.13,
+     "tps": 105.5
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.1,
+     "tps": 106.0
+    },
+    {
+     "completion_tokens": 300,
+     "ttft_s": 0.04,
+     "tps": 105.9
+    }
+   ],
+   "gen_tps": 105.9,
+   "model_memory_gb": 17.7,
+   "acc": {
+    "1": 0.175,
+    "2": 0.275,
+    "3": 0.275,
+    "4": 0.325,
+    "6": 0.175,
+    "8": 0.175,
+    "12": 0.25
+   },
+   "acc_mean": 0.236,
+   "chain_s": 42.0,
+   "long_answer": "",
+   "misses": [
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Rachel"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Kevin"
+    },
+    {
+     "hops": 1,
+     "want": "Charles",
+     "got": "Linda"
+    },
+    {
+     "hops": 1,
+     "want": "Patricia",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Scott",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "Bruce",
+     "got": "Emma"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Jane",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Simon",
+     "got": "Henry"
+    },
+    {
+     "hops": 1,
+     "want": "Carl",
+     "got": "Matthew"
+    },
+    {
+     "hops": 1,
+     "want": "William",
+     "got": "Eugene"
+    },
+    {
+     "hops": 1,
+     "want": "Emma",
+     "got": "Harry"
+    },
+    {
+     "hops": 1,
+     "want": "Brandon",
+     "got": "Sarah"
+    },
+    {
+     "hops": 1,
+     "want": "Joseph",
+     "got": "Brian"
+    },
+    {
+     "hops": 1,
+     "want": "Steven",
+     "got": "Albert"
+    },
+    {
+     "hops": 1,
+     "want": "Sarah",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Anna",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Carol",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Lisa",
+     "got": "Emily"
+    },
+    {
+     "hops": 1,
+     "want": "Alan",
+     "got": "Joseph"
+    },
+    {
+     "hops": 1,
+     "want": "Victor",
+     "got": "Bruce"
+    },
+    {
+     "hops": 1,
+     "want": "Grace",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Diana",
+     "got": "Daniel"
+    },
+    {
+     "hops": 1,
+     "want": "Frank",
+     "got": "Stephen"
+    },
+    {
+     "hops": 1,
+     "want": "Susan",
+     "got": "Walter"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Victor"
+    },
+    {
+     "hops": 1,
+     "want": "Betty",
+     "got": "Martin"
+    },
+    {
+     "hops": 1,
+     "want": "Sharon",
+     "got": "Scott"
+    },
+    {
+     "hops": 1,
+     "want": "Albert",
+     "got": "William"
+    },
+    {
+     "hops": 1,
+     "want": "Sandra",
+     "got": "Jane"
+    }
+   ]
+  }
+ ]
+}

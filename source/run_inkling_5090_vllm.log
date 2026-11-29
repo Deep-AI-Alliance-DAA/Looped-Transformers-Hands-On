@@ -1,0 +1,41 @@
+rtx5090 passes=1 hops= 1 acc=0.20 chance=0.17
+rtx5090 passes=1 hops= 2 acc=0.25 chance=0.11
+rtx5090 passes=1 hops= 3 acc=0.20 chance=0.08
+rtx5090 passes=1 hops= 4 acc=0.25 chance=0.07
+rtx5090 passes=1 hops= 6 acc=0.10 chance=0.05
+rtx5090 passes=1 hops= 8 acc=0.07 chance=0.04
+rtx5090 passes=1 hops=12 acc=0.10 chance=0.03
+{"passes": 1, "load_s": 24.0, "gen_tps": 349.3, "weights_gib": 17.64, "gpu_reserved_mib": 21311, "acc_mean": 0.168}
+rtx5090 passes=2 hops= 1 acc=0.33 chance=0.17
+rtx5090 passes=2 hops= 2 acc=0.25 chance=0.11
+rtx5090 passes=2 hops= 3 acc=0.23 chance=0.08
+rtx5090 passes=2 hops= 4 acc=0.20 chance=0.07
+rtx5090 passes=2 hops= 6 acc=0.07 chance=0.05
+rtx5090 passes=2 hops= 8 acc=0.10 chance=0.04
+rtx5090 passes=2 hops=12 acc=0.03 chance=0.03
+{"passes": 2, "load_s": 30.0, "gen_tps": 239.7, "weights_gib": 17.64, "gpu_reserved_mib": 21255, "acc_mean": 0.171}
+rtx5090 passes=3 hops= 1 acc=0.30 chance=0.17
+rtx5090 passes=3 hops= 2 acc=0.30 chance=0.11
+rtx5090 passes=3 hops= 3 acc=0.35 chance=0.08
+rtx5090 passes=3 hops= 4 acc=0.30 chance=0.07
+rtx5090 passes=3 hops= 6 acc=0.10 chance=0.05
+rtx5090 passes=3 hops= 8 acc=0.17 chance=0.04
+rtx5090 passes=3 hops=12 acc=0.17 chance=0.03
+{"passes": 3, "load_s": 24.0, "gen_tps": 183.0, "weights_gib": 17.64, "gpu_reserved_mib": 21261, "acc_mean": 0.243}
+# passes=4 did not start at this context length (KV cache too small); rerun below with a shorter --max-len
+rtx5090 passes=4 hops= 1 acc=0.33 chance=0.17
+rtx5090 passes=4 hops= 2 acc=0.17 chance=0.11
+rtx5090 passes=4 hops= 3 acc=0.33 chance=0.08
+rtx5090 passes=4 hops= 4 acc=0.33 chance=0.07
+rtx5090 passes=4 hops= 6 acc=0.07 chance=0.05
+rtx5090 passes=4 hops= 8 acc=0.12 chance=0.04
+rtx5090 passes=4 hops=12 acc=0.15 chance=0.03
+{"passes": 4, "load_s": 30.0, "gen_tps": 147.1, "weights_gib": 17.64, "gpu_reserved_mib": 22371, "acc_mean": 0.214}
+rtx5090 passes=5 hops= 1 acc=0.35 chance=0.17
+rtx5090 passes=5 hops= 2 acc=0.23 chance=0.11
+rtx5090 passes=5 hops= 3 acc=0.28 chance=0.08
+rtx5090 passes=5 hops= 4 acc=0.33 chance=0.07
+rtx5090 passes=5 hops= 6 acc=0.07 chance=0.05
+rtx5090 passes=5 hops= 8 acc=0.12 chance=0.04
+rtx5090 passes=5 hops=12 acc=0.15 chance=0.03
+{"passes": 5, "load_s": 27.0, "gen_tps": 123.9, "weights_gib": 17.64, "gpu_reserved_mib": 22365, "acc_mean": 0.218}

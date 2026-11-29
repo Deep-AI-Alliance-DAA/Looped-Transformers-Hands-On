@@ -1,0 +1,29 @@
+== loopcd {"loopcd_enabled":true}
+loopcd hops= 1 acc=0.25 chance=0.17
+loopcd hops= 2 acc=0.30 chance=0.11
+loopcd hops= 3 acc=0.25 chance=0.08
+loopcd hops= 4 acc=0.35 chance=0.07
+loopcd hops= 6 acc=0.23 chance=0.05
+loopcd hops= 8 acc=0.17 chance=0.04
+loopcd hops=12 acc=0.17 chance=0.03
+{"label": "loopcd", "gen_tps": 104.4, "model_memory_gb": 18.4, "acc_mean": 0.246, "speed_runs": [{"completion_tokens": 300, "ttft_s": 0.16, "tps": 83.0}, {"completion_tokens": 300, "ttft_s": 0.12, "tps": 104.4}, {"completion_tokens": 300, "ttft_s": 0.06, "tps": 120.1}]}
+== loopcd_nospec {"loopcd_enabled":true,"mtp_enabled":false,"dflash_enabled":false}
+loopcd_nospec hops= 1 acc=0.25 chance=0.17
+loopcd_nospec hops= 2 acc=0.30 chance=0.11
+loopcd_nospec hops= 3 acc=0.25 chance=0.08
+loopcd_nospec hops= 4 acc=0.35 chance=0.07
+loopcd_nospec hops= 6 acc=0.23 chance=0.05
+loopcd_nospec hops= 8 acc=0.17 chance=0.04
+loopcd_nospec hops=12 acc=0.17 chance=0.03
+{"label": "loopcd_nospec", "gen_tps": 94.2, "model_memory_gb": 17.7, "acc_mean": 0.246, "speed_runs": [{"completion_tokens": 300, "ttft_s": 0.12, "tps": 94.2}, {"completion_tokens": 300, "ttft_s": 0.05, "tps": 94.3}, {"completion_tokens": 300, "ttft_s": 0.05, "tps": 94.2}]}
+== nospec {"loopcd_enabled":false,"mtp_enabled":false,"dflash_enabled":false}
+nospec hops= 1 acc=0.17 chance=0.17
+nospec hops= 2 acc=0.28 chance=0.11
+nospec hops= 3 acc=0.28 chance=0.08
+nospec hops= 4 acc=0.33 chance=0.07
+nospec hops= 6 acc=0.17 chance=0.05
+nospec hops= 8 acc=0.17 chance=0.04
+nospec hops=12 acc=0.25 chance=0.03
+{"label": "nospec", "gen_tps": 105.9, "model_memory_gb": 17.7, "acc_mean": 0.236, "speed_runs": [{"completion_tokens": 300, "ttft_s": 0.13, "tps": 105.5}, {"completion_tokens": 300, "ttft_s": 0.1, "tps": 106.0}, {"completion_tokens": 300, "ttft_s": 0.04, "tps": 105.9}]}
+== restore
+ALLDONE

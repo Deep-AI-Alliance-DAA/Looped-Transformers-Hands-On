@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大家都在做 Agent，我去玩 Looped Transformers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lang"><a href="index.html">English</a> · 繁體中文 · <a href="zh-cn.html">简体中文</a> · <a href="yue.html">廣東話</a> · <a href="https://github.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On">GitHub</a></div>
+<h1 id="大家都在做-agent我去玩-looped-transformers">大家都在做
+Agent，我去玩 Looped Transformers</h1>
+<p>大家都在做 Agent。這次我沒有跟，改去玩另一樣東西：<strong>looped
+transformer</strong>。我在自己的 RTX 5090 用 PyTorch 訓練了一個小的，在
+M5 Ultra 用 MLX 又訓練了一個，每次不用半分鐘。之後再在三部機器上把真實的
+looped model Inkling 由 1 輪跑到 5 輪：RTX 5090 和 L20 經 vLLM，Mac 經
+oMLX 0.8.4 和純 MLX。這篇文章由零講起，附上 code 和執行方法。</p>
+<h2 id="一句話講完">一句話講完</h2>
+<blockquote>
+<p>一般 model 想推理得深一點，就要加層數。Looped transformer
+不加層，而是把中間那幾層<strong>多跑幾輪</strong>。</p>
+</blockquote>
+<p>就是這麼簡單。同一組權重，用多幾次。</p>
+<p><video src="mp4/zh/01-standard-vs-looped.mp4" autoplay loop muted playsinline controls width="100%" title="一般 transformer 與 looped transformer 的對比"></video></p>
+<h2 id="用考試來想">用考試來想</h2>
+<p>想像你正在解一條數學題。</p>
+<ul>
+<li><strong>Agent
+的做法</strong>：想一步，寫下來，回頭看自己寫了甚麼，再想下一步。草稿紙愈寫愈長。寫字很慢，紙也有限。</li>
+<li><strong>Looped transformer
+的做法</strong>：下筆之前，先在腦中把題目多想兩三輪。紙上一個字都沒有多。</li>
+</ul>
+<p>兩者不是二選一。Agent 的每一步仍然是 model 在思考；model
+本身想得深一點，外面那個迴圈就可以少跑幾輪。</p>
+<p><img src="img/zh/01-where-the-loop-lives.png"
+alt="迴圈在哪裡跑：Agent 在外面，looped transformer 在裡面" /></p>
+<h2 id="為甚麼重要">為甚麼重要</h2>
+<p>一個 model 有兩樣東西，以前是綁在一起的：</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>是甚麼</th>
+<th>靠甚麼得來</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>記憶</strong></td>
+<td>知道多少東西</td>
+<td>參數的數量（佔 RAM）</td>
+</tr>
+<tr class="even">
+<td><strong>推理步數</strong></td>
+<td>一條題目可以連續推多少步</td>
+<td>執行了多少層（花時間）</td>
+</tr>
+</tbody>
+</table>
+<p>一般 transformer 加一層，兩樣一起增加。只想多推幾步，也得多付
+RAM。</p>
+<p>Looped transformer 把兩者拆開：權重佔的 RAM
+不變，用時間換步數。所以它最適合 RAM
+緊張的地方，例如筆記型電腦、單張顯示卡、手機。</p>
+<p><img src="img/zh/02-layers-vs-passes.png"
+alt="加層還是多繞幾輪：RAM、推理步數和時間的示意比較" /></p>
+<p>代價也要講清楚。跑 3 輪就慢 3 倍。而且它<strong>不會令 model
+知道更多</strong>，因為參數沒有增加。David Louapre
+的原文做過實驗，要三個小 model 死記 100 萬條隨機事實：loop 4 輪的和沒有
+loop 的記住的數量幾乎一樣（約 29 萬條），參數多 2.4 倍的那個才記到 66
+萬條。</p>
+<p>上星期有兩個真實 model 就是用這一招：Thinking Machines 的
+<strong>Inkling 2 Mini</strong>（24 層，中間 12 層跑 3 輪）和 Z.ai 的
+<strong>GLM-5.4</strong>（28 層跑 2 輪）。</p>
+<h2 id="model-裡面只有三個部分">Model 裡面只有三個部分</h2>
+<ol type="1">
+<li><strong>Prelude</strong>（開頭）：執行一次，把輸入轉成 model
+自己能處理的東西。</li>
+<li><strong>Core</strong>（中間）：重複執行的就是這一部分。</li>
+<li><strong>Coda</strong>（結尾）：執行一次，把結果轉回答案。</li>
+</ol>
+<p><img src="img/zh/03-prelude-core-coda.png"
+alt="Prelude、Core、Coda 三個部分" /></p>
+<p>整個重點其實只是一個 <code>for</code> 迴圈：</p>
+<pre class="python"><code>x0 = prelude(x)
+x = x0
+for _ in range(passes):      # 跑多少輪，執行時才決定
+    x = core(x + x0)         # 同一組權重；每輪加回 prelude 的輸出
+answer = coda(x)</code></pre>
+<p>每輪加回 <code>x0</code> 是為了穩定：讓 model
+每一輪都記得題目本身是甚麼。Inkling 也是每輪由 prelude
+的輸出重新開始。</p>
+<h2 id="我自己的實驗追箭頭">我自己的實驗：追箭頭</h2>
+<p>題目很簡單：32 個 node，每個指向下一個，連成幾條 chain。每個 node
+都要回答「我這條 chain 的終點是哪一個」。</p>
+<p><video src="mp4/zh/02-pointer-jumping.mp4" autoplay loop muted playsinline controls width="100%" title="為甚麼每層可達距離可以加倍"></video></p>
+<p>（示意圖，不是數據。）最直接的做法是一層走一個箭頭。但 attention
+有一招叫 <strong>pointer jumping</strong>：每個 node
+同時問「我指向的那個，它又指向誰？」一層之後，每個 node
+都知道兩步之後是誰；再一層就是四步、八步。每層加倍。</p>
+<p>這條題目是原文尋寶遊戲的簡化版，code 是我自己寫的。Model 很小：</p>
+<ul>
+<li>344,960 個參數，prelude、core、coda 各一層</li>
+<li>訓練時 chain <strong>最長 8 步</strong>，每個 training step 隨機跑 1
+至 4 輪</li>
+<li>測試時去到 <strong>16 步</strong>，也就是它從未見過的長度</li>
+</ul>
+<p>三部機器的結果（準確度達 90% 的最長 chain）：</p>
+<table>
+<thead>
+<tr class="header">
+<th>中間跑多少輪</th>
+<th>RTX 5090（PyTorch）</th>
+<th>L20（PyTorch）</th>
+<th>M5 Ultra（MLX）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 輪</td>
+<td>8 步</td>
+<td>8 步</td>
+<td>8 步</td>
+</tr>
+<tr class="even">
+<td>2 輪</td>
+<td>15 步</td>
+<td>15 步</td>
+<td>9 步</td>
+</tr>
+<tr class="odd">
+<td>3 輪</td>
+<td>16 步</td>
+<td>16 步</td>
+<td>16 步</td>
+</tr>
+<tr class="even">
+<td>4 輪</td>
+<td>16 步</td>
+<td>16 步</td>
+<td>16 步</td>
+</tr>
+<tr class="odd">
+<td>訓練時間（4000 steps）</td>
+<td>16 秒</td>
+<td>18 秒</td>
+<td>30 秒</td>
+</tr>
+</tbody>
+</table>
+<p><video src="mp4/zh/09-my-own-run-rtx5090.mp4" autoplay loop muted playsinline controls width="100%" title="RTX 5090 的結果"></video></p>
+<p><video src="mp4/zh/10-my-own-run-m5ultra-mlx.mp4" autoplay loop muted playsinline controls width="100%" title="M5 Ultra 使用 MLX 的結果"></video></p>
+<p>可以看到三件事：</p>
+<ul>
+<li><strong>跑 1 輪，剛好到 8 步就停。</strong> 1 輪即總共 3 層，2 × 2 ×
+2 = 8。9 步以上是 0%。</li>
+<li><strong>多跑幾輪，沒有訓練過的 16 步也答得到。</strong>
+權重一個都沒有改，只是跑久了。</li>
+<li><strong>兩部機器訓練出來的 model 不完全一樣。</strong> 5090 那個 2
+輪已經到 15 步，Mac 那個要 3 輪才穩定。兩個 framework
+起始的隨機權重不同，訓練出來的解法就有少許出入。每部機器我只跑了一次，所以這個差別不能用來判斷
+MLX 和 PyTorch 哪個較好。</li>
+</ul>
+<p>時間方面，這個 model 小到數字沒有比較意義。不要把 30 秒和 16 秒當成
+Mac 對 5090 的 benchmark。</p>
+<h2 id="在-nvidia-上怎樣玩">在 Nvidia 上怎樣玩</h2>
+<p><strong>我的小 model</strong>（有 GPU 會自動用 CUDA，沒有就用
+CPU）：</p>
+<pre class="bash"><code>pip install torch numpy
+python looped_torch.py</code></pre>
+<p>想看它的極限，可以改用
+<code>--train-hops 16 --test-hops 32 --train-passes 6</code>。</p>
+<p><strong>真實 model：Inkling。</strong> 我用可以自選輪數的 research
+版（<code>TML-d24-varloop-research</code>，約 20
+GB），在自己的兩張卡上經 <a
+href="https://github.com/vllm-project/vllm">vLLM</a> 實際跑了：RTX
+5090（32 GB）和 L20（48 GB）。</p>
+<p>先說一個陷阱。我測試當日（2026-11-29）vLLM 的正式版還載入不了
+Inkling，所以我在一個獨立環境安裝了 nightly
+版（<code>0.34.1rc1.dev335</code>）：</p>
+<pre class="bash"><code>python3 -m venv vllm-venv
+vllm-venv/bin/pip install -U vllm --pre --extra-index-url https://wheels.vllm.ai/nightly</code></pre>
+<p>輪數在啟動 server 時設定，只是 override
+裡的一個數字，硬碟上的權重完全不變：</p>
+<pre class="bash"><code>vllm-venv/bin/vllm serve thinkingmachines/TML-d24-varloop-research 
+  --hf-overrides &#39;{&quot;text_config&quot;: {&quot;loop_num_passes&quot;: 3}}&#39; 
+  --limit-mm-per-prompt &#39;{&quot;image&quot;: 0}&#39; 
+  --max-model-len 1024 --gpu-memory-utilization 0.75
+
+python3 inkling_vllm.py --vllm vllm-venv/bin/vllm --gpu 1 --mem 0.75 --label rtx5090 --max-len 1024   # 我的測試 script</code></pre>
+<p><code>file inkling_vllm.py</code> 會為每個輪數開一個 server，問和 Mac
+那邊相同的題目，然後關掉那個 server。</p>
+<p>結果（同一份 checkpoint，只改輪數）：</p>
+<table>
+<thead>
+<tr class="header">
+<th>中間 12 層跑多少輪</th>
+<th>RTX 5090 每秒 token</th>
+<th>L20 每秒 token</th>
+<th>RTX 5090 追箭頭題</th>
+<th>L20 追箭頭題</th>
+<th>每 1,000 token 的 KV cache</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 輪</td>
+<td>349</td>
+<td>200</td>
+<td>17%</td>
+<td>16%</td>
+<td>0.46 GiB</td>
+</tr>
+<tr class="even">
+<td>2 輪</td>
+<td>240</td>
+<td>140</td>
+<td>17%</td>
+<td>16%</td>
+<td>0.69 GiB</td>
+</tr>
+<tr class="odd">
+<td>3 輪（Inkling 2 Mini 的設定）</td>
+<td>183</td>
+<td>107</td>
+<td>24%</td>
+<td>24%</td>
+<td>0.92 GiB</td>
+</tr>
+<tr class="even">
+<td>4 輪</td>
+<td>147</td>
+<td>87</td>
+<td>21%</td>
+<td>20%</td>
+<td>1.16 GiB</td>
+</tr>
+<tr class="odd">
+<td>5 輪</td>
+<td>124</td>
+<td>73</td>
+<td>22%</td>
+<td>20%</td>
+<td>1.39 GiB</td>
+</tr>
+</tbody>
+</table>
+<p><video src="mp4/zh/13-inkling-passes-nvidia-vllm.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 在 RTX 5090 和 L20 上經 vLLM：不同輪數的速度和準確度"></video></p>
+<ul>
+<li><strong>每多一輪就慢一截，幅度和預計的差不多。</strong> 這個 model
+有 24 層，中間 12 層重複執行，所以 1 輪是跑 24 層，3 輪是跑 48
+層。層數加倍，5090 由每秒 349 個 token 變成 183 個，幾乎剛好一半。L20
+也一樣（200 變 107）。</li>
+<li><strong>權重沒有增加。</strong> 兩張卡在每個輪數下，vLLM
+回報的權重都是 17.64 GiB。</li>
+<li><strong>KV cache 卻會增加，這是「RAM 不變」沒有說的部分。</strong>
+每一輪都要保留自己的 attention cache，所以每 1,000 個 token 的 context
+所需記憶體是直線上升的，由 1 輪的 0.46 GiB 到 5 輪的 1.39 GiB。Prompt
+短的時候不會察覺，context 長就會：跑 4 輪時，vLLM
+在我給它的記憶體之內開不了 4,096 token 的 context，直接拒絕啟動。</li>
+<li><strong>追箭頭題的走勢和 Mac 上一樣。</strong> 1 輪和 2 輪持平，3
+輪上一級，之後沒有再進步。題目相同，同樣「不准寫草稿」（只看 "Answer:"
+之後第一個 token），每個輪數 280 條題目，只跑一次，隨機猜約
+8%。它支持「那幾輪確實有在做事」，更細的結論就說不了。</li>
+<li><strong>兩張卡都是共用的。</strong> 5090 本身已經有另一個服務佔用 7
+GB，L20 被佔用 20 GB，我沒有停掉它們。所以 context 設得很短：5090 是
+1,024 token（4、5 輪是 512），L20 是 4,096（4、5 輪是 2,048）。官方要求
+32 GB VRAM；context 短的話，5090 剩下的 23 GB 已經跑得動。</li>
+<li><strong>不要把這些速度和下面 Mac 的數字當成硬件 benchmark
+來比較。</strong> 引擎不同（這裡是 vLLM，Mac 那邊是未合併的 mlx-lm
+branch 或 oMLX），oMLX 用的還是 4-bit checkpoint。</li>
+</ul>
+<p>我也試過 model card 上的 <code>transformers</code>
+寫法（<code>AutoModelForMultimodalLM.from_pretrained(model_id, text_config={"loop_num_passes": 2})</code>）。在我的機器上權重載入得非常慢，我把它停掉了，所以這條路我不能保證。另外還有給
+llama.cpp 用的 GGUF
+版（<code>ggml-org/Inkling-2-Mini-GGUF</code>），我沒有跑過。</p>
+<h2 id="在-macmlx上怎樣玩">在 Mac（MLX）上怎樣玩</h2>
+<p><strong>我的小 model</strong>：</p>
+<pre class="bash"><code>pip install mlx numpy
+python looped_mlx.py</code></pre>
+<p>MLX 版和 PyTorch 版是同一個 model、同一條題目，兩份 code
+幾乎逐行對應。寫法上最大的分別是 MLX 是 lazy 的，要呼叫
+<code>mx.eval(...)</code> 才會真正計算。</p>
+<p><strong>真實 model：Inkling。</strong> Mac 上有兩條路，兩條我都在 M5
+Ultra 上實際跑了：</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>路線一：oMLX</th>
+<th>路線二：純 MLX</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>適合誰</td>
+<td>想馬上使用、想要速度</td>
+<td>想自己改輪數做實驗</td>
+</tr>
+<tr class="even">
+<td>安裝</td>
+<td>裝一個 app，在裡面按下載</td>
+<td>安裝一個未合併的 mlx-lm branch</td>
+</tr>
+<tr class="odd">
+<td>Checkpoint</td>
+<td><code>Inkling-2-Mini-oQ4e-mtp</code>（4-bit，16 GB）</td>
+<td><code>TML-d24-varloop-research</code>（原版，20 GB）</td>
+</tr>
+<tr class="even">
+<td>輪數</td>
+<td>固定 3 輪</td>
+<td>1 至 5 輪任選</td>
+</tr>
+<tr class="odd">
+<td>3 輪的速度</td>
+<td>每秒 124 個 token</td>
+<td>每秒 46 個 token</td>
+</tr>
+</tbody>
+</table>
+<p><img src="img/zh/04-mac-two-routes.png"
+alt="在 Mac 上玩 Inkling 的兩條路" /></p>
+<h3 id="路線一omlx-084最簡單最快">路線一：oMLX
+0.8.4（最簡單、最快）</h3>
+<p><a href="https://github.com/jundot/omlx">oMLX</a> 是一個 Mac
+app，內含 MLX server。它由 0.8.1 開始支援 Inkling 2
+Mini，0.8.4（2026-11-26）再加入專為 loop 層編寫的 Metal kernel 和
+LoopCD。我的 Mac 原本是 0.8.0，早了一個版本，還沒有 Inkling
+支援，所以升級到 0.8.4。</p>
+<p>步驟只有三個：</p>
+<ol type="1">
+<li>到 <a href="https://github.com/jundot/omlx/releases">GitHub
+releases</a> 下載 0.8.4 的 DMG（macOS 26/27 選
+<code>macos26-27</code>），取代舊的 app 後重新開啟。設定和 model
+都存放在 <code>~/.omlx</code>，不會遺失。</li>
+<li>在 oMLX 的下載頁面找
+<code>mlx-community/Inkling-2-Mini-oQ4e-mtp</code>，16.9 GB。</li>
+<li>當作一般的 OpenAI API 使用：</li>
+</ol>
+<pre class="bash"><code>curl http://localhost:8000/v1/chat/completions 
+  -H &quot;Authorization: Bearer $OMLX_API_KEY&quot; -H &quot;Content-Type: application/json&quot; 
+  -d &#39;{&quot;model&quot;: &quot;Inkling-2-Mini-oQ4e-mtp&quot;, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Why is the sky blue?&quot;}]}&#39;
+
+python3 inkling_omlx.py --model Inkling-2-Mini-oQ4e-mtp --label passes3   # 我的測試 script</code></pre>
+<p>下載完成後，oMLX 會自動認出它是 <code>inkling2_loop</code>，config
+寫明 24 層當中第 6 至 18 層跑 3 輪。</p>
+<p>結果（全部都是 3 輪，M5 Ultra）：</p>
+<table>
+<thead>
+<tr class="header">
+<th>設定</th>
+<th>每秒輸出多少 token</th>
+<th>記憶體</th>
+<th>追箭頭題答對</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>純 MLX（路線二，20 GB 原版 checkpoint）</td>
+<td>46</td>
+<td>20.3 GB</td>
+<td>28%</td>
+</tr>
+<tr class="even">
+<td>oMLX 0.8.4，關閉 MTP</td>
+<td>106</td>
+<td>17.7 GB</td>
+<td>24%</td>
+</tr>
+<tr class="odd">
+<td>oMLX 0.8.4，預設（開啟 MTP）</td>
+<td>124</td>
+<td>18.4 GB</td>
+<td>24%</td>
+</tr>
+<tr class="even">
+<td>oMLX 0.8.4，預設 + LoopCD</td>
+<td>104</td>
+<td>18.4 GB</td>
+<td>25%</td>
+</tr>
+<tr class="odd">
+<td>oMLX 0.8.4，LoopCD、關閉 MTP</td>
+<td>94</td>
+<td>17.7 GB</td>
+<td>25%</td>
+</tr>
+</tbody>
+</table>
+<p><video src="mp4/zh/12-inkling-omlx-speed-m5ultra.mp4" autoplay loop muted playsinline controls width="100%" title="同樣跑 3 輪，oMLX 0.8.4 快多少"></video></p>
+<ul>
+<li><strong>快了兩倍多。</strong> 同樣跑 3 輪，由每秒 46 個 token 變成
+106 個；再開啟 MTP 達到 124 個。MTP 是讓 model 一次預先猜後面幾個
+token，猜對就省下時間。</li>
+<li><strong>MTP 只改變速度，不改變答案。</strong> 開啟和關閉時，280
+條追箭頭題的答案完全相同。</li>
+<li><strong>LoopCD 在這條題目上看不出分別。</strong> LoopCD 是選 token
+時拿最後一輪與第一輪比較。開啟後 280 條答對 69 條，未開啟是 66 條，相差
+3 條等於沒有分別；速度則慢了約一成（106 變 94）。LoopCD 加 MTP
+那一組的三次計時是 83、104、120，波動很大，104
+這個數字不宜看得太準。</li>
+<li><strong>兩條路的數字不能直接比較。</strong> Checkpoint 不同（4-bit
+16 GB 對原版 20 GB），所以「快兩倍多」當中有多少來自 oMLX 的
+kernel、多少來自量化，我無法分開。答對率的量度方法和題目也略有不同，24%
+對 28% 不代表 oMLX 版本較差。</li>
+<li><strong>在 oMLX 關不掉 thinking。</strong> 我在 chat API 傳入
+<code>reasoning_effort: "none"</code>，它仍然先寫一段
+thinking。所以「不准寫草稿」的測試我改用
+<code>/v1/completions</code>，自行組合 prompt，迫它在 "Answer:"
+之後直接作答。</li>
+<li><strong>在 oMLX 改不到輪數。</strong> 這個 checkpoint 固定 3
+輪（config 寫著 <code>is_varloop: false</code>）。Source code 會讀取
+config 裡的
+<code>loop_num_passes</code>，但介面沒有這個選項，我也沒有試過修改。想逐個輪數測試，請走路線二。</li>
+</ul>
+<h3 id="路線二純-mlx可以自選輪數">路線二：純 MLX（可以自選輪數）</h3>
+<p>這條路用的是可以自選輪數的 research 版
+<code>TML-d24-varloop-research</code>（一個 20 GB 的 checkpoint）。</p>
+<p>有一個陷阱要先說。官方 blog 寫 <code>pip install mlx-lm</code>
+就可以，但我測試當日（2026-11-29）最新版本 0.32.2 還沒有
+Inkling。支援仍是一個未合併的 pull request（<a
+href="https://github.com/ml-explore/mlx-lm/pull/2086">#2086</a>），所以我安裝了那個
+branch。它需要 Python 3.11 或以上：</p>
+<pre class="bash"><code>export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_MLX_LM=0.32.3
+pip install &quot;mlx-lm @ https://github.com/jundot/mlx-lm/archive/e2b5bbd3bd.zip&quot;
+python inkling_passes_mlx.py        # 1 至 5 輪逐個測試</code></pre>
+<p>改輪數只是改 config 裡的一個數字，權重完全不變：</p>
+<pre class="python"><code>cfg = json.load(open(f&quot;{path}/config.json&quot;))[&quot;text_config&quot;]
+cfg[&quot;loop_config&quot;][&quot;num_passes&quot;] = 2            # 1 至 5
+model, tok = load(path, model_config={&quot;text_config&quot;: cfg})</code></pre>
+<p>結果（同一份 checkpoint，只改輪數）：</p>
+<table>
+<thead>
+<tr class="header">
+<th>中間 12 層跑多少輪</th>
+<th>每秒輸出多少 token</th>
+<th>記憶體</th>
+<th>追箭頭題答對</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 輪</td>
+<td>117</td>
+<td>20.3 GB</td>
+<td>16%</td>
+</tr>
+<tr class="even">
+<td>2 輪</td>
+<td>67</td>
+<td>20.3 GB</td>
+<td>20%</td>
+</tr>
+<tr class="odd">
+<td>3 輪（Inkling 2 Mini 的設定）</td>
+<td>46</td>
+<td>20.3 GB</td>
+<td>28%</td>
+</tr>
+<tr class="even">
+<td>4 輪</td>
+<td>36</td>
+<td>20.3 GB</td>
+<td>27%</td>
+</tr>
+<tr class="odd">
+<td>5 輪</td>
+<td>29</td>
+<td>20.3 GB</td>
+<td>28%</td>
+</tr>
+</tbody>
+</table>
+<p><video src="mp4/zh/11-inkling-passes-m5ultra-mlx.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 在 M5 Ultra 上：不同輪數的速度、記憶體和準確度"></video></p>
+<ul>
+<li><strong>記憶體完全沒有增加（我的 prompt
+都很短），速度隨輪數下降。</strong> 這就是上面說的「RAM
+不變，用時間換步數」，在真實 model 上看得很清楚。</li>
+<li><strong>追箭頭題：1 輪到 3 輪有進步，之後持平。</strong>
+題目和我的小 model 那條一樣，只是寫成英文句子（"Amy points to
+Ben."）。我不讓它寫草稿，直接看它在 "Answer:" 之後第一個 token
+選哪個名字，所以只有內部迴圈幫得上忙。隨機猜大約是 8%。</li>
+<li><strong>不要太倚重這些準確度數字。</strong> 每格只有 40
+條題目，只跑了一次，連 1
+步的題目也只答對三成左右。這個結果支持「多兩輪有幫助」這個方向，但說明不了多少輪最好。這個
+model 平時會先寫一段 thinking 才回答，我是刻意拿走了它的草稿紙。</li>
+</ul>
+<p>MLX 是 Apple Silicon 專用的。我試過在 Linux 上跑：CPU
+版慢到跑不完，CUDA 版在我的 GPU 機器上編譯不了。Nvidia 用 PyTorch 和
+vLLM，Mac 用 MLX。</p>
+<h2 id="它和人腦有甚麼相似">它和人腦有甚麼相似</h2>
+<p><video src="mp4/zh/08-brain-vs-loop.mp4" autoplay loop muted playsinline controls width="100%" title="人腦視覺皮層與 looped transformer 的對比"></video></p>
+<p>這一段是類比，不是說兩者相同。</p>
+<ul>
+<li><strong>大腦本來就會迴圈。</strong> 一般 transformer
+是單程路，訊號由第一層走到最後一層就結束。視覺皮層不是這樣，高層區域有大量連接通回低層，同一批神經元會處理同一個刺激多於一次。</li>
+<li><strong>容易的一次完成，困難的多跑幾輪。</strong>
+認出朋友的臉不用想，計算 17 × 23 就要想一會。原文有一個實驗，model
+自己學會了短 chain 早點停、長 chain 做久一點。</li>
+<li><strong>深度是用時間換來的，不是用體積。</strong>
+頭骨就這麼大。題目難了，你不會多長幾層腦，而是想久一點。</li>
+<li><strong>想久一點，也記不起從未學過的東西。</strong> 這和上面「loop
+不會增加記憶」是同一回事。</li>
+</ul>
+<p>不相似的地方：大腦是連續運作的，不是整整齊齊跑 3
+輪；每兩個區域之間都有來回連接，不是整塊跑完再從頭開始；學習方法也不同。準確的說法是
+looped transformer
+<strong>借用了大腦的一個設計原則</strong>，並沒有模擬大腦。</p>
+<h2 id="總結">總結</h2>
+<p>Agent 在 model 外面迴圈，每一輪都要寫字。Looped transformer
+在裡面迴圈，不用寫字。迴圈換來的是推理步數，換不到知識；省的是
+RAM，付出的是時間。我那個 34 萬參數的小 model，訓練時只見過最長 8
+步的題目，多跑兩輪就答到 16 步，在 5090 和 M5 Ultra 上都重現了。真實
+model Inkling 在 RTX 5090、L20 和 Mac
+上都是每多跑一輪就慢一截，權重大小不變；會增加的只有 KV cache，context
+長的時候就要留意。在 Mac 上，oMLX 0.8.4 跑同樣 3 輪比純 MLX
+快兩倍多。</p>
+<h2 id="檔案與出處">檔案與出處</h2>
+<ul>
+<li>Code：<code>code/looped_torch.py</code>（Nvidia）、<code>code/looped_mlx.py</code>（Mac）、<code>code/inkling_passes_mlx.py</code>（純
+MLX，Inkling 跑 1 至 5 輪）、<code>code/inkling_omlx.py</code>（經 oMLX
+測試 Inkling）、<code>code/inkling_vllm.py</code>（Nvidia 經
+vLLM，Inkling 跑 1 至 5 輪）</li>
+<li>我的執行結果和
+log：<code>source/result_5090.json</code>、<code>source/result_l20.json</code>、<code>source/result_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_mlx.json</code>、<code>source/result_inkling_m5ultra_omlx.json</code>、<code>source/result_inkling_5090_vllm.json</code>、<code>source/result_inkling_l20_vllm.json</code>、<code>source/run_*.log</code></li>
+<li>這個概念、chain 題目和「死記事實」實驗的數字出自 David Louapre, <a
+href="https://huggingface.co/spaces/dlouapre/looped-transformers">Looped
+Transformers: Thinking twice with the same weights</a>（Hugging
+Face，2026-11-25，CC BY 4.0）。GIF 01、02、08 是我重畫的示意圖。</li>
+<li>Inkling 2 Mini 的執行方法和硬件要求：<a
+href="https://hf.co/blog/inkling2mini">Hugging Face blog</a>、<a
+href="https://huggingface.co/thinkingmachines/TML-d24-varloop-research">TML-d24-varloop-research
+model card</a></li>
+<li>GLM-5.4：<a href="https://docs.z.ai/guides/llm/glm-5.4">Z.ai
+overview</a></li>
+<li>oMLX：<a href="https://github.com/jundot/omlx/releases">GitHub
+releases</a>（0.8.1 開始支援 Inkling 2 Mini，0.8.4 加入 loop kernel 和
+LoopCD）、<a
+href="https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp">Inkling-2-Mini-oQ4e-mtp</a></li>
+</ul>
+</body>
+</html>

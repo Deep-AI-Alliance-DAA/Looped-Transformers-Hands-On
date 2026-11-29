@@ -1,0 +1,8 @@
+passes3 hops= 1 acc=0.17 chance=0.17
+passes3 hops= 2 acc=0.28 chance=0.11
+passes3 hops= 3 acc=0.28 chance=0.08
+passes3 hops= 4 acc=0.33 chance=0.07
+passes3 hops= 6 acc=0.17 chance=0.05
+passes3 hops= 8 acc=0.17 chance=0.04
+passes3 hops=12 acc=0.25 chance=0.03
+{"label": "passes3", "gen_tps": 124.5, "model_memory_gb": 18.4, "acc_mean": 0.236, "speed_runs": [{"completion_tokens": 300, "ttft_s": 0.17, "tps": 114.7}, {"completion_tokens": 300, "ttft_s": 0.11, "tps": 125.5}, {"completion_tokens": 300, "ttft_s": 0.05, "tps": 124.5}]}

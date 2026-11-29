@@ -1,0 +1,17 @@
+device=cpu  parameters=344,960
+step   250  loss 2.729  58s
+step   500  loss 1.398  116s
+step   750  loss 0.109  178s
+step  1000  loss 0.003  237s
+step  1250  loss 0.001  293s
+step  1500  loss 0.001  353s
+step  1750  loss 0.001  414s
+step  2000  loss 0.000  475s
+step  2250  loss 0.000  533s
+step  2500  loss 0.001  593s
+step  2750  loss 0.000  660s
+step  3000  loss 0.000  727s
+step  3250  loss 0.000  792s
+step  3500  loss 0.000  854s
+step  3750  loss 0.000  914s
+step  4000  loss 0.000  978s
