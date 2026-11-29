@@ -528,6 +528,94 @@ model 平時係會先寫一段 thinking
 <p>有一樣要知：MLX 係 Apple Silicon 專用。我試過喺 Linux 行，CPU
 版慢到跑唔完，CUDA 版喺部 GPU 機 compile 唔到。Nvidia 就用 PyTorch 同
 vLLM，Mac 就用 MLX，唔好撈亂。</p>
+<h2 id="四部機擺埋一齊">四部機擺埋一齊</h2>
+<p>上面 Nvidia 同 Mac 分開講，呢度將四部機放埋同一個表。全部用同一份
+research checkpoint，淨係改轉數；三部 Nvidia 機用 vLLM，Mac 用純
+MLX。</p>
+<table>
+<thead>
+<tr class="header">
+<th>中間 12 層行幾多轉</th>
+<th>RTX 5090 每秒 token</th>
+<th>L20 每秒 token</th>
+<th>GB10 每秒 token</th>
+<th>M5 Ultra（MLX）每秒 token</th>
+<th>RTX 5090 答啱</th>
+<th>L20 答啱</th>
+<th>GB10 答啱</th>
+<th>M5 Ultra 答啱</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 轉</td>
+<td>349</td>
+<td>200</td>
+<td>68</td>
+<td>117</td>
+<td>17%</td>
+<td>16%</td>
+<td>20%</td>
+<td>16%</td>
+</tr>
+<tr class="even">
+<td>2 轉</td>
+<td>240</td>
+<td>140</td>
+<td>49</td>
+<td>67</td>
+<td>17%</td>
+<td>16%</td>
+<td>19%</td>
+<td>20%</td>
+</tr>
+<tr class="odd">
+<td>3 轉（Inkling 2 Mini 嘅設定）</td>
+<td>183</td>
+<td>107</td>
+<td>38</td>
+<td>46</td>
+<td>24%</td>
+<td>24%</td>
+<td>24%</td>
+<td>28%</td>
+</tr>
+<tr class="even">
+<td>4 轉</td>
+<td>147</td>
+<td>87</td>
+<td>31</td>
+<td>36</td>
+<td>21%</td>
+<td>20%</td>
+<td>22%</td>
+<td>27%</td>
+</tr>
+<tr class="odd">
+<td>5 轉</td>
+<td>124</td>
+<td>73</td>
+<td>27</td>
+<td>29</td>
+<td>22%</td>
+<td>20%</td>
+<td>23%</td>
+<td>28%</td>
+</tr>
+</tbody>
+</table>
+<p><video src="mp4/zh/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 喺四部機行 1 至 5 轉"></video></p>
+<ul>
+<li><strong>「答啱」即係跟箭嘴題嘅答啱率。</strong> 題目畀一串「Amy 指住
+Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會去到邊個。Model
+唔准寫草稿，淨係睇佢第一個答案，所以佢只可以靠入面兜圈去計。280
+條題目答啱幾多個百分比，就係呢個數；亂估大約 8%。</li>
+<li><strong>四部機走勢一樣。</strong> 轉數越多越慢；答啱率喺 3
+轉上一級，之後冇再升。</li>
+<li><strong>唔好當硬件 benchmark。</strong> Mac 用嘅引擎唔同（MLX 對
+vLLM），每格只跑咗一次。Mac 如果用 oMLX 0.8.4，3 轉係每秒 124 個
+token，不過嗰個係 4-bit checkpoint，改唔到轉數，所以冇放入表。</li>
+</ul>
 <h2 id="點樣扮人腦">點樣扮人腦</h2>
 <p><video src="mp4/zh/08-brain-vs-loop.mp4" autoplay loop muted playsinline controls width="100%" title="人腦同 looped transformer"></video></p>
 <p>呢段係類比，唔係話兩樣嘢一樣。</p>

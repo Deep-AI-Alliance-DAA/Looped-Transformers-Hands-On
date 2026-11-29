@@ -526,6 +526,94 @@ model 平时会先写一段 thinking 才回答，我是刻意拿走了它的草�
 <p>MLX 是 Apple Silicon 专用的。我试过在 Linux 上跑：CPU
 版慢到跑不完，CUDA 版在我的 GPU 机器上编译不了。Nvidia 用 PyTorch 和
 vLLM，Mac 用 MLX。</p>
+<h2 id="四台机器放在一起">四台机器放在一起</h2>
+<p>上面 Nvidia 和 Mac
+是分开讲的，这里把四台机器放进同一个表。全部用同一份 research
+checkpoint，只改轮数；三台 Nvidia 机器用 vLLM，Mac 用纯 MLX。</p>
+<table>
+<thead>
+<tr class="header">
+<th>中间 12 层跑多少轮</th>
+<th>RTX 5090 每秒 token</th>
+<th>L20 每秒 token</th>
+<th>GB10 每秒 token</th>
+<th>M5 Ultra（MLX）每秒 token</th>
+<th>RTX 5090 答对</th>
+<th>L20 答对</th>
+<th>GB10 答对</th>
+<th>M5 Ultra 答对</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 轮</td>
+<td>349</td>
+<td>200</td>
+<td>68</td>
+<td>117</td>
+<td>17%</td>
+<td>16%</td>
+<td>20%</td>
+<td>16%</td>
+</tr>
+<tr class="even">
+<td>2 轮</td>
+<td>240</td>
+<td>140</td>
+<td>49</td>
+<td>67</td>
+<td>17%</td>
+<td>16%</td>
+<td>19%</td>
+<td>20%</td>
+</tr>
+<tr class="odd">
+<td>3 轮（Inkling 2 Mini 的设置）</td>
+<td>183</td>
+<td>107</td>
+<td>38</td>
+<td>46</td>
+<td>24%</td>
+<td>24%</td>
+<td>24%</td>
+<td>28%</td>
+</tr>
+<tr class="even">
+<td>4 轮</td>
+<td>147</td>
+<td>87</td>
+<td>31</td>
+<td>36</td>
+<td>21%</td>
+<td>20%</td>
+<td>22%</td>
+<td>27%</td>
+</tr>
+<tr class="odd">
+<td>5 轮</td>
+<td>124</td>
+<td>73</td>
+<td>27</td>
+<td>29</td>
+<td>22%</td>
+<td>20%</td>
+<td>23%</td>
+<td>28%</td>
+</tr>
+</tbody>
+</table>
+<p><video src="mp4/zh-CN/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling 在四台机器跑 1 至 5 轮"></video></p>
+<ul>
+<li><strong>「答对」是指追箭头题的答对率。</strong> 题目给出一串「Amy
+指向 Ben、Ben 指向 Carl……」，问从某个人开始沿着箭头走几步会到达谁。Model
+不准写草稿，只看它第一个答案，所以它只能靠内部循环去算。280
+条题目答对的百分比就是这个数字；随机猜大约是 8%。</li>
+<li><strong>四台机器走势一样。</strong> 轮数越多越慢；答对率在 3
+轮上一级，之后没有再升。</li>
+<li><strong>不要当成硬件 benchmark。</strong> Mac 用的引擎不同（MLX 对
+vLLM），每格只跑了一次。Mac 如果用 oMLX 0.8.4，3 轮是每秒 124 个
+token，但那是 4-bit checkpoint，不能改轮数，所以没有放进表里。</li>
+</ul>
 <h2 id="它和人脑有什么相似">它和人脑有什么相似</h2>
 <p><video src="mp4/zh-CN/08-brain-vs-loop.mp4" autoplay loop muted playsinline controls width="100%" title="人脑视觉皮层与 looped transformer 的对比"></video></p>
 <p>这一段是类比，不是说两者相同。</p>

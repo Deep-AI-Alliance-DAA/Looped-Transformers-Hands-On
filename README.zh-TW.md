@@ -254,6 +254,24 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 MLX 是 Apple Silicon 專用的。我試過在 Linux 上跑：CPU 版慢到跑不完，CUDA 版在我的 GPU 機器上編譯不了。Nvidia 用 PyTorch 和 vLLM，Mac 用 MLX。
 
+## 四台機器放在一起
+
+上面 Nvidia 和 Mac 是分開講的，這裡把四台機器放進同一個表。全部用同一份 research checkpoint，只改輪數；三台 Nvidia 機器用 vLLM，Mac 用純 MLX。
+
+| 中間 12 層跑多少輪 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | M5 Ultra（MLX）每秒 token | RTX 5090 答對 | L20 答對 | GB10 答對 | M5 Ultra 答對 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 輪 | 349 | 200 | 68 | 117 | 17% | 16% | 20% | 16% |
+| 2 輪 | 240 | 140 | 49 | 67 | 17% | 16% | 19% | 20% |
+| 3 輪（Inkling 2 Mini 的設定） | 183 | 107 | 38 | 46 | 24% | 24% | 24% | 28% |
+| 4 輪 | 147 | 87 | 31 | 36 | 21% | 20% | 22% | 27% |
+| 5 輪 | 124 | 73 | 27 | 29 | 22% | 20% | 23% | 28% |
+
+![Inkling 在四台機器跑 1 至 5 輪](gif/zh/14-inkling-passes-four-machines.gif)
+
+- **「答對」是指追箭頭題的答對率。** 題目給出一串「Amy 指向 Ben、Ben 指向 Carl……」，問從某個人開始沿著箭頭走幾步會到達誰。Model 不准寫草稿，只看它第一個答案，所以它只能靠內部迴圈去算。280 條題目答對的百分比就是這個數字；隨機猜大約是 8%。
+- **四台機器走勢一樣。** 輪數越多越慢；答對率在 3 輪上一級，之後沒有再升。
+- **不要當成硬件 benchmark。** Mac 用的引擎不同（MLX 對 vLLM），每格只跑了一次。Mac 如果用 oMLX 0.8.4，3 輪是每秒 124 個 token，但那是 4-bit checkpoint，不能改輪數，所以沒有放進表裡。
+
 ## 它和人腦有甚麼相似
 
 ![人腦視覺皮層與 looped transformer 的對比](gif/zh/08-brain-vs-loop.gif)

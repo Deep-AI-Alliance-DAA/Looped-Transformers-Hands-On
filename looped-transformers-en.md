@@ -252,6 +252,24 @@ Results (same checkpoint, only the pass count changes):
 
 MLX is for Apple Silicon. I tried it on Linux: the CPU build was too slow to finish and the CUDA build would not compile on my GPU machine. On Nvidia use PyTorch and vLLM; on a Mac use MLX.
 
+## All four machines side by side
+
+The Nvidia and Mac sections above are separate, so here are all four machines in one table. Every run uses the same research checkpoint and changes only the pass count. The three Nvidia machines run vLLM and the Mac runs plain MLX.
+
+| Passes through the 12 core layers | RTX 5090 tokens/s | L20 tokens/s | GB10 tokens/s | M5 Ultra (MLX) tokens/s | RTX 5090 correct | L20 correct | GB10 correct | M5 Ultra correct |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 349 | 200 | 68 | 117 | 17% | 16% | 20% | 16% |
+| 2 | 240 | 140 | 49 | 67 | 17% | 16% | 19% | 20% |
+| 3 (the Inkling 2 Mini setting) | 183 | 107 | 38 | 46 | 24% | 24% | 24% | 28% |
+| 4 | 147 | 87 | 31 | 36 | 21% | 20% | 22% | 27% |
+| 5 | 124 | 73 | 27 | 29 | 22% | 20% | 23% | 28% |
+
+![Inkling at 1 to 5 passes on four machines](mp4/en/14-inkling-passes-four-machines.mp4)
+
+- **"Correct" is the score on the pointer task.** The prompt lists a chain such as "Amy points to Ben. Ben points to Carl." and asks who you reach after following the arrows a given number of steps from one person. The model gets no scratch paper and I read only its first answer, so it can only work the chain out by looping internally. The number is the share of 280 questions it got right; random guessing scores about 8%.
+- **All four machines show the same shape.** More passes means slower output, and accuracy steps up at 3 passes and then stays flat.
+- **Do not read this as a hardware benchmark.** The Mac uses a different engine (MLX against vLLM) and every cell was run once. With oMLX 0.8.4 the Mac reaches 124 tokens per second at 3 passes, but that is a 4-bit checkpoint with a fixed pass count, so it is not in the table.
+
 ## How it resembles a brain
 
 ![Visual cortex vs looped transformer](mp4/en/08-brain-vs-loop.mp4)

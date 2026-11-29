@@ -572,6 +572,102 @@ purpose.</li>
 <p>MLX is for Apple Silicon. I tried it on Linux: the CPU build was too
 slow to finish and the CUDA build would not compile on my GPU machine.
 On Nvidia use PyTorch and vLLM; on a Mac use MLX.</p>
+<h2 id="all-four-machines-side-by-side">All four machines side by
+side</h2>
+<p>The Nvidia and Mac sections above are separate, so here are all four
+machines in one table. Every run uses the same research checkpoint and
+changes only the pass count. The three Nvidia machines run vLLM and the
+Mac runs plain MLX.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Passes through the 12 core layers</th>
+<th>RTX 5090 tokens/s</th>
+<th>L20 tokens/s</th>
+<th>GB10 tokens/s</th>
+<th>M5 Ultra (MLX) tokens/s</th>
+<th>RTX 5090 correct</th>
+<th>L20 correct</th>
+<th>GB10 correct</th>
+<th>M5 Ultra correct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>349</td>
+<td>200</td>
+<td>68</td>
+<td>117</td>
+<td>17%</td>
+<td>16%</td>
+<td>20%</td>
+<td>16%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>240</td>
+<td>140</td>
+<td>49</td>
+<td>67</td>
+<td>17%</td>
+<td>16%</td>
+<td>19%</td>
+<td>20%</td>
+</tr>
+<tr class="odd">
+<td>3 (the Inkling 2 Mini setting)</td>
+<td>183</td>
+<td>107</td>
+<td>38</td>
+<td>46</td>
+<td>24%</td>
+<td>24%</td>
+<td>24%</td>
+<td>28%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>147</td>
+<td>87</td>
+<td>31</td>
+<td>36</td>
+<td>21%</td>
+<td>20%</td>
+<td>22%</td>
+<td>27%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>124</td>
+<td>73</td>
+<td>27</td>
+<td>29</td>
+<td>22%</td>
+<td>20%</td>
+<td>23%</td>
+<td>28%</td>
+</tr>
+</tbody>
+</table>
+<p><video src="mp4/en/14-inkling-passes-four-machines.mp4" autoplay loop muted playsinline controls width="100%" title="Inkling at 1 to 5 passes on four machines"></video></p>
+<ul>
+<li><strong>"Correct" is the score on the pointer task.</strong> The
+prompt lists a chain such as "Amy points to Ben. Ben points to Carl."
+and asks who you reach after following the arrows a given number of
+steps from one person. The model gets no scratch paper and I read only
+its first answer, so it can only work the chain out by looping
+internally. The number is the share of 280 questions it got right;
+random guessing scores about 8%.</li>
+<li><strong>All four machines show the same shape.</strong> More passes
+means slower output, and accuracy steps up at 3 passes and then stays
+flat.</li>
+<li><strong>Do not read this as a hardware benchmark.</strong> The Mac
+uses a different engine (MLX against vLLM) and every cell was run once.
+With oMLX 0.8.4 the Mac reaches 124 tokens per second at 3 passes, but
+that is a 4-bit checkpoint with a fixed pass count, so it is not in the
+table.</li>
+</ul>
 <h2 id="how-it-resembles-a-brain">How it resembles a brain</h2>
 <p><video src="mp4/en/08-brain-vs-loop.mp4" autoplay loop muted playsinline controls width="100%" title="Visual cortex vs looped transformer"></video></p>
 <p>This section is an analogy. It does not claim the two are the

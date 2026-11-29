@@ -354,6 +354,35 @@ purpose.</li>
 <p>MLX is for Apple Silicon. I tried it on Linux: the CPU build was too
 slow to finish and the CUDA build would not compile on my GPU machine.
 On Nvidia use PyTorch and vLLM; on a Mac use MLX.</p>
+<h3 id="all-four-machines-side-by-side">All four machines side by
+side</h3>
+<p>The Nvidia and Mac sections above are separate, so here are all four
+machines in one table. Every run uses the same research checkpoint and
+changes only the pass count. The three Nvidia machines run vLLM and the
+Mac runs plain MLX.</p>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/en-07.png"
+alt="Passes through the 12 core layers / RTX 5090 tokens/s / L20 tokens/s / GB10 tokens/s / M5 Ultra (MLX) tokens/s / RTX 5090 correct / L20 correct / GB10 correct / M5 Ultra correct" /></p>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/14-inkling-passes-four-machines.gif"
+alt="Inkling at 1 to 5 passes on four machines" /></p>
+<ul>
+<li><strong>"Correct" is the score on the pointer task.</strong> The
+prompt lists a chain such as "Amy points to Ben. Ben points to Carl."
+and asks who you reach after following the arrows a given number of
+steps from one person. The model gets no scratch paper and I read only
+its first answer, so it can only work the chain out by looping
+internally. The number is the share of 280 questions it got right;
+random guessing scores about 8%.</li>
+<li><strong>All four machines show the same shape.</strong> More passes
+means slower output, and accuracy steps up at 3 passes and then stays
+flat.</li>
+<li><strong>Do not read this as a hardware benchmark.</strong> The Mac
+uses a different engine (MLX against vLLM) and every cell was run once.
+With oMLX 0.8.4 the Mac reaches 124 tokens per second at 3 passes, but
+that is a 4-bit checkpoint with a fixed pass count, so it is not in the
+table.</li>
+</ul>
 <h3 id="how-it-resembles-a-brain">How it resembles a brain</h3>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/en/08-brain-vs-loop.gif"

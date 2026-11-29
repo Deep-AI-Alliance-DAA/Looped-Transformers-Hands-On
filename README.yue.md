@@ -254,6 +254,24 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 有一樣要知：MLX 係 Apple Silicon 專用。我試過喺 Linux 行，CPU 版慢到跑唔完，CUDA 版喺部 GPU 機 compile 唔到。Nvidia 就用 PyTorch 同 vLLM，Mac 就用 MLX，唔好撈亂。
 
+## 四部機擺埋一齊
+
+上面 Nvidia 同 Mac 分開講，呢度將四部機放埋同一個表。全部用同一份 research checkpoint，淨係改轉數；三部 Nvidia 機用 vLLM，Mac 用純 MLX。
+
+| 中間 12 層行幾多轉 | RTX 5090 每秒 token | L20 每秒 token | GB10 每秒 token | M5 Ultra（MLX）每秒 token | RTX 5090 答啱 | L20 答啱 | GB10 答啱 | M5 Ultra 答啱 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 轉 | 349 | 200 | 68 | 117 | 17% | 16% | 20% | 16% |
+| 2 轉 | 240 | 140 | 49 | 67 | 17% | 16% | 19% | 20% |
+| 3 轉（Inkling 2 Mini 嘅設定） | 183 | 107 | 38 | 46 | 24% | 24% | 24% | 28% |
+| 4 轉 | 147 | 87 | 31 | 36 | 21% | 20% | 22% | 27% |
+| 5 轉 | 124 | 73 | 27 | 29 | 22% | 20% | 23% | 28% |
+
+![Inkling 喺四部機行 1 至 5 轉](gif/zh/14-inkling-passes-four-machines.gif)
+
+- **「答啱」即係跟箭嘴題嘅答啱率。** 題目畀一串「Amy 指住 Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會去到邊個。Model 唔准寫草稿，淨係睇佢第一個答案，所以佢只可以靠入面兜圈去計。280 條題目答啱幾多個百分比，就係呢個數；亂估大約 8%。
+- **四部機走勢一樣。** 轉數越多越慢；答啱率喺 3 轉上一級，之後冇再升。
+- **唔好當硬件 benchmark。** Mac 用嘅引擎唔同（MLX 對 vLLM），每格只跑咗一次。Mac 如果用 oMLX 0.8.4，3 轉係每秒 124 個 token，不過嗰個係 4-bit checkpoint，改唔到轉數，所以冇放入表。
+
 ## 點樣扮人腦
 
 ![人腦同 looped transformer](gif/zh/08-brain-vs-loop.gif)

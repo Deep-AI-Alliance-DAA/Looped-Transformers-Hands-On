@@ -308,6 +308,27 @@ model 平時會先寫一段 thinking 才回答，我是刻意拿走了它的草�
 <p>MLX 是 Apple Silicon 專用的。我試過在 Linux 上跑：CPU
 版慢到跑不完，CUDA 版在我的 GPU 機器上編譯不了。Nvidia 用 PyTorch 和
 vLLM，Mac 用 MLX。</p>
+<h3 id="四台機器放在一起">四台機器放在一起</h3>
+<p>上面 Nvidia 和 Mac
+是分開講的，這裡把四台機器放進同一個表。全部用同一份 research
+checkpoint，只改輪數；三台 Nvidia 機器用 vLLM，Mac 用純 MLX。</p>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/zh-07.png"
+alt="中間 12 層跑多少輪 / RTX 5090 每秒 token / L20 每秒 token / GB10 每秒 token / M5 Ultra（MLX）每秒 token / RTX 5090 答對 / L20 答對 / GB10 答對 / M5 Ultra 答對" /></p>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/14-inkling-passes-four-machines.gif"
+alt="Inkling 在四台機器跑 1 至 5 輪" /></p>
+<ul>
+<li><strong>「答對」是指追箭頭題的答對率。</strong> 題目給出一串「Amy
+指向 Ben、Ben 指向 Carl……」，問從某個人開始沿著箭頭走幾步會到達誰。Model
+不准寫草稿，只看它第一個答案，所以它只能靠內部迴圈去算。280
+條題目答對的百分比就是這個數字；隨機猜大約是 8%。</li>
+<li><strong>四台機器走勢一樣。</strong> 輪數越多越慢；答對率在 3
+輪上一級，之後沒有再升。</li>
+<li><strong>不要當成硬件 benchmark。</strong> Mac 用的引擎不同（MLX 對
+vLLM），每格只跑了一次。Mac 如果用 oMLX 0.8.4，3 輪是每秒 124 個
+token，但那是 4-bit checkpoint，不能改輪數，所以沒有放進表裡。</li>
+</ul>
 <h3 id="它和人腦有甚麼相似">它和人腦有甚麼相似</h3>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/08-brain-vs-loop.gif"
