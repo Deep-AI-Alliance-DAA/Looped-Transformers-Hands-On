@@ -662,11 +662,67 @@ random guessing scores about 8%.</li>
 <li><strong>All four machines show the same shape.</strong> More passes
 means slower output, and accuracy steps up at 3 passes and then stays
 flat.</li>
+<li><strong>The Mac is not the slowest; it depends on the
+engine.</strong> At 3 passes (the Inkling 2 Mini setting), fastest
+first:</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Rank at 3 passes</th>
+<th>Machine</th>
+<th>Engine</th>
+<th>Tokens/s</th>
+<th>Correct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>RTX 5090</td>
+<td>vLLM</td>
+<td>183</td>
+<td>24%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>M5 Ultra</td>
+<td>oMLX 0.8.4 (4-bit checkpoint)</td>
+<td>124</td>
+<td>24%</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>L20</td>
+<td>vLLM</td>
+<td>107</td>
+<td>24%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>M5 Ultra</td>
+<td>plain MLX</td>
+<td>46</td>
+<td>28%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>GB10</td>
+<td>vLLM</td>
+<td>38</td>
+<td>24%</td>
+</tr>
+</tbody>
+</table>
+<p>With plain MLX the Mac only beats the GB10. With oMLX it beats the
+L20 and is second to the 5090. The diamond in the chart is the oMLX
+result.</p>
+<ul>
 <li><strong>Do not read this as a hardware benchmark.</strong> The Mac
 uses a different engine (MLX against vLLM) and every cell was run once.
-With oMLX 0.8.4 the Mac reaches 124 tokens per second at 3 passes, but
-that is a 4-bit checkpoint with a fixed pass count, so it is not in the
-table.</li>
+oMLX uses a different, 4-bit checkpoint fixed at 3 passes, so I cannot
+say how much of its speed comes from the engine and how much from
+quantisation.</li>
 </ul>
 <h2 id="how-it-resembles-a-brain">How it resembles a brain</h2>
 <p><video src="mp4/en/08-brain-vs-loop.mp4" autoplay loop muted playsinline controls width="100%" title="Visual cortex vs looped transformer"></video></p>

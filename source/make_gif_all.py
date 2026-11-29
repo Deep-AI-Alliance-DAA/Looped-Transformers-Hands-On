@@ -22,10 +22,10 @@ CMAC = "#7048E8"
 T = {
     "en": dict(tps="tokens per second", acc="pointer-task accuracy % (no scratchpad)", x="passes through the 12 core layers",
                head="Inkling on four machines: passes = {}", sub="Same checkpoint. The three Nvidia machines run vLLM, the Mac runs plain MLX. Every machine slows down with each pass.",
-               guess="random guess ≈ 8%", mac="M5 Ultra (MLX)"),
+               guess="random guess ≈ 8%", mac="M5 Ultra (MLX)", omlx="M5 Ultra, oMLX 0.8.4 (4-bit, 3 passes only)"),
     "zh": dict(tps="每秒輸出多少 token", acc="追箭頭題答對 %（不准寫草稿）", x="中間 12 層跑多少輪",
                head="Inkling 在四台機器：跑 {} 輪", sub="同一份 checkpoint。三台 Nvidia 機器用 vLLM，Mac 用純 MLX。每台都是輪數越多越慢。",
-               guess="隨機猜約 8%", mac="M5 Ultra（MLX）"),
+               guess="隨機猜約 8%", mac="M5 Ultra（MLX）", omlx="M5 Ultra，oMLX 0.8.4（4-bit，只有 3 輪）"),
 }["zh" if LANG == "zh-CN" else LANG]
 if LANG == "zh-CN":
     from zh_cn import to_cn
@@ -34,6 +34,7 @@ cards = [("RTX 5090", C5090, json.load(open(os.path.join(HERE, "result_inkling_5
          ("L20", CL20, json.load(open(os.path.join(HERE, "result_inkling_l20_vllm.json")))["runs"]),
          ("GB10", CGB10, json.load(open(os.path.join(HERE, "result_inkling_gb10_vllm.json")))["runs"]),
          (T["mac"], CMAC, json.load(open(os.path.join(HERE, "result_inkling_m5ultra_mlx.json")))["runs"])]
+OMLX = json.load(open(os.path.join(HERE, "result_inkling_m5ultra_omlx.json")))["runs"][0]
 for _, _, runs in cards:
     for r in runs:
         r.setdefault("acc_mean", sum(r["acc"].values()) / len(r["acc"]))
@@ -61,11 +62,17 @@ for k in range(1, len(P) + 1):
         ax.spines["left"].set_visible(False)
         ax.set_title(title, fontsize=11.5, color=INK, loc="left", pad=10)
         ax.set_xlabel(T["x"], fontsize=10.5, color=GREY)
+        if k >= 3:
+            ov = OMLX[key] * (100 if key == "acc_mean" else 1)
+            ax.plot([x[2] + 1.5 * W], [ov], marker="D", ms=7, color=CMAC, mec=INK, mew=1.2, ls="none", zorder=5,
+                    label=T["omlx"])
+            if key == "gen_tps":
+                ax.text(x[2] + 1.5 * W + 0.09, ov, fmt.format(ov), va="center", fontsize=7.5, color=INK)
         if key == "acc_mean":
             ax.axhline(8, color=INK, lw=1, ls=(0, (4, 3)), zorder=3)
             ax.text(1.0, 0.97, "- - -  " + T["guess"], ha="right", va="top", fontsize=9.5, color=GREY, transform=ax.transAxes)
         else:
-            ax.legend(frameon=False, fontsize=10.5, loc="upper right")
+            ax.legend(frameon=False, fontsize=9.5, loc="upper right")
     fig.text(0.05, 0.92, T["head"].format(P[k - 1]), fontsize=20, color=INK, weight="bold")
     fig.text(0.05, 0.855, T["sub"], fontsize=10, color=INK)
     fig.canvas.draw()

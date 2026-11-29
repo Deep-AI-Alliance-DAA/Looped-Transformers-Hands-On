@@ -610,9 +610,63 @@ checkpoint，只改輪數；三台 Nvidia 機器用 vLLM，Mac 用純 MLX。</p>
 條題目答對的百分比就是這個數字；隨機猜大約是 8%。</li>
 <li><strong>四台機器走勢一樣。</strong> 輪數越多越慢；答對率在 3
 輪上一級，之後沒有再升。</li>
+<li><strong>Mac 不是最慢的，要看用哪個引擎。</strong> 只看 3 輪（Inkling
+2 Mini 的設定），由快到慢排列：</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>3 輪排名</th>
+<th>機器</th>
+<th>引擎</th>
+<th>每秒 token</th>
+<th>答對</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>RTX 5090</td>
+<td>vLLM</td>
+<td>183</td>
+<td>24%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>M5 Ultra</td>
+<td>oMLX 0.8.4（4-bit checkpoint）</td>
+<td>124</td>
+<td>24%</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>L20</td>
+<td>vLLM</td>
+<td>107</td>
+<td>24%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>M5 Ultra</td>
+<td>純 MLX</td>
+<td>46</td>
+<td>28%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>GB10</td>
+<td>vLLM</td>
+<td>38</td>
+<td>24%</td>
+</tr>
+</tbody>
+</table>
+<p>用純 MLX，Mac 只比 GB10 快；改用 oMLX 就比 L20 快，僅次於
+5090。圖中的菱形就是 oMLX 的結果。</p>
+<ul>
 <li><strong>不要當成硬件 benchmark。</strong> Mac 用的引擎不同（MLX 對
-vLLM），每格只跑了一次。Mac 如果用 oMLX 0.8.4，3 輪是每秒 124 個
-token，但那是 4-bit checkpoint，不能改輪數，所以沒有放進表裡。</li>
+vLLM），每格只跑了一次。oMLX 用的是另一份 4-bit checkpoint，輪數固定是
+3，所以它快了多少來自引擎、多少來自量化，分不出來。</li>
 </ul>
 <h2 id="它和人腦有甚麼相似">它和人腦有甚麼相似</h2>
 <p><video src="mp4/zh/08-brain-vs-loop.mp4" autoplay loop muted playsinline controls width="100%" title="人腦視覺皮層與 looped transformer 的對比"></video></p>

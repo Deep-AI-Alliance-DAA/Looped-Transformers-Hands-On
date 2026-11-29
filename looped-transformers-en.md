@@ -268,7 +268,19 @@ The Nvidia and Mac sections above are separate, so here are all four machines in
 
 - **"Correct" is the score on the pointer task.** The prompt lists a chain such as "Amy points to Ben. Ben points to Carl." and asks who you reach after following the arrows a given number of steps from one person. The model gets no scratch paper and I read only its first answer, so it can only work the chain out by looping internally. The number is the share of 280 questions it got right; random guessing scores about 8%.
 - **All four machines show the same shape.** More passes means slower output, and accuracy steps up at 3 passes and then stays flat.
-- **Do not read this as a hardware benchmark.** The Mac uses a different engine (MLX against vLLM) and every cell was run once. With oMLX 0.8.4 the Mac reaches 124 tokens per second at 3 passes, but that is a 4-bit checkpoint with a fixed pass count, so it is not in the table.
+- **The Mac is not the slowest; it depends on the engine.** At 3 passes (the Inkling 2 Mini setting), fastest first:
+
+| Rank at 3 passes | Machine | Engine | Tokens/s | Correct |
+| --- | --- | --- | --- | --- |
+| 1 | RTX 5090 | vLLM | 183 | 24% |
+| 2 | M5 Ultra | oMLX 0.8.4 (4-bit checkpoint) | 124 | 24% |
+| 3 | L20 | vLLM | 107 | 24% |
+| 4 | M5 Ultra | plain MLX | 46 | 28% |
+| 5 | GB10 | vLLM | 38 | 24% |
+
+With plain MLX the Mac only beats the GB10. With oMLX it beats the L20 and is second to the 5090. The diamond in the chart is the oMLX result.
+
+- **Do not read this as a hardware benchmark.** The Mac uses a different engine (MLX against vLLM) and every cell was run once. oMLX uses a different, 4-bit checkpoint fixed at 3 passes, so I cannot say how much of its speed comes from the engine and how much from quantisation.
 
 ## How it resembles a brain
 

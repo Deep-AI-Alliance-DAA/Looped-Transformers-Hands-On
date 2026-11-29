@@ -612,9 +612,63 @@ Ben、Ben 指住 Carl……」，問由某個人開始跟住箭嘴行幾步會�
 條題目答啱幾多個百分比，就係呢個數；亂估大約 8%。</li>
 <li><strong>四部機走勢一樣。</strong> 轉數越多越慢；答啱率喺 3
 轉上一級，之後冇再升。</li>
+<li><strong>Mac 唔係最差，要睇用邊個引擎。</strong> 淨係睇 3 轉（Inkling
+2 Mini 嘅設定），由快到慢排：</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>3 轉排名</th>
+<th>機</th>
+<th>引擎</th>
+<th>每秒 token</th>
+<th>答啱</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>RTX 5090</td>
+<td>vLLM</td>
+<td>183</td>
+<td>24%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>M5 Ultra</td>
+<td>oMLX 0.8.4（4-bit checkpoint）</td>
+<td>124</td>
+<td>24%</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>L20</td>
+<td>vLLM</td>
+<td>107</td>
+<td>24%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>M5 Ultra</td>
+<td>純 MLX</td>
+<td>46</td>
+<td>28%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>GB10</td>
+<td>vLLM</td>
+<td>38</td>
+<td>24%</td>
+</tr>
+</tbody>
+</table>
+<p>用純 MLX，Mac 只係快過 GB10；轉用 oMLX 就快過 L20，僅次於
+5090。圖入面個菱形就係 oMLX 嗰個結果。</p>
+<ul>
 <li><strong>唔好當硬件 benchmark。</strong> Mac 用嘅引擎唔同（MLX 對
-vLLM），每格只跑咗一次。Mac 如果用 oMLX 0.8.4，3 轉係每秒 124 個
-token，不過嗰個係 4-bit checkpoint，改唔到轉數，所以冇放入表。</li>
+vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，轉數固定係
+3，所以佢快咗幾多係引擎、幾多係量化，分唔到。</li>
 </ul>
 <h2 id="點樣扮人腦">點樣扮人腦</h2>
 <p><video src="mp4/zh/08-brain-vs-loop.mp4" autoplay loop muted playsinline controls width="100%" title="人腦同 looped transformer"></video></p>

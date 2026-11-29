@@ -325,9 +325,18 @@ alt="Inkling 在四台机器跑 1 至 5 轮" /></p>
 条题目答对的百分比就是这个数字；随机猜大约是 8%。</li>
 <li><strong>四台机器走势一样。</strong> 轮数越多越慢；答对率在 3
 轮上一级，之后没有再升。</li>
+<li><strong>Mac 不是最慢的，要看用哪个引擎。</strong> 只看 3 轮（Inkling
+2 Mini 的设置），由快到慢排列：</li>
+</ul>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/zh-CN-08.png"
+alt="3 轮排名 / 机器 / 引擎 / 每秒 token / 答对" /></p>
+<p>用纯 MLX，Mac 只比 GB10 快；改用 oMLX 就比 L20 快，仅次于
+5090。图中的菱形就是 oMLX 的结果。</p>
+<ul>
 <li><strong>不要当成硬件 benchmark。</strong> Mac 用的引擎不同（MLX 对
-vLLM），每格只跑了一次。Mac 如果用 oMLX 0.8.4，3 轮是每秒 124 个
-token，但那是 4-bit checkpoint，不能改轮数，所以没有放进表里。</li>
+vLLM），每格只跑了一次。oMLX 用的是另一份 4-bit checkpoint，轮数固定是
+3，所以它快了多少来自引擎、多少来自量化，分不出来。</li>
 </ul>
 <h3 id="它和人脑有什么相似">它和人脑有什么相似</h3>
 <p><img
