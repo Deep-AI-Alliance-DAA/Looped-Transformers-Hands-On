@@ -282,6 +282,30 @@ model, tok = load(path, model_config={"text_config": cfg})
 
 - **唔好當硬件 benchmark。** Mac 用嘅引擎唔同（MLX 對 vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，轉數固定係 3，所以佢快咗幾多係引擎、幾多係量化，分唔到。
 
+## 引擎調校：同一部機可以快好多
+
+上面個排名唔係硬件嘅極限。同一部 M5 Ultra，由純 MLX 轉去 oMLX，3 轉就由每秒 46 個 token 變 124 個，部機冇變過，變嘅係 inference 引擎同佢啲設定。所以睇呢類數字，要問埋「引擎調校咗未」。
+
+我實際量到嘅調校：
+
+| 調校 | 喺邊部機量 | 結果 |
+| --- | --- | --- |
+| 揀轉數 | 四部機 | 3 轉去 1 轉，速度快差唔多一倍，但跟箭嘴題答啱率由約 24% 跌返去 16% 至 20%。轉數係最大粒嘅掣 |
+| 專為 loop 寫嘅引擎，加 4-bit 量化 | M5 Ultra | 純 MLX 每秒 46 個，oMLX 0.8.4 係 106 個（熄 MTP）。兩樣一齊轉，分唔到各自嘅功勞 |
+| MTP（一次估多個 token） | M5 Ultra，oMLX | 106 變 124，答案一模一樣 |
+| LoopCD | M5 Ultra，oMLX | 慢約一成，喺呢條題目睇唔到答啱率有分別，所以我熄咗 |
+| 直接指定 KV cache 大細 | GB10，vLLM | 唔指定就開唔到，或者食多 21.4 GiB 記憶體。呢個係「行唔行到」嘅調校，唔係速度 |
+| Context 長度 | RTX 5090，vLLM | 張卡同 TTS 共用，要縮到 1,024（4、5 轉係 512）先開到。轉數越多，每個 token 嘅 KV cache 越大 |
+
+仲有幾樣我**冇試**，但好可能有幫助：
+
+- **Nvidia 用量化 checkpoint。** 三部 Nvidia 機行嘅係原裝 weights（17.64 GiB），Mac 最快嗰個結果用嘅係 4-bit。即係話 Nvidia 嗰邊仲未用到 Mac 用咗嘅招。
+- **同時處理多個 request。** 我全部係一次問一條。vLLM 嘅強項係 batching，多人同時用嗰陣，總輸出量通常高過單一 request 好多。
+- **清走張卡上面其他嘢。** 5090 同 GB10 測試嗰陣都有其他服務佔住記憶體，冇得用長 context。
+- **GB10 嘅啟動時間。** 每個 server 要 2 至 6 分鐘先開到，我冇去搵原因。
+
+一句講晒：硬件決定上限，引擎同設定決定你去到上限嘅幾多成。Looped model 仲新，各個引擎嘅支援啱啱先出（vLLM 要 nightly 版，oMLX 0.8.4 先有 loop kernel），所以呢啲數字之後好可能再升。
+
 ## 點樣扮人腦
 
 ![人腦同 looped transformer](mp4/zh/08-brain-vs-loop.mp4)

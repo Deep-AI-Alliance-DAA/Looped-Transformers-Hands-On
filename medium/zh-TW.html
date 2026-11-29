@@ -338,6 +338,31 @@ alt="3 輪排名 / 機器 / 引擎 / 每秒 token / 答對" /></p>
 vLLM），每格只跑了一次。oMLX 用的是另一份 4-bit checkpoint，輪數固定是
 3，所以它快了多少來自引擎、多少來自量化，分不出來。</li>
 </ul>
+<h3
+id="引擎調校同一台機器可以快很多">引擎調校：同一台機器可以快很多</h3>
+<p>上面的排名不是硬件的極限。同一台 M5 Ultra，由純 MLX 改用 oMLX，3
+輪就由每秒 46 個 token 變成 124 個，機器沒有變，變的是 inference
+引擎和它的設定。所以看這類數字時，要一併問「引擎調校過沒有」。</p>
+<p>我實際量到的調校：</p>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/zh-09.png"
+alt="調校 / 在哪台機器量 / 結果" /></p>
+<p>還有幾項我<strong>沒有試</strong>，但很可能有幫助：</p>
+<ul>
+<li><strong>Nvidia 用量化 checkpoint。</strong> 三台 Nvidia
+機器跑的是原裝權重（17.64 GiB），Mac 最快的結果用的是
+4-bit。也就是說，Nvidia 那邊還沒用上 Mac 已經用了的方法。</li>
+<li><strong>同時處理多個 request。</strong> 我全部是一次問一條。vLLM
+的強項是 batching，多人同時使用時，總輸出量通常比單一 request
+高很多。</li>
+<li><strong>清走卡上的其他東西。</strong> 5090 和 GB10
+測試時都有其他服務佔用記憶體，用不了長 context。</li>
+<li><strong>GB10 的啟動時間。</strong> 每個 server 要 2 至 6
+分鐘才啟動，我沒有去找原因。</li>
+</ul>
+<p>一句話：硬件決定上限，引擎和設定決定你能用到上限的幾成。Looped model
+還很新，各個引擎的支援才剛推出（vLLM 要 nightly 版，oMLX 到 0.8.4 才有
+loop kernel），所以這些數字之後很可能再升。</p>
 <h3 id="它和人腦有甚麼相似">它和人腦有甚麼相似</h3>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/08-brain-vs-loop.gif"

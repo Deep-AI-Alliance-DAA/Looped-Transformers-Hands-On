@@ -282,6 +282,30 @@ With plain MLX the Mac only beats the GB10. With oMLX it beats the L20 and is se
 
 - **Do not read this as a hardware benchmark.** The Mac uses a different engine (MLX against vLLM) and every cell was run once. oMLX uses a different, 4-bit checkpoint fixed at 3 passes, so I cannot say how much of its speed comes from the engine and how much from quantisation.
 
+## Tuning the engine: the same machine can go much faster
+
+The ranking above is not the limit of the hardware. On the same M5 Ultra, switching from plain MLX to oMLX took 3 passes from 46 to 124 tokens per second. The machine did not change; the inference engine and its settings did. So when you read numbers like these, also ask whether the engine was tuned.
+
+Tuning I actually measured:
+
+| Tuning | Measured on | Result |
+| --- | --- | --- |
+| Pass count | all four machines | Going from 3 passes to 1 nearly doubles the speed, but pointer-task accuracy falls from about 24% back to 16–20%. This is the biggest single setting |
+| An engine written for loops, plus 4-bit quantisation | M5 Ultra | 46 tokens/s on plain MLX, 106 on oMLX 0.8.4 (MTP off). Both changed at once, so I cannot split the credit |
+| MTP (predicting several tokens at once) | M5 Ultra, oMLX | 106 to 124, with identical answers |
+| LoopCD | M5 Ultra, oMLX | About 10% slower with no visible accuracy change on this task, so I left it off |
+| Setting the KV cache size directly | GB10, vLLM | Without it the server would not start, or took an extra 21.4 GiB. This tuning is about running at all, not speed |
+| Context length | RTX 5090, vLLM | The card is shared with a TTS service, so I had to cut context to 1,024 (512 at 4 and 5 passes). More passes means a larger KV cache per token |
+
+Things I did **not** test that would probably help:
+
+- **A quantised checkpoint on Nvidia.** The three Nvidia machines ran the original weights (17.64 GiB), while the fastest Mac result used 4-bit. The Nvidia side has not yet used a trick the Mac already has.
+- **Several requests at once.** I asked one question at a time. Batching is what vLLM is built for, and total output with many users is usually far higher than a single request.
+- **Clearing everything else off the card.** The 5090 and the GB10 both had other services holding memory during the tests, which ruled out long contexts.
+- **GB10 start-up time.** Each server took 2 to 6 minutes to start and I did not look for the cause.
+
+In one sentence: hardware sets the ceiling, and the engine and its settings decide how much of it you reach. Looped models are new and engine support has only just arrived (vLLM needs a nightly build, and oMLX got loop kernels in 0.8.4), so these numbers will probably rise.
+
 ## How it resembles a brain
 
 ![Visual cortex vs looped transformer](mp4/en/08-brain-vs-loop.mp4)

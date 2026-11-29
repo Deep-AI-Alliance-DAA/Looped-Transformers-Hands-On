@@ -340,6 +340,30 @@ alt="3 轉排名 / 機 / 引擎 / 每秒 token / 答啱" /></p>
 vLLM），每格只跑咗一次。oMLX 用嘅係另一份 4-bit checkpoint，轉數固定係
 3，所以佢快咗幾多係引擎、幾多係量化，分唔到。</li>
 </ul>
+<h3 id="引擎調校同一部機可以快好多">引擎調校：同一部機可以快好多</h3>
+<p>上面個排名唔係硬件嘅極限。同一部 M5 Ultra，由純 MLX 轉去 oMLX，3
+轉就由每秒 46 個 token 變 124 個，部機冇變過，變嘅係 inference
+引擎同佢啲設定。所以睇呢類數字，要問埋「引擎調校咗未」。</p>
+<p>我實際量到嘅調校：</p>
+<p><img
+src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/medium/tables/yue-09.png"
+alt="調校 / 喺邊部機量 / 結果" /></p>
+<p>仲有幾樣我<strong>冇試</strong>，但好可能有幫助：</p>
+<ul>
+<li><strong>Nvidia 用量化 checkpoint。</strong> 三部 Nvidia 機行嘅係原裝
+weights（17.64 GiB），Mac 最快嗰個結果用嘅係 4-bit。即係話 Nvidia
+嗰邊仲未用到 Mac 用咗嘅招。</li>
+<li><strong>同時處理多個 request。</strong> 我全部係一次問一條。vLLM
+嘅強項係 batching，多人同時用嗰陣，總輸出量通常高過單一 request
+好多。</li>
+<li><strong>清走張卡上面其他嘢。</strong> 5090 同 GB10
+測試嗰陣都有其他服務佔住記憶體，冇得用長 context。</li>
+<li><strong>GB10 嘅啟動時間。</strong> 每個 server 要 2 至 6
+分鐘先開到，我冇去搵原因。</li>
+</ul>
+<p>一句講晒：硬件決定上限，引擎同設定決定你去到上限嘅幾多成。Looped
+model 仲新，各個引擎嘅支援啱啱先出（vLLM 要 nightly 版，oMLX 0.8.4 先有
+loop kernel），所以呢啲數字之後好可能再升。</p>
 <h3 id="點樣扮人腦">點樣扮人腦</h3>
 <p><img
 src="https://raw.githubusercontent.com/Deep-AI-Alliance-DAA/Looped-Transformers-Hands-On/main/gif/zh/08-brain-vs-loop.gif"
